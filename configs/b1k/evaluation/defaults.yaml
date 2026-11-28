@@ -1,0 +1,45 @@
+schema_version: 1
+purpose: main_evaluation
+simulator:
+  path: ../simulators/behavior-1k
+  revision: 26f2c7ef7b9cf96bd0414f81e1e751e493762779
+assets:
+  source: ../datasets/behavior-1k
+agent:
+  backend: codex_app_server
+  executable: codex
+  model: gpt-6.2-sol
+  effort: medium
+  context_mode: episode
+  filesystem_sandbox: true
+  max_consecutive_command_failures: 10
+workers: 1
+validation:
+  workers: 3
+startup_timeout_seconds: 1800
+feedback_timeout_seconds: 1800
+finalize_timeout_seconds: 600
+selection:
+  tasks: [0]
+  instances: [0]
+  rollouts: 1
+  seed_base: 202611050
+runtime:
+  prefix: ../envs/behavior-py311
+  image: ../runtimes/behavior-py311.squashfs
+  adapter_root: ../tools/sim_runner
+  curobo_python: ../envs/curobo-v090/bin/python
+  ik_python: ../envs/r1pro-ik/bin/python
+  cuda_home: /usr/local/cuda-12.8
+  orbslam3_manifest: ../runtimes/orbslam3/manifest.json
+  curobo_manifest: configs/b1k/planner/manifest.json
+deployment:
+  owner: operator
+  ssh_identity: ~/.ssh/id_ed25519
+  workspace: ..
+  remote_mount: /opt/mobilerua
+  hosts: [simulation-host]
+  worker_memory_budget_mib: 49152
+  base_memory_budget_mib: 1024
+  cpu_quota: '3200%'
+  memory_max: 192G

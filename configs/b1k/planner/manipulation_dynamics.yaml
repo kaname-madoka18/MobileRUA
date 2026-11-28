@@ -1,0 +1,6 @@
+# Match BEHAVIOR-1K Robot._post_load: gravity is disabled on links that
+# are not fixed to the base footprint, including the torso and both arms.
+# These manipulation profiles lock the chassis; retain mass, inertia,
+# effort limits and native TimeOpt validation for their active joints.
+load_dynamics: true
+gravity: [0.0, 0.0, 0.0]

@@ -1,0 +1,35 @@
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local virtualenvs & runtime outputs
+.venv/
+.venv*/
+outputs/
+agent/
+data/
+runs/
+cache/
+*.local.yaml
+.env
+
+# Bound external R1 Pro v2 assets (populated via mobilerua.robots.r1_pro.asset_cache)
+mobilerua/robots/r1_pro/assets/affordance
+mobilerua/robots/r1_pro/assets/profile/assets
+mobilerua/robots/r1_pro/assets/r1pro
+mobilerua/robots/r1_pro/assets/r1pro.urdf
+mobilerua/robots/r1_pro/assets/robot_config/assets
+mobilerua/robots/r1_pro/assets/robot_config/joints
+mobilerua/robots/r1_pro/assets/robot_config/meshes
+mobilerua/robots/r1_pro/assets/robot_config/three_views.png
+mobilerua/robots/r1_pro/assets/task_data.json
+mobilerua/robots/r1_pro/assets/tool_catalog.json
+mobilerua/robots/r1_pro/geometry/assets

@@ -1,0 +1,1565 @@
+{
+  "schema_version": 1,
+  "robot": "R1 Pro v2",
+  "bundle_sha256": "7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859",
+  "resource_roots": [
+    "mobilerua/robots/r1_pro/assets/affordance",
+    "mobilerua/robots/r1_pro/assets/profile/assets",
+    "mobilerua/robots/r1_pro/assets/r1pro",
+    "mobilerua/robots/r1_pro/assets/robot_config/assets",
+    "mobilerua/robots/r1_pro/assets/robot_config/joints",
+    "mobilerua/robots/r1_pro/assets/robot_config/meshes",
+    "mobilerua/robots/r1_pro/assets/robot_config/three_views.png",
+    "mobilerua/robots/r1_pro/assets/r1pro.urdf",
+    "mobilerua/robots/r1_pro/assets/task_data.json",
+    "mobilerua/robots/r1_pro/assets/tool_catalog.json",
+    "mobilerua/robots/r1_pro/geometry/assets"
+  ],
+  "files": [
+    {
+      "path": "mobilerua/robots/r1_pro/assets/affordance/fixed_base_v1.json",
+      "size": 3233,
+      "sha256": "5236d28083fad483e605569020ea209fc4988ac887f7a4186d60e043db80681b"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/affordance/fixed_base_v1.npz",
+      "size": 46810,
+      "sha256": "3a4d2790a999866cfe5bee1d6d80cd9b837265cea706fd45f7da2888eb386de3"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/affordance/r1pro_8dof_v2.json",
+      "size": 1320,
+      "sha256": "fc9124b0dc201bcfce59f482b7006a25be6b3e38e6a72e710a268777334c1b50"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/affordance/r1pro_8dof_v2.npz",
+      "size": 32131980,
+      "sha256": "0c54f1e3a6d78e31aae79d33089b659c9ee2bf618f0d9d149de8802cba2ae11f"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/affordance/single_arm_v2.json",
+      "size": 1321,
+      "sha256": "1f868b9bf183b3687f0b39d780e396a214d4b1700dc195a8599d0074010a7cc4"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/affordance/single_arm_v2.npz",
+      "size": 32131977,
+      "sha256": "06bdf495d69bcada07b8304c012f045db01e9a4dbaf0be3e4477bb957cdbf286"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/curobo/r1pro_description_curobo_arm.yaml",
+      "size": 14386,
+      "sha256": "4657a667b154774141d25a349bd7f5ce206c9128ea364b4ee2bfc8c042457e67"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/curobo/r1pro_description_curobo_arm_no_torso.yaml",
+      "size": 14486,
+      "sha256": "47fa351bd19d2aff24544c9b805efd8604caad7bcaf64578f52d86d6c81f7940"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/curobo/r1pro_description_curobo_base.yaml",
+      "size": 14814,
+      "sha256": "475c94a7db451ba365e978ec180dad288c25c774fd746ce63a6f931dcc709eef"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/curobo/r1pro_description_curobo_default.yaml",
+      "size": 14280,
+      "sha256": "7e78b9a7bc8405663e1cf64e1ccd2c97b9847f1ebfc2f521d4bac642106fba2a"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/misc/metadata.json",
+      "size": 214,
+      "sha256": "f2b3e3af8f36512ba2651d23564ff35ccd7dcdc5a1fce8ebdc71dbb1c1a32d1d"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/r1pro.yaml",
+      "size": 3443,
+      "sha256": "6108153b64d548ab15887cf8b51d50debc299d25bd695174959ae2669318db01"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/base_link.obj",
+      "size": 16998061,
+      "sha256": "952edaabc3d16cee9f8ba723ad54501cf619bf9c6412ae00e84bafc662506a26"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/left_arm_base_link.obj",
+      "size": 71380,
+      "sha256": "37a26b6c131fc9aa0839094bdc40cbe7f02894b44bf60d0caa9e956d1a631e95"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/left_arm_link1.obj",
+      "size": 131513,
+      "sha256": "d74eb29d28a45a3909b2fe03e8303c564ce2f7da84965c9198d936a7e51c028f"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/left_arm_link2.obj",
+      "size": 997737,
+      "sha256": "52876f1bbf6aa3a066655e1f6de7679651582131c834281834d662fa3424cb6e"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/left_arm_link3.obj",
+      "size": 919333,
+      "sha256": "bb79bb5852036de2b68d8cb34f5be2e5b693ad14f396eda58deb53814bd14e2d"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/left_arm_link4.obj",
+      "size": 1124649,
+      "sha256": "37c88ea7d6a390d82737b8b51d743ded49091894a285f9438676b058f395a071"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/left_arm_link5.obj",
+      "size": 1733686,
+      "sha256": "58004b43b584ffe3558547dd46a7b185c825870e1897e9ff70c34eb3000130f2"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/left_arm_link6.obj",
+      "size": 579163,
+      "sha256": "f04e840eb74795d0ee0aef73607d2ffd42f5640ce98bcca147e530789b44798d"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/left_arm_link7.obj",
+      "size": 660065,
+      "sha256": "0a6d12f97fa0f219dfdeb30f5119caaa2d5c842b6d4d46a67239bac96b2566e7"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/left_gripper_finger_link1.obj",
+      "size": 478540,
+      "sha256": "fd374bc0d08ed62484233858c88606daf2f9df93dd0bf97b01189f19cfb96931"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/left_gripper_finger_link2.obj",
+      "size": 395922,
+      "sha256": "0810e76e5383d60ecd83ce230a28dacf4e7a368fcdfee74bd5d858ecc73262d1"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/left_gripper_link.obj",
+      "size": 241122,
+      "sha256": "5f3d6cd9e6108ccfe42f8f22944276ba531462f6fabd5888a38e3cffecf6f596"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/left_realsense_link.obj",
+      "size": 1228582,
+      "sha256": "8617cd535edbb55aeb706beb6de33996c5056670423600fc3bc3afae51081eeb"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/right_arm_base_link.obj",
+      "size": 95882,
+      "sha256": "ae844e9a0cde62c312cbbb48e04b72f788dd464030e92cf535c0810d022e9db8"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/right_arm_link1.obj",
+      "size": 128486,
+      "sha256": "2238073490cc21a4185f6a517c97f41c4bc9a6b3e306e52fcb427ebc45ff2857"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/right_arm_link2.obj",
+      "size": 1007875,
+      "sha256": "b18e358563f2ddcbbba0e71f938d250d2f8cb55aad350322cd3adb70490dd334"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/right_arm_link3.obj",
+      "size": 920535,
+      "sha256": "2b639267dc9653801a379a158d78edeb3b880c99e17cf1cefbed71003ffeba09"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/right_arm_link4.obj",
+      "size": 1138546,
+      "sha256": "3e6fa7f2ffde117df1e7e8a16837d86ef9a9af180cea2b57dc0702afb0f5f3ba"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/right_arm_link5.obj",
+      "size": 1739548,
+      "sha256": "e33c60c7d24f4d5bd18e6f11b113f3e9b3dea6f204261f6680b1579ce496acc0"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/right_arm_link6.obj",
+      "size": 565888,
+      "sha256": "bed99c9c4ec7347617e11bb2e78af606298c01fd16a3fd1d756560e9d6358a10"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/right_arm_link7.obj",
+      "size": 578631,
+      "sha256": "3a88d2bd16e41ceb1694080988cf4c66552256d89edc3d476fbcb8682e567e9c"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/right_gripper_finger_link1.obj",
+      "size": 385671,
+      "sha256": "176accc44e8d5af78e9fa8970261496447b327756f159765d872640c2e36cde3"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/right_gripper_finger_link2.obj",
+      "size": 479863,
+      "sha256": "ef6fda4c694c3863fa84240881997a49a4990e4e128a55505443593913bc6186"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/right_gripper_link.obj",
+      "size": 225249,
+      "sha256": "39dcdbd1878badad82f28ad9942af4f631749d891a6d07dc7fb933163f8cbfd9"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/right_realsense_link.obj",
+      "size": 1229604,
+      "sha256": "d3c3a219b46776d98eb661c16e39cd892cc36bb722c616adc40640cccf225353"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/steer_motor_link1.obj",
+      "size": 1538799,
+      "sha256": "94660fe46b37184e276b5ea69a7ace92b478bcade56cd2cd9323145329ce67d2"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/steer_motor_link2.obj",
+      "size": 1333566,
+      "sha256": "a57cd653ea205ef0ab95f6cee078a96eaaef5547b5a68166c4b51f98b2813fae"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/steer_motor_link3.obj",
+      "size": 1318221,
+      "sha256": "8b362bd4b3a4c57a04d881e46d94138c494ae60712d6b75854e3aa63fa1a4c7c"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/torso_link1.obj",
+      "size": 2606650,
+      "sha256": "60352bbef5346ead8294f8f9215bf10c10d03da6cd3544a36515a1c11ec0bd40"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/torso_link2.obj",
+      "size": 1083483,
+      "sha256": "399a1a4ecdb6ea1b254970dee8af0f689aa7a15da4944ef608562731530010ca"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/torso_link3.obj",
+      "size": 908116,
+      "sha256": "422e2f51ee6b214d2304ba37c394ed174741bc0f5b9e980e6343c1e31ed81e71"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/torso_link4.obj",
+      "size": 7329476,
+      "sha256": "c73983626cb8f504575a89811c562af9566666671a6e74e6167c0a96090ae5f4"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/wheel_motor_link1.obj",
+      "size": 13454,
+      "sha256": "313336f9a4bcc23849492e93d96ad2565201f813beb430d38efff1ae43a43eb1"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/wheel_motor_link2.obj",
+      "size": 12938,
+      "sha256": "cece54c698f60cb4c9a40ab58e6ec7c37617b6f562d98eec1250a54982b96680"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/wheel_motor_link3.obj",
+      "size": 14181,
+      "sha256": "5245e4a6a4f297502d570cea73a930104c1583c0ae807531d53d119ac99b4cc9"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/meshes/zed_link.obj",
+      "size": 606374,
+      "sha256": "3dedcaba3bfbecf76d5a4a40dc64e4acd513db5e2fc41492df94137a37ee7116"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/urdf/r1pro_8dof_hf250.urdf",
+      "size": 38640,
+      "sha256": "f617d7c9d4ab8744a5b3664afe7364aacb742d39d5a3f552dcab36dc058a72e1"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/usd/materials/output.jpg",
+      "size": 30344,
+      "sha256": "78c362d79cdf478a48a13a9f48cb4be4bf6a74bc9f627d222ec7f9e5adb86d84"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/usd/materials/output_torso4.jpg",
+      "size": 23773,
+      "sha256": "82402fe89d7f1cbc22eb66f57c0e1daf51d76a34231868da2bb9d995f33e8654"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/profile/assets/models/r1pro/usd/r1pro_8dof_hf250.usda.gz",
+      "size": 15983000,
+      "sha256": "1001d89e30c5b9017e4502b8cfa15cd7d1a9da21bda1de856ac728dcc7a1744c"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro.urdf",
+      "size": 38640,
+      "sha256": "f617d7c9d4ab8744a5b3664afe7364aacb742d39d5a3f552dcab36dc058a72e1"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/curobo/conservative_sphere_cover.json",
+      "size": 2131840,
+      "sha256": "6ef67856d9ecad0fa234d179757712c11d83f6547ec039e76f259ec791613c52"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/curobo/r1pro_description_curobo_arm.yaml",
+      "size": 14246,
+      "sha256": "27370ab23de78ac95efa376fa03bcbf0a87a30fca57fc506a18be4741cac9785"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/curobo/r1pro_description_curobo_arm_no_torso.yaml",
+      "size": 14346,
+      "sha256": "1eec5a7f7e906f3dcc3f226607cbded009f53b7cfacb362cbfff7791196e9fa4"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/curobo/r1pro_description_curobo_base.yaml",
+      "size": 14617,
+      "sha256": "e97d58f8443bce02baa5cac0d351e9fc828a07e568eb800f4daa719205b6f858"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/curobo/r1pro_description_curobo_default.yaml",
+      "size": 14140,
+      "sha256": "b6ef9d5f22f24cecbfcf8146366b44f57d12573310455fc5abfac5979ac2e8eb"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/r1pro.yaml",
+      "size": 3339,
+      "sha256": "63f841cffd5c499102416a797a22fa5b4cbaf146539df7dde8a4a1053e2326f1"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/roboharness_lift/LICENSE",
+      "size": 1135,
+      "sha256": "bdcced5982d2b3b4e76325567d1e2adca684f19e9ec2e9fb54b2d5ade4393260"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/roboharness_lift/home_near_torso_limit.json",
+      "size": 1794,
+      "sha256": "85992cdbd27ac1c0b2a6e14ccb38b7248eec10a5e6f4b72eb1201d83a6176b5f"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/roboharness_lift/phase1_sine_manifold_table.json",
+      "size": 21221,
+      "sha256": "70d981ab976ac06c4ecfd5805d675e06a07323d6d4d083a54aebc5c25a6b4d4a"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/roboharness_lift/phase2_theta90_table.json",
+      "size": 3648,
+      "sha256": "9b937d25f0748ac5b0840851b4f483972bc36ae48bc1f64f60536902b18ca4a3"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/roboharness_lift/source.json",
+      "size": 454,
+      "sha256": "20b5154d9f232c7a3d797e63300ba089f6919cc0983671cda8fb97070db63050"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/base_link.mtl",
+      "size": 257,
+      "sha256": "8d5d8fbb5bf769cdcf02cad428f01c137335f5dcf52b7c71e358cb3d966d8774"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/base_link.obj",
+      "size": 16998061,
+      "sha256": "952edaabc3d16cee9f8ba723ad54501cf619bf9c6412ae00e84bafc662506a26"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_arm_base.mtl",
+      "size": 257,
+      "sha256": "4bdb7ba03fe6de1c8b41124cb644117051b6b64fd5400160d7a7212ff24ea82f"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_arm_base.obj",
+      "size": 71375,
+      "sha256": "2b1c5d0dbc4542312104dbf9ab9291530c3fa262bb841d85782d4151664cd4f8"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_arm_base_link.mtl",
+      "size": 257,
+      "sha256": "4bdb7ba03fe6de1c8b41124cb644117051b6b64fd5400160d7a7212ff24ea82f"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_arm_base_link.obj",
+      "size": 71380,
+      "sha256": "37a26b6c131fc9aa0839094bdc40cbe7f02894b44bf60d0caa9e956d1a631e95"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_arm_link1.mtl",
+      "size": 257,
+      "sha256": "2abedc2d5b0f2a2a7bb8ac9fd5a44ef5c14cfd014cd1d0cd3f52c8575e4ecd65"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_arm_link1.obj",
+      "size": 131513,
+      "sha256": "d74eb29d28a45a3909b2fe03e8303c564ce2f7da84965c9198d936a7e51c028f"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_arm_link2.mtl",
+      "size": 257,
+      "sha256": "047da550d4fc6ba781d43c276323d171af68bb682d884708021c8df5e52d701f"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_arm_link2.obj",
+      "size": 997737,
+      "sha256": "52876f1bbf6aa3a066655e1f6de7679651582131c834281834d662fa3424cb6e"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_arm_link3.mtl",
+      "size": 257,
+      "sha256": "1c7db8611ab7c752768b274bfbed452d931772db0fdde9a618b46347f64b845a"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_arm_link3.obj",
+      "size": 919333,
+      "sha256": "bb79bb5852036de2b68d8cb34f5be2e5b693ad14f396eda58deb53814bd14e2d"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_arm_link4.mtl",
+      "size": 257,
+      "sha256": "bcf0659b1e4fb9598d98f886bebd9a67b0e3e00d888b149b168a20116707026e"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_arm_link4.obj",
+      "size": 1124649,
+      "sha256": "37c88ea7d6a390d82737b8b51d743ded49091894a285f9438676b058f395a071"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_arm_link5.mtl",
+      "size": 257,
+      "sha256": "750ac2c89e4d1655c7311b6f1be02f2ae60bb70374550263bd78276cff5d4de6"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_arm_link5.obj",
+      "size": 1733686,
+      "sha256": "58004b43b584ffe3558547dd46a7b185c825870e1897e9ff70c34eb3000130f2"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_arm_link6.STL",
+      "size": 306184,
+      "sha256": "edafb192f239c8b0aa89874980eb06c353b2c94c02b4d055707590b6cba80ac3"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_arm_link6.mtl",
+      "size": 257,
+      "sha256": "a26532cc4513a82fe13cad85582fa2b59ef2ab77cd03243b55d6f38638e182bd"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_arm_link6.obj",
+      "size": 579163,
+      "sha256": "f04e840eb74795d0ee0aef73607d2ffd42f5640ce98bcca147e530789b44798d"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_arm_link7.mtl",
+      "size": 257,
+      "sha256": "5a99c8b082be6cb333280564d2de866b455f50243ae75c9495dd3ce137111d23"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_arm_link7.obj",
+      "size": 660065,
+      "sha256": "0a6d12f97fa0f219dfdeb30f5119caaa2d5c842b6d4d46a67239bac96b2566e7"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_gripper_finger_link1.mtl",
+      "size": 257,
+      "sha256": "51b92434ee58ac62d17df28d2f488cb29ab43058075dfde86ac8c192124bc4f6"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_gripper_finger_link1.obj",
+      "size": 478540,
+      "sha256": "fd374bc0d08ed62484233858c88606daf2f9df93dd0bf97b01189f19cfb96931"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_gripper_finger_link2.mtl",
+      "size": 257,
+      "sha256": "3cbc20ae1286e663567a98ccd37afe99e5f05a7b9b5fddc4aabb23054c75c518"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_gripper_finger_link2.obj",
+      "size": 395922,
+      "sha256": "0810e76e5383d60ecd83ce230a28dacf4e7a368fcdfee74bd5d858ecc73262d1"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_gripper_link.mtl",
+      "size": 257,
+      "sha256": "e00b5f5606c29069f898e9f6cd69ad2bdab522533ab9ae9c2a6d47433c5918b0"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_gripper_link.obj",
+      "size": 241122,
+      "sha256": "5f3d6cd9e6108ccfe42f8f22944276ba531462f6fabd5888a38e3cffecf6f596"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_realsense_link.mtl",
+      "size": 257,
+      "sha256": "3179cb32cae57ff17fdd942031bef030826487209f464f79e5328aeb8263ece9"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/left_realsense_link.obj",
+      "size": 1228582,
+      "sha256": "8617cd535edbb55aeb706beb6de33996c5056670423600fc3bc3afae51081eeb"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/output.jpg",
+      "size": 30344,
+      "sha256": "78c362d79cdf478a48a13a9f48cb4be4bf6a74bc9f627d222ec7f9e5adb86d84"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/output_metalness.jpg",
+      "size": 24016,
+      "sha256": "659d6001c555a6a5011e46977c730aae4733b4316e578d965ea2da650c5dd8e6"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/output_roughness.jpg",
+      "size": 22760,
+      "sha256": "b9cb4c88be7c725001ffb3c717fbf8957188d6519aaf4e43aadcb23bef9fddc6"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/output_torso4.jpg",
+      "size": 23773,
+      "sha256": "82402fe89d7f1cbc22eb66f57c0e1daf51d76a34231868da2bb9d995f33e8654"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/r1_pro_with_gripper.urdf",
+      "size": 38984,
+      "sha256": "e923509408b69e8ca4f54633902d270bd0353b48a61beedf50d5e1b59bceee46"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_arm_base_link.mtl",
+      "size": 257,
+      "sha256": "ba0e39b2b0d68180e108de057d7c2d7354a046a2ede1addefbe7b38a273c1aa2"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_arm_base_link.obj",
+      "size": 95882,
+      "sha256": "ae844e9a0cde62c312cbbb48e04b72f788dd464030e92cf535c0810d022e9db8"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_arm_link1.mtl",
+      "size": 257,
+      "sha256": "bbb33bb995cf9d7bed6272bc3e1776c251e551ef24057800f32cf10de5e69ebe"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_arm_link1.obj",
+      "size": 128486,
+      "sha256": "2238073490cc21a4185f6a517c97f41c4bc9a6b3e306e52fcb427ebc45ff2857"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_arm_link2.mtl",
+      "size": 257,
+      "sha256": "0fad8f01a111b2958cfb751c73d140391e24b950a909549c55ca5ba6222f668e"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_arm_link2.obj",
+      "size": 1007875,
+      "sha256": "b18e358563f2ddcbbba0e71f938d250d2f8cb55aad350322cd3adb70490dd334"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_arm_link3.mtl",
+      "size": 257,
+      "sha256": "5b5ec6c04f6edc3724c529450d5a7912363ec64cc376f02e287e40cb928c76b1"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_arm_link3.obj",
+      "size": 920535,
+      "sha256": "2b639267dc9653801a379a158d78edeb3b880c99e17cf1cefbed71003ffeba09"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_arm_link4.mtl",
+      "size": 257,
+      "sha256": "bcf0659b1e4fb9598d98f886bebd9a67b0e3e00d888b149b168a20116707026e"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_arm_link4.obj",
+      "size": 1138546,
+      "sha256": "3e6fa7f2ffde117df1e7e8a16837d86ef9a9af180cea2b57dc0702afb0f5f3ba"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_arm_link5.mtl",
+      "size": 257,
+      "sha256": "668e43233e73f0301c8a53901ee076218a3c3132c9253af0f3b0a9b9649c0593"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_arm_link5.obj",
+      "size": 1739548,
+      "sha256": "e33c60c7d24f4d5bd18e6f11b113f3e9b3dea6f204261f6680b1579ce496acc0"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_arm_link6.mtl",
+      "size": 257,
+      "sha256": "55da6145d28a8c4c4b3a962897792f8a308849bb324388e09c0bbc3d8f357e0d"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_arm_link6.obj",
+      "size": 565888,
+      "sha256": "bed99c9c4ec7347617e11bb2e78af606298c01fd16a3fd1d756560e9d6358a10"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_arm_link7.mtl",
+      "size": 257,
+      "sha256": "4594bdd8ec7fd037798fb757158335a7661dfdbf145222fd9302a81f7914d941"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_arm_link7.obj",
+      "size": 578631,
+      "sha256": "3a88d2bd16e41ceb1694080988cf4c66552256d89edc3d476fbcb8682e567e9c"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_gripper_finger2.mtl",
+      "size": 246,
+      "sha256": "50dcab83bdb8642831044ce3728fc71504bbc5e80a2a0f0ba4b64eff302ae6ae"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_gripper_finger2.obj",
+      "size": 408180,
+      "sha256": "14761b42ed4990139e03be87d4a8339912ddc669ead36cb9938663eed40f908c"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_gripper_finger_link1.mtl",
+      "size": 257,
+      "sha256": "b0d678938375a31244b69dfc4c235cd5acba4e7bfd96d2bf1c82b8ec4d8f7512"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_gripper_finger_link1.obj",
+      "size": 385671,
+      "sha256": "176accc44e8d5af78e9fa8970261496447b327756f159765d872640c2e36cde3"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_gripper_finger_link2.mtl",
+      "size": 257,
+      "sha256": "43f7ac72651c9897f3690bd7d9a49de066416012ab00003b8f447e3aed26a700"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_gripper_finger_link2.obj",
+      "size": 479863,
+      "sha256": "ef6fda4c694c3863fa84240881997a49a4990e4e128a55505443593913bc6186"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_gripper_link.mtl",
+      "size": 257,
+      "sha256": "39c18dc18f5af75b18a80899cbd2cfa53baa366e21f80719dc1ab000196a47cc"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_gripper_link.obj",
+      "size": 225249,
+      "sha256": "39dcdbd1878badad82f28ad9942af4f631749d891a6d07dc7fb933163f8cbfd9"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_realsense_link.mtl",
+      "size": 257,
+      "sha256": "b95e339465ed6fda24e220b189224ac79770c002242738ee1d087fa225c87b6c"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/right_realsense_link.obj",
+      "size": 1229604,
+      "sha256": "d3c3a219b46776d98eb661c16e39cd892cc36bb722c616adc40640cccf225353"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/steer_motor_link1.STL",
+      "size": 833884,
+      "sha256": "c65f641c1cb62e1e7ca3957c08b6ebb411fd914a4908483faf69ecb6520dff34"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/steer_motor_link1.mtl",
+      "size": 257,
+      "sha256": "ca8917690013fa595333543ec4869526a29e37d1569513c7ac1b7d1995d4e90a"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/steer_motor_link1.obj",
+      "size": 1538799,
+      "sha256": "94660fe46b37184e276b5ea69a7ace92b478bcade56cd2cd9323145329ce67d2"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/steer_motor_link2.STL",
+      "size": 715784,
+      "sha256": "b7961835873a3dcbc61e07c77fc88d1cd975ee2f796bfc35990d381218cf67e8"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/steer_motor_link2.mtl",
+      "size": 257,
+      "sha256": "e567623884feb3020df0c54cddfa96e6d3de1c435cbae52ab8cde12762bfe4f3"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/steer_motor_link2.obj",
+      "size": 1333566,
+      "sha256": "a57cd653ea205ef0ab95f6cee078a96eaaef5547b5a68166c4b51f98b2813fae"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/steer_motor_link3.STL",
+      "size": 728384,
+      "sha256": "bb93fb5e995b1fec2dd0a57d7108c8c20108cc2d68c3d84d43aba4b30ac0c8fb"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/steer_motor_link3.mtl",
+      "size": 257,
+      "sha256": "6c71bfa89b5dd13e9160626e8dbf65c19caca7eeaa1b33829ea9afb3c5d9b543"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/steer_motor_link3.obj",
+      "size": 1318221,
+      "sha256": "8b362bd4b3a4c57a04d881e46d94138c494ae60712d6b75854e3aa63fa1a4c7c"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/torso_link1.mtl",
+      "size": 257,
+      "sha256": "19a3fed0de0b172ae9ba7782fc2b2f97a06069d2420064dc7de2db5e23597949"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/torso_link1.obj",
+      "size": 2606650,
+      "sha256": "60352bbef5346ead8294f8f9215bf10c10d03da6cd3544a36515a1c11ec0bd40"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/torso_link2.mtl",
+      "size": 257,
+      "sha256": "337b298a8d72d3e5dd481afe3839dd31981c361e7f8476196cadb91c31397c27"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/torso_link2.obj",
+      "size": 1083483,
+      "sha256": "399a1a4ecdb6ea1b254970dee8af0f689aa7a15da4944ef608562731530010ca"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/torso_link3.mtl",
+      "size": 257,
+      "sha256": "2b8d195d39d0e94d6c522d1d94a6759ad1f07ef19164d9da98af2969ab6ee80c"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/torso_link3.obj",
+      "size": 908116,
+      "sha256": "422e2f51ee6b214d2304ba37c394ed174741bc0f5b9e980e6343c1e31ed81e71"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/torso_link4.mtl",
+      "size": 277,
+      "sha256": "d5bf80cfa11edda4f50ac757bdb641297328655c42ebf898e87715675c063873"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/torso_link4.obj",
+      "size": 7329476,
+      "sha256": "c73983626cb8f504575a89811c562af9566666671a6e74e6167c0a96090ae5f4"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/wheel_motor_link1.mtl",
+      "size": 257,
+      "sha256": "e74717428e4a5bd821d1c1e8b0092311f2ac55288bb94e653403e20580c1d521"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/wheel_motor_link1.obj",
+      "size": 13454,
+      "sha256": "313336f9a4bcc23849492e93d96ad2565201f813beb430d38efff1ae43a43eb1"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/wheel_motor_link2.mtl",
+      "size": 257,
+      "sha256": "8d5d8fbb5bf769cdcf02cad428f01c137335f5dcf52b7c71e358cb3d966d8774"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/wheel_motor_link2.obj",
+      "size": 12938,
+      "sha256": "cece54c698f60cb4c9a40ab58e6ec7c37617b6f562d98eec1250a54982b96680"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/wheel_motor_link3.mtl",
+      "size": 257,
+      "sha256": "c3092278b1edb6b8791c4a3414c2a2b2df8d289dd15641227d9f43b0913bb910"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/wheel_motor_link3.obj",
+      "size": 14181,
+      "sha256": "5245e4a6a4f297502d570cea73a930104c1583c0ae807531d53d119ac99b4cc9"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/zed_link.mtl",
+      "size": 257,
+      "sha256": "eb07b4d82adb3ca15b7419ec7b91ac73b35b0d8953d5ed24a7866db93c19a9a8"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/meshes/zed_link.obj",
+      "size": 606374,
+      "sha256": "3dedcaba3bfbecf76d5a4a40dc64e4acd513db5e2fc41492df94137a37ee7116"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/output.jpg",
+      "size": 30344,
+      "sha256": "78c362d79cdf478a48a13a9f48cb4be4bf6a74bc9f627d222ec7f9e5adb86d84"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/r1pro.urdf",
+      "size": 38393,
+      "sha256": "b0d76760cbedfbcbe1ddc280380dd5f497bbca380313bc096d7239a2c50dae61"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/r1pro_original.urdf",
+      "size": 35881,
+      "sha256": "527b036dcf2b1199e831d82dddaf8a226602d90404e0c2a6cdd80f89fea1f3d7"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/r1pro_original_mirror.urdf",
+      "size": 38393,
+      "sha256": "b0d76760cbedfbcbe1ddc280380dd5f497bbca380313bc096d7239a2c50dae61"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/r1pro_source.urdf",
+      "size": 38984,
+      "sha256": "e923509408b69e8ca4f54633902d270bd0353b48a61beedf50d5e1b59bceee46"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/r1pro/urdf/r1pro_with_meta_links.urdf",
+      "size": 38393,
+      "sha256": "b0d76760cbedfbcbe1ddc280380dd5f497bbca380313bc096d7239a2c50dae61"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/assets/fonts/DejaVuSans-Bold.ttf",
+      "size": 705684,
+      "sha256": "d1c3ff99f1e1ce1827a33efd4dad81f40babda06bff9e43bd7591c86662a287b"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/assets/fonts/DejaVuSans.ttf",
+      "size": 757076,
+      "sha256": "690243adfefe0ce154b547db6205794bd30ac4277275179517a90994f4980648"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/assets/fonts/LICENSE.txt",
+      "size": 2417,
+      "sha256": "9b52892af0997554832c090c9a731ab1032284e1b3f654c8c696c4f5286f2d94"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/assets/manifest.json",
+      "size": 10174,
+      "sha256": "be5c25d51c3f0da790e14ae285f67cc405749b1424be5d2f3b9a2b3d05cc3a79"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/left_arm_joint1.md",
+      "size": 552,
+      "sha256": "54023bedbe9f9c3b8e5f8d6a7e08dcbe38a10a99d113d1a1c1bc9b9e60ae5a90"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/left_arm_joint1.png",
+      "size": 49549,
+      "sha256": "dcd6f7088a15a87f5be7b8124017944297f43fd4982a56dac969902c01177569"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/left_arm_joint2.md",
+      "size": 556,
+      "sha256": "0aaad6b624b728d6714f0bdfd26f9da7af74c9e66588263f15b189d45f5600c2"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/left_arm_joint2.png",
+      "size": 60098,
+      "sha256": "dccca8b1654736f8544c5cc8b39905aa49e5784e495b8d527577d047cbb0188e"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/left_arm_joint3.md",
+      "size": 541,
+      "sha256": "40bba4ec984e6274ab26a41f028ece114fe48c7a5b53e439026903940ea4b8c5"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/left_arm_joint3.png",
+      "size": 61752,
+      "sha256": "724652f0e19b3d6ada11b7be69df4c65275e401da232e4a08dbd70c2a0b67435"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/left_arm_joint4.md",
+      "size": 541,
+      "sha256": "e2d2bdac39d442f9e11ac02210373bda6fe889ce8ef298cc91b350b0f019c14d"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/left_arm_joint4.png",
+      "size": 57697,
+      "sha256": "1010d51f3667ad9b68ccddac33f08a963674222f090a633eac6bbc333bdffb46"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/left_arm_joint5.md",
+      "size": 555,
+      "sha256": "603ec2472720648bde38be2d12318732797d125f2ef36800c89ce4d89c390cbb"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/left_arm_joint5.png",
+      "size": 52415,
+      "sha256": "823745ad8b25596094eec69ebaa8cd49bf1c829ef035e6e4031d80b35235c60d"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/left_arm_joint6.md",
+      "size": 547,
+      "sha256": "7cbc1f795ac8e8c48ebd5a8b2d367a2abe62b337dbed8a9b46ee207331081bc5"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/left_arm_joint6.png",
+      "size": 56664,
+      "sha256": "d0fd94791a4f5d9f48ddf3e3dd78cf91e86c761c3563d52b93287f9bd195af6e"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/left_arm_joint7.md",
+      "size": 541,
+      "sha256": "34580bf6c3c0de1f350b9968e02f6cd4141c6f5196a0fd81c6512bb4b4c9106e"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/left_arm_joint7.png",
+      "size": 51897,
+      "sha256": "be7befef80a208e50281c8d4ae935e65f3f72e1eba03ef73f6ce8f8bd8c8ece9"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/left_arm_joint8.md",
+      "size": 587,
+      "sha256": "7af4c4acc9c7c674e3485c58d1091e4814dedb2a424354227dcda4387b2f1c05"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/left_arm_joint8.png",
+      "size": 47540,
+      "sha256": "c3da6d804a58901ff96be0b76aa3cc579fa7500d4bcb1bb56cf34bb52831b3f4"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/left_gripper_finger_joint1.md",
+      "size": 593,
+      "sha256": "49eee82c6bc974946b77b565b4dfd43ef457a425980ebe010e852b9a7ac52208"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/left_gripper_finger_joint1.png",
+      "size": 44979,
+      "sha256": "673dc0c9d3cbfbda4f8a3bcc9579ccec01bf29edb951ae9c214c7964669aba9f"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/left_gripper_finger_joint2.md",
+      "size": 597,
+      "sha256": "4354a5a664f61b6d7c51da9aa6421c43c42adff09360216b9758949e9811bdcb"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/left_gripper_finger_joint2.png",
+      "size": 45122,
+      "sha256": "b4e05d058fad5202b6b5ce51a23c1adb6625736bd65011822e05705e8732db9e"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/right_arm_joint1.md",
+      "size": 558,
+      "sha256": "5648b407d6e47d29723dfef5676e66ad173024662cf6de54aa3b9f72af51da15"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/right_arm_joint1.png",
+      "size": 50254,
+      "sha256": "041866c8845002257655c069df713ca56cb5ab42c4d18013485bd462082ffdf0"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/right_arm_joint2.md",
+      "size": 562,
+      "sha256": "fe007c11f03d1bf78218e9a42c1236d72ce79ac5257b6fb5463cdf9ef5399df9"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/right_arm_joint2.png",
+      "size": 56666,
+      "sha256": "6cc8acc027ab493d057deafa60a0f51d7a8d013de2bfbe5476ae1a8b54e10d32"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/right_arm_joint3.md",
+      "size": 547,
+      "sha256": "171527961ee96ea89a076c0a83d7dcf090e0c726555a3f810cdd4e0b4910bdcf"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/right_arm_joint3.png",
+      "size": 60555,
+      "sha256": "4b2716d6d92df47a7625924bb05bd2c1b852fb4402f14bb91f4d414e3aef62dc"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/right_arm_joint4.md",
+      "size": 545,
+      "sha256": "98f8ca11023546c2865166b1759527fa2dca0ed55f1f6d5a42435a9d74d8c7c8"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/right_arm_joint4.png",
+      "size": 59426,
+      "sha256": "c0fcbcb2f847e8a9bfc6ac8cca24ef858a4d443bd5094b1ef65f5e7657d92b9c"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/right_arm_joint5.md",
+      "size": 559,
+      "sha256": "8d725dcc438c3ffc4ea4273857ab9091c721a37e0601919d40c076125b80ff76"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/right_arm_joint5.png",
+      "size": 52395,
+      "sha256": "bc587c0bc59c191050cf0d73edc247aa126e0fe33861e7aab951cfbe7b932f72"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/right_arm_joint6.md",
+      "size": 551,
+      "sha256": "b37dcfea007fe48c2cf67af4bd4838961e390dfc152418dcd873f9b88bcee3d7"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/right_arm_joint6.png",
+      "size": 56764,
+      "sha256": "a1ccfe3b81da612acce147f36b472e94df736f2f27c77eac3854a9a398833b5a"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/right_arm_joint7.md",
+      "size": 545,
+      "sha256": "2fcd2c6827e001f6afc69ec53dc9a470587732d91c322ad1c04dcf7949c75f79"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/right_arm_joint7.png",
+      "size": 50880,
+      "sha256": "5951a93fe297ae6e5ac67837721d6af315e13b29e161260ea40028d9052a8644"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/right_arm_joint8.md",
+      "size": 591,
+      "sha256": "a23e37b67809bacfa073f5cbd984fe8f88839c90cd27a4c8d16774be61be6a6c"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/right_arm_joint8.png",
+      "size": 47560,
+      "sha256": "24ea738a82c22eaceeef753e80051c9cae146d5a8d51324126b4442839b8bdd0"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/right_gripper_finger_joint1.md",
+      "size": 597,
+      "sha256": "1ff547d2e87807e684c2f8b80f418453967e383b75baa61af159aa27149c2821"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/right_gripper_finger_joint1.png",
+      "size": 44442,
+      "sha256": "5a1eafc9bc3e0418edb586bfefddd60b1b9680de613c3660ba0fbf03ea830ade"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/right_gripper_finger_joint2.md",
+      "size": 601,
+      "sha256": "dec07d73fd1cc0c19ec4b94061130d148d4b3cb493e9caea0a13f7abc328ab6f"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/right_gripper_finger_joint2.png",
+      "size": 45133,
+      "sha256": "c64acd6e297f45d62c1ebc61d34cadfd5b6ce5e4810f0217274cd5fe8614f984"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/torso_joint1.md",
+      "size": 531,
+      "sha256": "1ef7dd9996df71f15aa2e603cb177509b65947706b5e86c35583e7e2ff31988c"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/torso_joint1.png",
+      "size": 67640,
+      "sha256": "6f7a4bbe9f49a04e8d515e43a84cb7a76b5377156020c1d7d02c2063a7fd5239"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/torso_joint2.md",
+      "size": 526,
+      "sha256": "db73950c601bc1f2d88bf008eb14146cca27a2e1e352fcbd0cabee6b512c5fe3"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/torso_joint2.png",
+      "size": 82667,
+      "sha256": "9d087e04d13358c72b4a756db00aeffa190b111e8b9666746283d0bcf45fb488"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/torso_joint3.md",
+      "size": 534,
+      "sha256": "c32517c0f32d31512a8ae01d223ae724c8818b9f616b9b62bc8d38412c300749"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/torso_joint3.png",
+      "size": 93085,
+      "sha256": "254cd9ff05b7e38ad571462f47c96d3aaff9a0b7974031ee1cd957de5919a12b"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/torso_joint4.md",
+      "size": 595,
+      "sha256": "3b6a1573d044da7fe990b7673950fe7827cf2cc082b015be79beb4c05c3f8638"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/joints/torso_joint4.png",
+      "size": 98806,
+      "sha256": "8c9a9cbace951c3dd8e2c6ee6e52c6d8f8391155069f325e7d01ae18c4f2deef"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/base_link.mtl",
+      "size": 257,
+      "sha256": "8d5d8fbb5bf769cdcf02cad428f01c137335f5dcf52b7c71e358cb3d966d8774"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/base_link.obj",
+      "size": 16998061,
+      "sha256": "952edaabc3d16cee9f8ba723ad54501cf619bf9c6412ae00e84bafc662506a26"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_arm_base.mtl",
+      "size": 257,
+      "sha256": "4bdb7ba03fe6de1c8b41124cb644117051b6b64fd5400160d7a7212ff24ea82f"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_arm_base.obj",
+      "size": 71375,
+      "sha256": "2b1c5d0dbc4542312104dbf9ab9291530c3fa262bb841d85782d4151664cd4f8"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_arm_base_link.mtl",
+      "size": 257,
+      "sha256": "4bdb7ba03fe6de1c8b41124cb644117051b6b64fd5400160d7a7212ff24ea82f"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_arm_base_link.obj",
+      "size": 71380,
+      "sha256": "37a26b6c131fc9aa0839094bdc40cbe7f02894b44bf60d0caa9e956d1a631e95"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_arm_link1.mtl",
+      "size": 257,
+      "sha256": "2abedc2d5b0f2a2a7bb8ac9fd5a44ef5c14cfd014cd1d0cd3f52c8575e4ecd65"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_arm_link1.obj",
+      "size": 131513,
+      "sha256": "d74eb29d28a45a3909b2fe03e8303c564ce2f7da84965c9198d936a7e51c028f"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_arm_link2.mtl",
+      "size": 257,
+      "sha256": "047da550d4fc6ba781d43c276323d171af68bb682d884708021c8df5e52d701f"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_arm_link2.obj",
+      "size": 997737,
+      "sha256": "52876f1bbf6aa3a066655e1f6de7679651582131c834281834d662fa3424cb6e"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_arm_link3.mtl",
+      "size": 257,
+      "sha256": "1c7db8611ab7c752768b274bfbed452d931772db0fdde9a618b46347f64b845a"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_arm_link3.obj",
+      "size": 919333,
+      "sha256": "bb79bb5852036de2b68d8cb34f5be2e5b693ad14f396eda58deb53814bd14e2d"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_arm_link4.mtl",
+      "size": 257,
+      "sha256": "bcf0659b1e4fb9598d98f886bebd9a67b0e3e00d888b149b168a20116707026e"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_arm_link4.obj",
+      "size": 1124649,
+      "sha256": "37c88ea7d6a390d82737b8b51d743ded49091894a285f9438676b058f395a071"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_arm_link5.mtl",
+      "size": 257,
+      "sha256": "750ac2c89e4d1655c7311b6f1be02f2ae60bb70374550263bd78276cff5d4de6"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_arm_link5.obj",
+      "size": 1733686,
+      "sha256": "58004b43b584ffe3558547dd46a7b185c825870e1897e9ff70c34eb3000130f2"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_arm_link6.STL",
+      "size": 579163,
+      "sha256": "f04e840eb74795d0ee0aef73607d2ffd42f5640ce98bcca147e530789b44798d"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_arm_link6.mtl",
+      "size": 257,
+      "sha256": "a26532cc4513a82fe13cad85582fa2b59ef2ab77cd03243b55d6f38638e182bd"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_arm_link6.obj",
+      "size": 579163,
+      "sha256": "f04e840eb74795d0ee0aef73607d2ffd42f5640ce98bcca147e530789b44798d"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_arm_link7.mtl",
+      "size": 257,
+      "sha256": "5a99c8b082be6cb333280564d2de866b455f50243ae75c9495dd3ce137111d23"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_arm_link7.obj",
+      "size": 660065,
+      "sha256": "0a6d12f97fa0f219dfdeb30f5119caaa2d5c842b6d4d46a67239bac96b2566e7"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_gripper_finger_link1.mtl",
+      "size": 257,
+      "sha256": "51b92434ee58ac62d17df28d2f488cb29ab43058075dfde86ac8c192124bc4f6"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_gripper_finger_link1.obj",
+      "size": 478540,
+      "sha256": "fd374bc0d08ed62484233858c88606daf2f9df93dd0bf97b01189f19cfb96931"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_gripper_finger_link2.mtl",
+      "size": 257,
+      "sha256": "3cbc20ae1286e663567a98ccd37afe99e5f05a7b9b5fddc4aabb23054c75c518"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_gripper_finger_link2.obj",
+      "size": 395922,
+      "sha256": "0810e76e5383d60ecd83ce230a28dacf4e7a368fcdfee74bd5d858ecc73262d1"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_gripper_link.mtl",
+      "size": 257,
+      "sha256": "e00b5f5606c29069f898e9f6cd69ad2bdab522533ab9ae9c2a6d47433c5918b0"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_gripper_link.obj",
+      "size": 241122,
+      "sha256": "5f3d6cd9e6108ccfe42f8f22944276ba531462f6fabd5888a38e3cffecf6f596"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_realsense_link.mtl",
+      "size": 257,
+      "sha256": "3179cb32cae57ff17fdd942031bef030826487209f464f79e5328aeb8263ece9"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/left_realsense_link.obj",
+      "size": 1228582,
+      "sha256": "8617cd535edbb55aeb706beb6de33996c5056670423600fc3bc3afae51081eeb"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/output.jpg",
+      "size": 30344,
+      "sha256": "78c362d79cdf478a48a13a9f48cb4be4bf6a74bc9f627d222ec7f9e5adb86d84"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/output_metalness.jpg",
+      "size": 24016,
+      "sha256": "659d6001c555a6a5011e46977c730aae4733b4316e578d965ea2da650c5dd8e6"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/output_roughness.jpg",
+      "size": 22760,
+      "sha256": "b9cb4c88be7c725001ffb3c717fbf8957188d6519aaf4e43aadcb23bef9fddc6"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/output_torso4.jpg",
+      "size": 23773,
+      "sha256": "82402fe89d7f1cbc22eb66f57c0e1daf51d76a34231868da2bb9d995f33e8654"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/r1_pro_with_gripper.urdf",
+      "size": 38984,
+      "sha256": "e923509408b69e8ca4f54633902d270bd0353b48a61beedf50d5e1b59bceee46"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_arm_base_link.mtl",
+      "size": 257,
+      "sha256": "ba0e39b2b0d68180e108de057d7c2d7354a046a2ede1addefbe7b38a273c1aa2"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_arm_base_link.obj",
+      "size": 95882,
+      "sha256": "ae844e9a0cde62c312cbbb48e04b72f788dd464030e92cf535c0810d022e9db8"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_arm_link1.mtl",
+      "size": 257,
+      "sha256": "bbb33bb995cf9d7bed6272bc3e1776c251e551ef24057800f32cf10de5e69ebe"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_arm_link1.obj",
+      "size": 128486,
+      "sha256": "2238073490cc21a4185f6a517c97f41c4bc9a6b3e306e52fcb427ebc45ff2857"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_arm_link2.mtl",
+      "size": 257,
+      "sha256": "0fad8f01a111b2958cfb751c73d140391e24b950a909549c55ca5ba6222f668e"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_arm_link2.obj",
+      "size": 1007875,
+      "sha256": "b18e358563f2ddcbbba0e71f938d250d2f8cb55aad350322cd3adb70490dd334"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_arm_link3.mtl",
+      "size": 257,
+      "sha256": "5b5ec6c04f6edc3724c529450d5a7912363ec64cc376f02e287e40cb928c76b1"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_arm_link3.obj",
+      "size": 920535,
+      "sha256": "2b639267dc9653801a379a158d78edeb3b880c99e17cf1cefbed71003ffeba09"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_arm_link4.mtl",
+      "size": 257,
+      "sha256": "bcf0659b1e4fb9598d98f886bebd9a67b0e3e00d888b149b168a20116707026e"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_arm_link4.obj",
+      "size": 1138546,
+      "sha256": "3e6fa7f2ffde117df1e7e8a16837d86ef9a9af180cea2b57dc0702afb0f5f3ba"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_arm_link5.mtl",
+      "size": 257,
+      "sha256": "668e43233e73f0301c8a53901ee076218a3c3132c9253af0f3b0a9b9649c0593"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_arm_link5.obj",
+      "size": 1739548,
+      "sha256": "e33c60c7d24f4d5bd18e6f11b113f3e9b3dea6f204261f6680b1579ce496acc0"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_arm_link6.mtl",
+      "size": 257,
+      "sha256": "55da6145d28a8c4c4b3a962897792f8a308849bb324388e09c0bbc3d8f357e0d"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_arm_link6.obj",
+      "size": 565888,
+      "sha256": "bed99c9c4ec7347617e11bb2e78af606298c01fd16a3fd1d756560e9d6358a10"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_arm_link7.mtl",
+      "size": 257,
+      "sha256": "4594bdd8ec7fd037798fb757158335a7661dfdbf145222fd9302a81f7914d941"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_arm_link7.obj",
+      "size": 578631,
+      "sha256": "3a88d2bd16e41ceb1694080988cf4c66552256d89edc3d476fbcb8682e567e9c"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_gripper_finger2.mtl",
+      "size": 246,
+      "sha256": "50dcab83bdb8642831044ce3728fc71504bbc5e80a2a0f0ba4b64eff302ae6ae"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_gripper_finger2.obj",
+      "size": 408180,
+      "sha256": "14761b42ed4990139e03be87d4a8339912ddc669ead36cb9938663eed40f908c"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_gripper_finger_link1.mtl",
+      "size": 257,
+      "sha256": "b0d678938375a31244b69dfc4c235cd5acba4e7bfd96d2bf1c82b8ec4d8f7512"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_gripper_finger_link1.obj",
+      "size": 385671,
+      "sha256": "176accc44e8d5af78e9fa8970261496447b327756f159765d872640c2e36cde3"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_gripper_finger_link2.mtl",
+      "size": 257,
+      "sha256": "43f7ac72651c9897f3690bd7d9a49de066416012ab00003b8f447e3aed26a700"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_gripper_finger_link2.obj",
+      "size": 479863,
+      "sha256": "ef6fda4c694c3863fa84240881997a49a4990e4e128a55505443593913bc6186"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_gripper_link.mtl",
+      "size": 257,
+      "sha256": "39c18dc18f5af75b18a80899cbd2cfa53baa366e21f80719dc1ab000196a47cc"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_gripper_link.obj",
+      "size": 225249,
+      "sha256": "39dcdbd1878badad82f28ad9942af4f631749d891a6d07dc7fb933163f8cbfd9"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_realsense_link.mtl",
+      "size": 257,
+      "sha256": "b95e339465ed6fda24e220b189224ac79770c002242738ee1d087fa225c87b6c"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/right_realsense_link.obj",
+      "size": 1229604,
+      "sha256": "d3c3a219b46776d98eb661c16e39cd892cc36bb722c616adc40640cccf225353"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/steer_motor_link1.STL",
+      "size": 833884,
+      "sha256": "c65f641c1cb62e1e7ca3957c08b6ebb411fd914a4908483faf69ecb6520dff34"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/steer_motor_link1.mtl",
+      "size": 257,
+      "sha256": "ca8917690013fa595333543ec4869526a29e37d1569513c7ac1b7d1995d4e90a"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/steer_motor_link1.obj",
+      "size": 1538799,
+      "sha256": "94660fe46b37184e276b5ea69a7ace92b478bcade56cd2cd9323145329ce67d2"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/steer_motor_link2.STL",
+      "size": 715784,
+      "sha256": "b7961835873a3dcbc61e07c77fc88d1cd975ee2f796bfc35990d381218cf67e8"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/steer_motor_link2.mtl",
+      "size": 257,
+      "sha256": "e567623884feb3020df0c54cddfa96e6d3de1c435cbae52ab8cde12762bfe4f3"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/steer_motor_link2.obj",
+      "size": 1333566,
+      "sha256": "a57cd653ea205ef0ab95f6cee078a96eaaef5547b5a68166c4b51f98b2813fae"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/steer_motor_link3.STL",
+      "size": 1318221,
+      "sha256": "8b362bd4b3a4c57a04d881e46d94138c494ae60712d6b75854e3aa63fa1a4c7c"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/steer_motor_link3.mtl",
+      "size": 257,
+      "sha256": "6c71bfa89b5dd13e9160626e8dbf65c19caca7eeaa1b33829ea9afb3c5d9b543"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/steer_motor_link3.obj",
+      "size": 1318221,
+      "sha256": "8b362bd4b3a4c57a04d881e46d94138c494ae60712d6b75854e3aa63fa1a4c7c"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/torso_link1.mtl",
+      "size": 257,
+      "sha256": "19a3fed0de0b172ae9ba7782fc2b2f97a06069d2420064dc7de2db5e23597949"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/torso_link1.obj",
+      "size": 2606650,
+      "sha256": "60352bbef5346ead8294f8f9215bf10c10d03da6cd3544a36515a1c11ec0bd40"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/torso_link2.mtl",
+      "size": 257,
+      "sha256": "337b298a8d72d3e5dd481afe3839dd31981c361e7f8476196cadb91c31397c27"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/torso_link2.obj",
+      "size": 1083483,
+      "sha256": "399a1a4ecdb6ea1b254970dee8af0f689aa7a15da4944ef608562731530010ca"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/torso_link3.mtl",
+      "size": 257,
+      "sha256": "2b8d195d39d0e94d6c522d1d94a6759ad1f07ef19164d9da98af2969ab6ee80c"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/torso_link3.obj",
+      "size": 908116,
+      "sha256": "422e2f51ee6b214d2304ba37c394ed174741bc0f5b9e980e6343c1e31ed81e71"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/torso_link4.mtl",
+      "size": 277,
+      "sha256": "d5bf80cfa11edda4f50ac757bdb641297328655c42ebf898e87715675c063873"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/torso_link4.obj",
+      "size": 7329476,
+      "sha256": "c73983626cb8f504575a89811c562af9566666671a6e74e6167c0a96090ae5f4"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/wheel_motor_link1.mtl",
+      "size": 257,
+      "sha256": "e74717428e4a5bd821d1c1e8b0092311f2ac55288bb94e653403e20580c1d521"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/wheel_motor_link1.obj",
+      "size": 13454,
+      "sha256": "313336f9a4bcc23849492e93d96ad2565201f813beb430d38efff1ae43a43eb1"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/wheel_motor_link2.mtl",
+      "size": 257,
+      "sha256": "8d5d8fbb5bf769cdcf02cad428f01c137335f5dcf52b7c71e358cb3d966d8774"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/wheel_motor_link2.obj",
+      "size": 12938,
+      "sha256": "cece54c698f60cb4c9a40ab58e6ec7c37617b6f562d98eec1250a54982b96680"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/wheel_motor_link3.mtl",
+      "size": 257,
+      "sha256": "c3092278b1edb6b8791c4a3414c2a2b2df8d289dd15641227d9f43b0913bb910"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/wheel_motor_link3.obj",
+      "size": 14181,
+      "sha256": "5245e4a6a4f297502d570cea73a930104c1583c0ae807531d53d119ac99b4cc9"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/zed_link.mtl",
+      "size": 257,
+      "sha256": "eb07b4d82adb3ca15b7419ec7b91ac73b35b0d8953d5ed24a7866db93c19a9a8"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/meshes/zed_link.obj",
+      "size": 606374,
+      "sha256": "3dedcaba3bfbecf76d5a4a40dc64e4acd513db5e2fc41492df94137a37ee7116"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/robot_config/three_views.png",
+      "size": 87237,
+      "sha256": "5612e030ce12c10997807b780071f7e2b28ec82baa6a29a0eab7a501e1cac831"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/task_data.json",
+      "size": 112396,
+      "sha256": "b80b4ea11598774c491f593df423982c17e9d68313b1e6383242c023178d00d9"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/assets/tool_catalog.json",
+      "size": 49129,
+      "sha256": "98429b9877e57916d0c022d3cafd40b873a2d97a1b17c9d39593d5d2f09a3441"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/geometry/assets/DejaVuSans-Bold.LICENSE.txt",
+      "size": 2417,
+      "sha256": "9b52892af0997554832c090c9a731ab1032284e1b3f654c8c696c4f5286f2d94"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/geometry/assets/DejaVuSans-Bold.ttf",
+      "size": 705684,
+      "sha256": "d1c3ff99f1e1ce1827a33efd4dad81f40babda06bff9e43bd7591c86662a287b"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/geometry/assets/move_tracked_point_human_ui.css",
+      "size": 7432,
+      "sha256": "ca3a081ec9d05ec8e3f371f7c636690ddf71d80c4d5120a3a976646636b12780"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/geometry/assets/move_tracked_point_human_ui.js",
+      "size": 38166,
+      "sha256": "a4f5d43d6e1d3c65645f06832b3abc98b7237f649555e842e7c00cb6e0e8c6f0"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/geometry/assets/r1pro_8dof_hf250_collision_aabbs.json",
+      "size": 53067,
+      "sha256": "a7a7c099ef2d39a91918e6fc5ad6d4a8d4f341e07d834ebcc1b1cb200df34b0b"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/geometry/assets/r1pro_8dof_hf250_kinematics.urdf",
+      "size": 11590,
+      "sha256": "e303a57e6d85cf054e390e0e645460b0e4be3c238f198289f9883e55f60ca4db"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/geometry/assets/r1pro_base_footprint_polygon.json",
+      "size": 3213,
+      "sha256": "8c559e6f537b59e91fc0768aa11b97f0944579f41b8dac79b79eede890db57e9"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/geometry/assets/r1pro_description_curobo_arm_no_torso.yaml",
+      "size": 14541,
+      "sha256": "42aede22733711f13cd7063d4e958dc27575f2763e811efa63d0b9388ed68aba"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/geometry/assets/r1pro_gripper_geometry_3mm.npz",
+      "size": 848294,
+      "sha256": "4320fc97090bd5342a6ce45100dfdc07c03a802a25ce697ba06584119be4f4ec"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/geometry/assets/r1pro_gripper_visual_mesh_open.npz",
+      "size": 215891,
+      "sha256": "d7ba61c53fa077fd4abb9b9f6d815413bbbabb7f0ba11483da63888ceb8ca9f8"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/geometry/assets/track_object_distance_human_ui.css",
+      "size": 2187,
+      "sha256": "697565910abf5bfd396f9a8630cd312e70f01799954b2ed521c10d5e97a42c7e"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/geometry/assets/track_object_distance_human_ui.js",
+      "size": 13284,
+      "sha256": "cdb400a3c77c60b9345355fa5567db4d91d23889b53afc9ac8dd9e23f25ab419"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/geometry/assets/trunk_vertical_lift/phase1_sine_manifold_table.json",
+      "size": 21221,
+      "sha256": "70d981ab976ac06c4ecfd5805d675e06a07323d6d4d083a54aebc5c25a6b4d4a"
+    },
+    {
+      "path": "mobilerua/robots/r1_pro/geometry/assets/trunk_vertical_lift/phase2_theta90_table.json",
+      "size": 3648,
+      "sha256": "9b937d25f0748ac5b0840851b4f483972bc36ae48bc1f64f60536902b18ca4a3"
+    }
+  ]
+}

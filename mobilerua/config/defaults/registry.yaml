@@ -1,0 +1,5 @@
+schema_version: 1
+environments:
+  b1k: mobilerua.envs.b1k.native:create
+  rab: mobilerua.envs.rab.native:create
+tasks: {}

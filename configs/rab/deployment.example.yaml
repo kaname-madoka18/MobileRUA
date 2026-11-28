@@ -1,0 +1,23 @@
+schema_version: 1
+simulator:
+  source: /opt/mobilerua/simulators/robot-agent-bench
+  revision: fa207f52d8da139f591f9dc590eb002c58f72383
+  environment_root: /opt/mobilerua/envs/robot-agent-bench
+runtime:
+  prefix: /opt/mobilerua/envs/behavior-py311
+  image: /opt/mobilerua/runtimes/behavior-py311.squashfs
+  sdk_site: /opt/mobilerua/envs/behavior-py311/lib/python3.11/site-packages
+  adapter_root: /opt/mobilerua/tools/sim_runner
+deployment:
+  owner: operator
+  ssh_identity: ~/.ssh/id_ed25519
+  workspace: /opt/mobilerua
+  remote_workspace: /opt/mobilerua
+  hosts: [simulation-host]
+  memory_budget_mib: 16384
+  cpu_quota: '1600%'
+  memory_max: 96G
+  runtime_seconds: 3600
+  recovery_shared_gpu: true
+  atomic_shared_gpu: true
+  cloth_shared_gpu: true

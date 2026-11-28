@@ -1,0 +1,1285 @@
+{
+  "schema": "b1k_official_100_tasks_v1",
+  "sources": [
+    {
+      "path": "src/benchmarks/b1k/assets/tasks/task.jsonl",
+      "sha256": "7dbb5f7f00a2e06c693dfbb3045e5c28e627b6179e775f1ad93ca4b61f08e6dc"
+    },
+    {
+      "path": "src/benchmarks/b1k/assets/tasks/B100_task_misc.csv",
+      "sha256": "f1533487a09b860150b2ec03ea36d1a0ad5962b0e1292ab28c1fd30ff276f837"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 0,
+      "official_id": 0,
+      "name": "turning_on_radio",
+      "display_name": "turning on radio",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 1,
+      "official_id": 1,
+      "name": "picking_up_trash",
+      "display_name": "picking up trash",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 2,
+      "official_id": 2,
+      "name": "putting_away_Halloween_decorations",
+      "display_name": "putting away Halloween decorations",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 3,
+      "official_id": 3,
+      "name": "cleaning_up_plates_and_food",
+      "display_name": "cleaning up plates and food",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 4,
+      "official_id": 4,
+      "name": "can_meat",
+      "display_name": "can meat",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 5,
+      "official_id": 5,
+      "name": "setting_mousetraps",
+      "display_name": "setting mousetraps",
+      "rooms": [
+        "bathroom_0"
+      ]
+    },
+    {
+      "id": 6,
+      "official_id": 6,
+      "name": "hiding_Easter_eggs",
+      "display_name": "hiding Easter eggs",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 7,
+      "official_id": 7,
+      "name": "picking_up_toys",
+      "display_name": "picking up toys",
+      "rooms": [
+        "childs_room_0",
+        "childs_room_1",
+        "childs_room_2",
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0"
+      ]
+    },
+    {
+      "id": 8,
+      "official_id": 8,
+      "name": "rearranging_kitchen_furniture",
+      "display_name": "rearranging kitchen furniture",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 9,
+      "official_id": 9,
+      "name": "putting_up_Christmas_decorations_inside",
+      "display_name": "putting up Christmas decorations inside",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 10,
+      "official_id": 10,
+      "name": "set_up_a_coffee_station_in_your_kitchen",
+      "display_name": "set up a coffee station in your kitchen",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 11,
+      "official_id": 11,
+      "name": "putting_dishes_away_after_cleaning",
+      "display_name": "putting dishes away after cleaning",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 12,
+      "official_id": 12,
+      "name": "preparing_lunch_box",
+      "display_name": "preparing lunch box",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 13,
+      "official_id": 13,
+      "name": "loading_the_car",
+      "display_name": "loading the car",
+      "rooms": [
+        "corridor_0",
+        "garage_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 14,
+      "official_id": 14,
+      "name": "carrying_in_groceries",
+      "display_name": "carrying in groceries",
+      "rooms": [
+        "corridor_0",
+        "garage_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 15,
+      "official_id": 15,
+      "name": "bringing_in_wood",
+      "display_name": "bringing in wood",
+      "rooms": [
+        "corridor_0",
+        "garage_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 16,
+      "official_id": 16,
+      "name": "moving_boxes_to_storage",
+      "display_name": "moving boxes to storage",
+      "rooms": [
+        "corridor_0",
+        "garage_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 17,
+      "official_id": 17,
+      "name": "bringing_water",
+      "display_name": "bringing water",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 18,
+      "official_id": 18,
+      "name": "tidying_bedroom",
+      "display_name": "tidying bedroom",
+      "rooms": [
+        "bathroom_1",
+        "bedroom_0",
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0"
+      ]
+    },
+    {
+      "id": 19,
+      "official_id": 19,
+      "name": "outfit_a_basic_toolbox",
+      "display_name": "outfit a basic toolbox",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "utility_room_0"
+      ]
+    },
+    {
+      "id": 20,
+      "official_id": 20,
+      "name": "sorting_vegetables",
+      "display_name": "sorting vegetables",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 21,
+      "official_id": 21,
+      "name": "collecting_childrens_toys",
+      "display_name": "collecting childrens toys",
+      "rooms": [
+        "childs_room_0",
+        "childs_room_1",
+        "childs_room_2",
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0"
+      ]
+    },
+    {
+      "id": 22,
+      "official_id": 22,
+      "name": "putting_shoes_on_rack",
+      "display_name": "putting shoes on rack",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 23,
+      "official_id": 23,
+      "name": "boxing_books_up_for_storage",
+      "display_name": "boxing books up for storage",
+      "rooms": [
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 24,
+      "official_id": 24,
+      "name": "storing_food",
+      "display_name": "storing food",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 25,
+      "official_id": 25,
+      "name": "clearing_food_from_table_into_fridge",
+      "display_name": "clearing food from table into fridge",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 26,
+      "official_id": 26,
+      "name": "assembling_gift_baskets",
+      "display_name": "assembling gift baskets",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 27,
+      "official_id": 27,
+      "name": "sorting_household_items",
+      "display_name": "sorting household items",
+      "rooms": [
+        "bathroom_0",
+        "bathroom_1",
+        "bedroom_0",
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0"
+      ]
+    },
+    {
+      "id": 28,
+      "official_id": 28,
+      "name": "getting_organized_for_work",
+      "display_name": "getting organized for work",
+      "rooms": [
+        "bedroom_0",
+        "bedroom_1",
+        "bedroom_2"
+      ]
+    },
+    {
+      "id": 29,
+      "official_id": 29,
+      "name": "clean_up_your_desk",
+      "display_name": "clean up your desk",
+      "rooms": [
+        "childs_room_0",
+        "childs_room_1",
+        "childs_room_2",
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0"
+      ]
+    },
+    {
+      "id": 30,
+      "official_id": 30,
+      "name": "setting_the_fire",
+      "display_name": "setting the fire",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 31,
+      "official_id": 31,
+      "name": "clean_boxing_gloves",
+      "display_name": "clean boxing gloves",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "utility_room_0"
+      ]
+    },
+    {
+      "id": 32,
+      "official_id": 32,
+      "name": "wash_a_baseball_cap",
+      "display_name": "wash a baseball cap",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "utility_room_0"
+      ]
+    },
+    {
+      "id": 33,
+      "official_id": 33,
+      "name": "wash_dog_toys",
+      "display_name": "wash dog toys",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "utility_room_0"
+      ]
+    },
+    {
+      "id": 34,
+      "official_id": 34,
+      "name": "hanging_pictures",
+      "display_name": "hanging pictures",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 35,
+      "official_id": 35,
+      "name": "attach_a_camera_to_a_tripod",
+      "display_name": "attach a camera to a tripod",
+      "rooms": [
+        "bedroom_0",
+        "bedroom_1",
+        "bedroom_2"
+      ]
+    },
+    {
+      "id": 36,
+      "official_id": 36,
+      "name": "clean_a_patio",
+      "display_name": "clean a patio",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 37,
+      "official_id": 37,
+      "name": "clean_a_trumpet",
+      "display_name": "clean a trumpet",
+      "rooms": [
+        "bedroom_0",
+        "bedroom_1",
+        "bedroom_2"
+      ]
+    },
+    {
+      "id": 38,
+      "official_id": 38,
+      "name": "spraying_for_bugs",
+      "display_name": "spraying for bugs",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 39,
+      "official_id": 39,
+      "name": "spraying_fruit_trees",
+      "display_name": "spraying fruit trees",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 40,
+      "official_id": 40,
+      "name": "make_microwave_popcorn",
+      "display_name": "make microwave popcorn",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 41,
+      "official_id": 41,
+      "name": "cook_cabbage",
+      "display_name": "cook cabbage",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 42,
+      "official_id": 42,
+      "name": "chop_an_onion",
+      "display_name": "chop an onion",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 43,
+      "official_id": 43,
+      "name": "slicing_vegetables",
+      "display_name": "slicing vegetables",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 44,
+      "official_id": 44,
+      "name": "chopping_wood",
+      "display_name": "chopping wood",
+      "rooms": [
+        "corridor_0",
+        "garage_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 45,
+      "official_id": 45,
+      "name": "cook_hot_dogs",
+      "display_name": "cook hot dogs",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 46,
+      "official_id": 46,
+      "name": "cook_bacon",
+      "display_name": "cook bacon",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 47,
+      "official_id": 47,
+      "name": "freeze_pies",
+      "display_name": "freeze pies",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 48,
+      "official_id": 48,
+      "name": "canning_food",
+      "display_name": "canning food",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 49,
+      "official_id": 49,
+      "name": "make_pizza",
+      "display_name": "make pizza",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 50,
+      "official_id": 50,
+      "name": "freeze_fruit",
+      "display_name": "freeze fruit",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 51,
+      "official_id": 51,
+      "name": "cook_a_brisket",
+      "display_name": "cook a brisket",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 52,
+      "official_id": 52,
+      "name": "sorting_bottles_cans_and_paper",
+      "display_name": "sorting bottles cans and paper",
+      "rooms": [
+        "kitchen_0",
+        "corridor_0",
+        "garden_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 53,
+      "official_id": 53,
+      "name": "tidying_living_room",
+      "display_name": "tidying living room",
+      "rooms": [
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 54,
+      "official_id": 54,
+      "name": "putting_away_toys",
+      "display_name": "putting away toys",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 55,
+      "official_id": 55,
+      "name": "re_shelving_library_books",
+      "display_name": "re shelving library books",
+      "rooms": [
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 56,
+      "official_id": 56,
+      "name": "make_rose_centerpieces",
+      "display_name": "make rose centerpieces",
+      "rooms": [
+        "bathroom_0",
+        "corridor_0",
+        "garage_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 57,
+      "official_id": 57,
+      "name": "sweeping_garage",
+      "display_name": "sweeping garage",
+      "rooms": [
+        "garage_0",
+        "corridor_0"
+      ]
+    },
+    {
+      "id": 58,
+      "official_id": 58,
+      "name": "stacking_wood",
+      "display_name": "stacking wood",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 59,
+      "official_id": 59,
+      "name": "organizing_art_supplies",
+      "display_name": "organizing art supplies",
+      "rooms": [
+        "bathroom_0",
+        "bedroom_0",
+        "bedroom_1",
+        "bedroom_2",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 60,
+      "official_id": 60,
+      "name": "scrubbing_bathroom_floor",
+      "display_name": "scrubbing bathroom floor",
+      "rooms": [
+        "bathroom_0",
+        "bathroom_1",
+        "garden_0"
+      ]
+    },
+    {
+      "id": 61,
+      "official_id": 61,
+      "name": "bringing_paper_to_recycling",
+      "display_name": "bringing paper to recycling",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 62,
+      "official_id": 62,
+      "name": "halve_an_egg",
+      "display_name": "halve an egg",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 63,
+      "official_id": 63,
+      "name": "installing_smoke_detectors",
+      "display_name": "installing smoke detectors",
+      "rooms": [
+        "corridor_0",
+        "kitchen_0",
+        "living_room_0",
+        "garden_0"
+      ]
+    },
+    {
+      "id": 64,
+      "official_id": 64,
+      "name": "setting_the_table",
+      "display_name": "setting the table",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 65,
+      "official_id": 65,
+      "name": "unloading_the_car",
+      "display_name": "unloading the car",
+      "rooms": [
+        "garage_0",
+        "corridor_0",
+        "living_room_0",
+        "kitchen_0",
+        "garden_0"
+      ]
+    },
+    {
+      "id": 66,
+      "official_id": 66,
+      "name": "turning_out_all_lights_before_sleep",
+      "display_name": "turning out all lights before sleep",
+      "rooms": [
+        "corridor_0",
+        "utility_room_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 67,
+      "official_id": 67,
+      "name": "boxing_food_after_dinner",
+      "display_name": "boxing food after dinner",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 68,
+      "official_id": 68,
+      "name": "cleaning_up_branches_and_twigs",
+      "display_name": "cleaning up branches and twigs",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "garage_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 69,
+      "official_id": 69,
+      "name": "vacuuming_floors",
+      "display_name": "vacuuming floors",
+      "rooms": [
+        "bedroom_0",
+        "bedroom_1",
+        "bedroom_2",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 70,
+      "official_id": 70,
+      "name": "thawing_frozen_food",
+      "display_name": "thawing frozen food",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 71,
+      "official_id": 71,
+      "name": "clean_your_rusty_garden_tools",
+      "display_name": "clean your rusty garden tools",
+      "rooms": [
+        "corridor_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "garage_0"
+      ]
+    },
+    {
+      "id": 72,
+      "official_id": 72,
+      "name": "cook_a_frozen_pie",
+      "display_name": "cook a frozen pie",
+      "rooms": [
+        "kitchen_0"
+      ]
+    },
+    {
+      "id": 73,
+      "official_id": 73,
+      "name": "organizing_school_stuff",
+      "display_name": "organizing school stuff",
+      "rooms": [
+        "bedroom_0",
+        "closet_0",
+        "closet_1",
+        "garden_0",
+        "corridor_0",
+        "bathroom_1"
+      ]
+    },
+    {
+      "id": 74,
+      "official_id": 74,
+      "name": "carrying_out_garden_furniture",
+      "display_name": "carrying out garden furniture",
+      "rooms": [
+        "corridor_0",
+        "dining_room_0",
+        "entryway_0",
+        "garden_0",
+        "kitchen_0",
+        "living_room_0",
+        "living_room_1"
+      ]
+    },
+    {
+      "id": 75,
+      "official_id": 75,
+      "name": "put_together_a_basic_pruning_kit",
+      "display_name": "put together a basic pruning kit",
+      "rooms": [
+        "garage_0",
+        "corridor_0",
+        "garden_0"
+      ]
+    },
+    {
+      "id": 76,
+      "official_id": 76,
+      "name": "dispose_of_glass",
+      "display_name": "dispose of glass",
+      "rooms": [
+        "bathroom_0",
+        "bedroom_0"
+      ]
+    },
+    {
+      "id": 77,
+      "official_id": 77,
+      "name": "installing_a_modem",
+      "display_name": "installing a modem",
+      "rooms": [
+        "bedroom_0",
+        "entryway_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 78,
+      "official_id": 78,
+      "name": "make_cabinet_doors",
+      "display_name": "make cabinet doors",
+      "rooms": [
+        "bedroom_0",
+        "entryway_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 79,
+      "official_id": 79,
+      "name": "polishing_shoes",
+      "display_name": "polishing shoes",
+      "rooms": [
+        "bedroom_0",
+        "bathroom_0"
+      ]
+    },
+    {
+      "id": 80,
+      "official_id": 80,
+      "name": "clean_up_broken_glass",
+      "display_name": "clean up broken glass",
+      "rooms": [
+        "dining_room_0",
+        "corridor_0",
+        "bar_0",
+        "kitchen_0",
+        "bathroom_0"
+      ]
+    },
+    {
+      "id": 81,
+      "official_id": 81,
+      "name": "packing_meal_for_delivery",
+      "display_name": "packing meal for delivery",
+      "rooms": [
+        "kitchen_0",
+        "bar_0"
+      ]
+    },
+    {
+      "id": 82,
+      "official_id": 82,
+      "name": "store_batteries",
+      "display_name": "store batteries",
+      "rooms": [
+        "bedroom_0",
+        "entryway_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 83,
+      "official_id": 83,
+      "name": "store_honey",
+      "display_name": "store honey",
+      "rooms": [
+        "bedroom_0",
+        "entryway_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 84,
+      "official_id": 84,
+      "name": "tidying_bathroom",
+      "display_name": "tidying bathroom",
+      "rooms": [
+        "bathroom_0",
+        "bedroom_0"
+      ]
+    },
+    {
+      "id": 85,
+      "official_id": 85,
+      "name": "putting_dirty_dishes_in_sink",
+      "display_name": "putting dirty dishes in sink",
+      "rooms": [
+        "kitchen_0",
+        "bar_0",
+        "dining_room_0",
+        "corridor_0"
+      ]
+    },
+    {
+      "id": 86,
+      "official_id": 86,
+      "name": "make_gift_bags_for_baby_showers",
+      "display_name": "make gift bags for baby showers",
+      "rooms": [
+        "bedroom_0",
+        "entryway_0",
+        "kitchen_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 87,
+      "official_id": 87,
+      "name": "collecting_aluminum_cans",
+      "display_name": "collecting aluminum cans",
+      "rooms": [
+        "bathroom_0",
+        "bedroom_0"
+      ]
+    },
+    {
+      "id": 88,
+      "official_id": 88,
+      "name": "rearrange_your_room",
+      "display_name": "rearrange your room",
+      "rooms": [
+        "bedroom_0",
+        "bathroom_0"
+      ]
+    },
+    {
+      "id": 89,
+      "official_id": 89,
+      "name": "installing_a_fax_machine",
+      "display_name": "installing a fax machine",
+      "rooms": [
+        "corridor_0",
+        "private_office_0",
+        "private_office_1",
+        "private_office_2",
+        "private_office_3",
+        "copy_room_0",
+        "shared_office_0"
+      ]
+    },
+    {
+      "id": 90,
+      "official_id": 90,
+      "name": "composting_waste",
+      "display_name": "composting waste",
+      "rooms": [
+        "entryway_0",
+        "kitchen_0",
+        "bedroom_0",
+        "living_room_0"
+      ]
+    },
+    {
+      "id": 91,
+      "official_id": 91,
+      "name": "store_produce",
+      "display_name": "store produce",
+      "rooms": [
+        "kitchen_0"
+      ]
+    },
+    {
+      "id": 92,
+      "official_id": 92,
+      "name": "installing_a_scanner",
+      "display_name": "installing a scanner",
+      "rooms": [
+        "corridor_0",
+        "private_office_0",
+        "private_office_1",
+        "private_office_2",
+        "private_office_3",
+        "copy_room_0",
+        "shared_office_0"
+      ]
+    },
+    {
+      "id": 93,
+      "official_id": 93,
+      "name": "clean_a_keyboard",
+      "display_name": "clean a keyboard",
+      "rooms": [
+        "private_office_0",
+        "private_office_1",
+        "private_office_2",
+        "private_office_3",
+        "shared_office_0",
+        "corridor_0"
+      ]
+    },
+    {
+      "id": 94,
+      "official_id": 94,
+      "name": "dispose_of_batteries",
+      "display_name": "dispose of batteries",
+      "rooms": [
+        "copy_room_0",
+        "corridor_0",
+        "private_office_0",
+        "private_office_1",
+        "private_office_2",
+        "private_office_3",
+        "shared_office_0"
+      ]
+    },
+    {
+      "id": 95,
+      "official_id": 95,
+      "name": "cook_brussels_sprouts",
+      "display_name": "cook brussels sprouts",
+      "rooms": [
+        "bar_0",
+        "corridor_0",
+        "kitchen_0"
+      ]
+    },
+    {
+      "id": 96,
+      "official_id": 96,
+      "name": "cook_broccolini",
+      "display_name": "cook broccolini",
+      "rooms": [
+        "kitchen_0"
+      ]
+    },
+    {
+      "id": 97,
+      "official_id": 97,
+      "name": "setup_a_bar_for_a_cocktail_party",
+      "display_name": "setup a bar for a cocktail party",
+      "rooms": [
+        "bar_0",
+        "corridor_0",
+        "kitchen_0",
+        "dining_room_0"
+      ]
+    },
+    {
+      "id": 98,
+      "official_id": 98,
+      "name": "laying_tile_floors",
+      "display_name": "laying tile floors",
+      "rooms": [
+        "bathroom_0",
+        "corridor_0",
+        "empty_room_0",
+        "private_office_0",
+        "private_office_1",
+        "private_office_2",
+        "private_office_3",
+        "copy_room_0",
+        "shared_office_0",
+        "conference_hall_0",
+        "meeting_room_0"
+      ]
+    },
+    {
+      "id": 99,
+      "official_id": 99,
+      "name": "sorting_books_on_shelf",
+      "display_name": "sorting books on shelf",
+      "rooms": [
+        "living_room_0"
+      ]
+    }
+  ]
+}

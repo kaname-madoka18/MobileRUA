@@ -1,0 +1,127 @@
+<mujoco model="arena_g1_arm_kinematics_only">
+  <compiler angle="radian" />
+  <option gravity="0 0 0" />
+  <worldbody>
+    <body name="base_link">
+      <site name="base_link" size=".001" />
+      <body name="body_link1" pos="0 0 0.64850002527236938" quat="1 0 0 0">
+        <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+        <joint name="idx01_body_joint1" type="slide" pos="0 0 0" axis="0 0 1" range="0 0.55000001192092896" limited="true" />
+        <site name="body_link1" size=".001" />
+        <body name="body_link2" pos="0.13099999725818634 0 0" quat="-0.70710678118654746 0.70710678118654757 0 0">
+          <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+          <joint name="idx02_body_joint2" type="hinge" pos="0 0 0" axis="0 0 1" range="0 1.5707963267948966" limited="true" />
+          <site name="body_link2" size=".001" />
+          <body name="head_link1" pos="0 -0.44100001454353333 0" quat="0.70710678118654746 0.70710678118654757 0 0">
+            <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+            <joint name="idx11_head_joint1" type="hinge" pos="0 0 0" axis="0 0 1" range="-1.5707963267948966 1.5707963267948966" limited="true" />
+            <site name="head_link1" size=".001" />
+            <body name="head_link2" pos="0.050237998366355896 0 0.060065001249313354" quat="-0.70710678118654746 0.70710678118654757 0 0">
+              <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+              <joint name="idx12_head_joint2" type="hinge" pos="0 0 0" axis="0 0 1" range="-0.34906581710935231 0.52359877559829882" limited="true" />
+              <site name="head_link2" size=".001" />
+            </body>
+          </body>
+          <body name="arm_base_link" pos="0 -0.30500000715255737 0" quat="0.70710678118654746 0.70710678118654757 0 0">
+            <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+            <site name="arm_base_link" size=".001" />
+            <body name="arm_l_base_link" pos="0 0.02500000037252903 0" quat="-0.70710678118654746 0.70710678118654757 0 0">
+              <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+              <site name="arm_l_base_link" size=".001" />
+              <body name="arm_l_link1" pos="0 0 0.1859000027179718" quat="1 0 0 0">
+                <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+                <joint name="idx21_arm_l_joint1" type="hinge" pos="0 0 0" axis="0 0 1" range="-3.1415926535897931 3.1415926535897931" limited="true" />
+                <site name="arm_l_link1" size=".001" />
+                <body name="arm_l_link2" pos="0 0 0" quat="0.49999999999999989 -0.50000000000000011 -0.50000000000000011 0.50000000000000011">
+                  <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+                  <joint name="idx22_arm_l_joint2" type="hinge" pos="0 0 0" axis="0 0 1" range="-3.1415926535897931 3.1415926535897931" limited="true" />
+                  <site name="arm_l_link2" size=".001" />
+                  <body name="arm_l_link3" pos="0 -0.30500000715255737 0" quat="0.50000002980232328 0.499999970197675 0.50000002980232305 -0.499999970197675">
+                    <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+                    <joint name="idx23_arm_l_joint3" type="hinge" pos="0 0 0" axis="0 0 1" range="-3.1415926535897931 3.1415926535897931" limited="true" />
+                    <site name="arm_l_link3" size=".001" />
+                    <body name="arm_l_link4" pos="0 0 0" quat="-3.090862026860686e-08 3.0908620192683869e-08 -0.70710678118654691 0.70710678118654691">
+                      <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+                      <joint name="idx24_arm_l_joint4" type="hinge" pos="0 0 0" axis="0 0 1" range="-3.1415926535897931 3.1415926535897931" limited="true" />
+                      <site name="arm_l_link4" size=".001" />
+                      <body name="arm_l_link5" pos="0 -0.19750000536441803 0" quat="3.090862026860686e-08 -3.0908620192683869e-08 -0.70710678118654691 0.70710678118654691">
+                        <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+                        <joint name="idx25_arm_l_joint5" type="hinge" pos="0 0 0" axis="0 0 1" range="-3.1415926535897931 3.1415926535897931" limited="true" />
+                        <site name="arm_l_link5" size=".001" />
+                        <body name="arm_l_link6" pos="0 0 0" quat="-0.70710678118654746 0.70710678118654757 0 0">
+                          <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+                          <joint name="idx26_arm_l_joint6" type="hinge" pos="0 0 0" axis="0 0 1" range="-3.1415926535897931 3.1415926535897931" limited="true" />
+                          <site name="arm_l_link6" size=".001" />
+                          <body name="arm_l_end_link" pos="0 -0.18050000071525574 0" quat="0.70710678118654746 0.70710678118654757 0 0">
+                            <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+                            <joint name="idx27_arm_l_joint7" type="hinge" pos="0 0 0" axis="0 0 1" range="-3.1415926535897931 3.1415926535897931" limited="true" />
+                            <site name="arm_l_end_link" size=".001" />
+                            <body name="gripper_l_base_link" pos="0 0 0" quat="0.70710678118654746 7.8504622934188746e-17 7.8504622934188709e-17 0.70710678118654757">
+                              <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+                              <site name="gripper_l_base_link" size=".001" />
+                              <body name="gripper_l_center_link" pos="0 0 0.14307999610900879" quat="-0.70710678118654746 0 0 0.70710678118654757">
+                                <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+                                <site name="gripper_l_center_link" size=".001" />
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="arm_r_base_link" pos="0 -0.02500000037252903 0" quat="-3.090862026860686e-08 3.0908620192683869e-08 -0.70710678118654691 0.70710678118654691">
+              <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+              <site name="arm_r_base_link" size=".001" />
+              <body name="arm_r_link1" pos="0 0 0.18799999356269836" quat="1 0 0 0">
+                <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+                <joint name="idx61_arm_r_joint1" type="hinge" pos="0 0 0" axis="0 0 1" range="-3.1415926535897931 3.1415926535897931" limited="true" />
+                <site name="arm_r_link1" size=".001" />
+                <body name="arm_r_link2" pos="0 0 0" quat="-0.49999999999999989 0.50000000000000011 -0.50000000000000011 0.50000000000000011">
+                  <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+                  <joint name="idx62_arm_r_joint2" type="hinge" pos="0 0 0" axis="0 0 1" range="-3.1415926535897931 3.1415926535897931" limited="true" />
+                  <site name="arm_r_link2" size=".001" />
+                  <body name="arm_r_link3" pos="0 -0.30500000715255737 0" quat="0.49999997019767495 0.50000002980232328 -0.49999997019767495 0.50000002980232328">
+                    <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+                    <joint name="idx63_arm_r_joint3" type="hinge" pos="0 0 0" axis="0 0 1" range="-3.1415926535897931 3.1415926535897931" limited="true" />
+                    <site name="arm_r_link3" size=".001" />
+                    <body name="arm_r_link4" pos="0 0 0" quat="-3.090862026860686e-08 3.0908620192683869e-08 -0.70710678118654691 0.70710678118654691">
+                      <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+                      <joint name="idx64_arm_r_joint4" type="hinge" pos="0 0 0" axis="0 0 1" range="-3.1415926535897931 3.1415926535897931" limited="true" />
+                      <site name="arm_r_link4" size=".001" />
+                      <body name="arm_r_link5" pos="0 -0.19750000536441803 0" quat="3.090862026860686e-08 -3.0908620192683869e-08 -0.70710678118654691 0.70710678118654691">
+                        <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+                        <joint name="idx65_arm_r_joint5" type="hinge" pos="0 0 0" axis="0 0 1" range="-3.1415926535897931 3.1415926535897931" limited="true" />
+                        <site name="arm_r_link5" size=".001" />
+                        <body name="arm_r_link6" pos="0 0 0" quat="-0.70710678118654746 0.70710678118654757 0 0">
+                          <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+                          <joint name="idx66_arm_r_joint6" type="hinge" pos="0 0 0" axis="0 0 1" range="-3.1415926535897931 3.1415926535897931" limited="true" />
+                          <site name="arm_r_link6" size=".001" />
+                          <body name="arm_r_end_link" pos="0 -0.18050000071525574 0" quat="0.70710678118654746 0.70710678118654757 0 0">
+                            <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+                            <joint name="idx67_arm_r_joint7" type="hinge" pos="0 0 0" axis="0 0 1" range="-3.1415926535897931 3.1415926535897931" limited="true" />
+                            <site name="arm_r_end_link" size=".001" />
+                            <body name="gripper_r_base_link" pos="0 0 0" quat="-0.70710678118654746 7.8504622934188746e-17 -7.8504622934188709e-17 0.70710678118654757">
+                              <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+                              <site name="gripper_r_base_link" size=".001" />
+                              <body name="gripper_r_center_link" pos="0 0 0.14307999610900879" quat="-0.70710678118654746 0 0 0.70710678118654757">
+                                <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+                                <site name="gripper_r_center_link" size=".001" />
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,7 @@
+schema_version: 1
+extends: profile.yaml
+purpose: main_evaluation
+selection:
+  task: prepare_to_leave
+  saved_episode: 1
+  family: room

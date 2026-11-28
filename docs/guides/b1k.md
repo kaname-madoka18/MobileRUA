@@ -1,0 +1,66 @@
+# BEHAVIOR-1K (B1K) Guide
+
+MobileRUA evaluates the Galaxea **R1 Pro v2** embodiment on **BEHAVIOR-1K (`OmniGibson v3.9.1`)** using 26 literal observation-grounded primitives, ORB-SLAM3 RGB-D localization with GT depth mapping, and cuRobo motion planning.
+
+All paths below follow the canonical workspace layout (`/opt/mobilerua`, `$MOBILERUA_WORKSPACE`) documented in the top-level [README](../../README.md).
+
+## Prerequisites
+
+1. **BEHAVIOR-1K `v3.9.1`** at `/opt/mobilerua/simulators/behavior-1k` (commit `26f2c7ef7b9cf96bd0414f81e1e751e493762779`) and dataset root `/opt/mobilerua/datasets/behavior-1k` (`behavior-1k-assets`, `omnigibson-robot-assets`, `2026-challenge-task-instances`, `omnigibson.key`).
+2. **External R1 Pro asset bundle** (`mobilerua/robots/r1_pro/asset_manifest.json`, bundle digest `7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859`) cached at `/opt/mobilerua/assets/r1_pro/7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859`.
+3. **CUDA motion & IK runtimes**:
+   - Python 3.11 simulator runtime at `/opt/mobilerua/envs/behavior-py311` (optional squashfs `/opt/mobilerua/runtimes/behavior-py311.squashfs`)
+   - `cuRobo 0.9.0` Python at `/opt/mobilerua/envs/curobo-v090/bin/python`
+   - R1 Pro IK / geometry Python at `/opt/mobilerua/envs/r1pro-ik/bin/python`
+   - `ORB-SLAM3` deployment manifest at `/opt/mobilerua/runtimes/orbslam3/manifest.json`
+   - Remote GPU task runner tools at `/opt/mobilerua/tools/sim_runner`
+
+## External Robot Asset Setup
+
+Populate the content-addressed R1 Pro asset cache from an upstream R1 Pro seed directory and bind it into `/opt/mobilerua/MobileRUA`:
+
+```bash
+python -m mobilerua.robots.r1_pro.asset_cache populate \
+  --source-root /path/to/r1pro-asset-seed \
+  --cache-directory /opt/mobilerua/assets/r1_pro
+
+python -m mobilerua.robots.r1_pro.asset_cache bind \
+  --root /opt/mobilerua/assets/r1_pro/7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859
+```
+
+All bound asset paths remain untracked via `.gitignore` and excluded from sdist/wheel builds via `MANIFEST.in`.
+
+## Running Evaluations
+
+### 1. Site Configuration & GPU Validation
+
+Copy `configs/b1k/deployment.example.yaml` to `configs/b1k/deployment.local.yaml` (gitignored via `*.local.yaml`), adjust `deployment.hosts` and `deployment.owner`, and run GPU validation:
+
+```bash
+python -m mobilerua.runtime.b1k.cli validate \
+  --config configs/b1k/deployment.local.yaml \
+  --run /opt/mobilerua/outputs/b1k/gpu-validation \
+  --force
+```
+
+Then run the read-only deployment readiness check before launching simulator rollouts:
+
+```bash
+python scripts/evaluation/b1k/reproduce.py check \
+  --site configs/b1k/deployment.local.yaml
+```
+
+### 2. Closed-Loop Evaluation & Recorded Replay
+
+```bash
+# Launch online closed-loop evaluation (e.g., task001 picking_up_trash)
+python scripts/evaluation/b1k/reproduce.py run \
+  --site configs/b1k/deployment.local.yaml \
+  --output /opt/mobilerua/outputs/b1k/eval-task001
+
+# Deterministic replay of a recorded primitive trajectory
+python scripts/evaluation/b1k/reproduce.py replay \
+  --site configs/b1k/deployment.local.yaml \
+  --reference-job /path/to/reference-job \
+  --output /opt/mobilerua/outputs/b1k/replay
+```

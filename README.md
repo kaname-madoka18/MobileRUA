@@ -1,0 +1,243 @@
+<div align="center">
+
+# MobileRUA: An Agent Framework for Household Mobile Manipulation
+
+[![Code](https://img.shields.io/badge/Code-Available-2ea44f?logo=github)](#installation)
+[![Demo](https://img.shields.io/badge/Demo-Video-2ea44f?logo=youtube)](#demo)
+[![Project Page](https://img.shields.io/badge/Project%20Page-Coming%20Soon-lightgrey?logo=googlechrome&logoColor=white)](#release-plan)
+[![Trajectories](https://img.shields.io/badge/Trajectories-Coming%20Soon-yellow?logo=huggingface&logoColor=black)](#release-plan)
+[![arXiv](https://img.shields.io/badge/arXiv-Coming%20Soon-b31b1b?logo=arxiv&logoColor=white)](#release-plan)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](#installation)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+</div>
+
+<p align="center">
+  <img src="assets/teaser.png" alt="MobileRUA: An Agent Framework for Household Mobile Manipulation" width="100%" />
+</p>
+
+**MobileRUA** is an open-source embodied agent framework for long-horizon household mobile manipulation. By pairing **multi-scale spatial prompts** (online SLAM BEV, reachability masks, and 3D grasp previews) with **hierarchical goal- and motion-level primitives**, MobileRUA enables generalist agents to navigate, manipulate, and recover across multi-room household environments. It provides unified embodiment control, RGB-D perception/mapping, motion planning, and evaluation runners for **Galaxea R1 Pro (BEHAVIOR-1K)** and **AgiBot G1 (RobotAgentBench)**, achieving **0.5485 Mean Q-Score** and **42.0% Success Rate** across all 100 BEHAVIOR-1K tasks and **70.49 Avg.** on RobotAgentBench.
+
+---
+
+## Demo
+
+https://github.com/user-attachments/assets/4a51f808-4641-4b3b-8825-b7a77aac446c
+
+*Closed-loop grasp planning, 3D SLAM navigation, and multi-room household manipulation rollouts in BEHAVIOR-1K.*
+
+---
+
+## Release Plan
+
+| Stage | Deliverable | Status | Resource Link |
+| :--- | :--- | :--- | :--- |
+| **Stage 1** | 📦 **Core Framework & Embodiment Controllers** (BEHAVIOR-1K R1 Pro v2 & RobotAgentBench AgiBot G1) | ✅ Released | [Repository Structure](#repository-structure) |
+| **Stage 1** | 🎬 **Demo Video** | ✅ Released | [Demo](#demo) |
+| **Stage 1** | 🌐 **Project Page** | 🚧 Coming Soon | *Coming soon* |
+| **Stage 2** | 🗂️ **Evaluation Trajectories & Asset Mirror** (Hugging Face dataset & external asset bundle) | 🚧 Coming Soon | *Coming soon* |
+| **Stage 3** | 📄 **Technical Paper** | 🚧 Coming Soon | *Coming soon* |
+
+---
+
+## One-Click AI Agent Setup & Run Prompt
+
+Copy and paste the prompt below into your coding agent (**Codex**, **Claude Code**, **Cursor**, or **Antigravity**) inside `/opt/mobilerua` to bootstrap the package, verify offline tests, prepare your simulation workspace, and launch an evaluation:
+
+````text
+Set up and run MobileRUA in this workspace following the repository's canonical layout (/opt/mobilerua):
+
+1. Locate or clone MobileRUA at /opt/mobilerua/MobileRUA, create a Python 3.10+ virtual environment, install `pip install -e ".[all,test]"`, and run `pytest -q tests` to verify all offline unit and contract checks pass.
+2. Inspect what simulator and asset directories already exist under /opt/mobilerua (specifically simulators/behavior-1k, datasets/behavior-1k, assets/r1_pro, simulators/robot-agent-bench, envs/behavior-py311, envs/curobo-v090, envs/r1pro-ik, runtimes/orbslam3, and checkpoints/sam3.pt). Ask me once for any missing local paths, target SSH host/GPU settings, and which benchmark (B1K or RAB) and task I want to run.
+3. Follow the Simulation Environment Setup section in README.md to bind the external R1 Pro asset cache (`mobilerua.robots.r1_pro.asset_cache`), copy the matching `configs/<b1k|rab>/deployment.example.yaml` to `deployment.local.yaml`, and update only local overrides without modifying tracked files.
+4. For B1K, run `python -m mobilerua.runtime.b1k.cli validate --config configs/b1k/deployment.local.yaml --run /opt/mobilerua/outputs/b1k/gpu-validation --force`, point `runtime.curobo_manifest` to the generated manifest, verify `python scripts/evaluation/b1k/reproduce.py check --site configs/b1k/deployment.local.yaml` returns `passed: true`, and launch `scripts/evaluation/b1k/reproduce.py run`.
+5. For RAB, start `python -m mobilerua.perception.rab.sam3_server --host 127.0.0.1 --port 8123 --checkpoint /opt/mobilerua/checkpoints/sam3.pt`, export `RAB_SAM3_URL=http://127.0.0.1:8123`, and launch `scripts/evaluation/rab/reproduce.py run`.
+6. Report the exact output directory, native task score/success, and verify all GPU processes are cleanly released afterwards.
+````
+
+---
+
+## Key Features & Benchmark Matrix
+
+| Capability | BEHAVIOR-1K (`b1k`) | RobotAgentBench (`rab`) |
+| :--- | :--- | :--- |
+| **Embodiment** | Galaxea R1 Pro v2 (`8-DOF` arms, `4-DOF` torso, holonomic base, `±20 N` finger effort) | AgiBot G1 (`22-DOF` action space at `20 Hz`) |
+| **Action / Observation** | `27-D` actions at `30 Hz`, `65-D` proprioception, head + left/right wrist RGB-D + BEV | `22-D` actions at `20 Hz`, calibrated head + left/right wrist RGB-D |
+| **Primitive Interface** | 26 literal primitives via sandboxed persistent cell runtime (`mobilerua/commands/b1k/cell_runtime/`) | 15 literal primitives (`mobilerua/commands/rab/protocol.py`) |
+| **Localization & Mapping** | ORB-SLAM3 RGB-D odometry + CUDA/Torch voxel mapping | Calibrated pinhole RGB-D ray projection + HTTP SAM3 segmentation |
+| **Motion Planning** | cuRobo `0.9.0` manipulation & base MPC (`configs/b1k/planner/`) | Bounded DLS-IK + obstacle-free Cartesian line/joint trajectory planner |
+
+---
+
+## Installation
+
+Create an isolated Python `3.10+` environment and install MobileRUA with optional benchmark extras:
+
+```bash
+git clone <your-org>/MobileRUA.git /opt/mobilerua/MobileRUA
+cd /opt/mobilerua/MobileRUA
+
+python -m venv .venv && source .venv/bin/activate
+pip install --upgrade pip
+
+pip install -e ".[all,test]"   # Full core + B1K + RAB + pytest dependencies
+# Or install per benchmark:
+# pip install -e ".[b1k]"      # BEHAVIOR-1K + R1 Pro dependencies only
+# pip install -e ".[rab]"      # RobotAgentBench + AgiBot G1 dependencies only
+```
+
+Run the offline CPU test suite:
+
+```bash
+pytest -q tests
+```
+
+---
+
+## Simulation Environment Build Tutorial
+
+MobileRUA keeps large external simulators, CUDA planning runtimes, and binary robot meshes outside Git and uses one unified workspace layout under `$MOBILERUA_WORKSPACE` (default `/opt/mobilerua`). **Every path in [`configs/b1k/deployment.example.yaml`](configs/b1k/deployment.example.yaml), [`configs/b1k/evaluation/defaults.yaml`](configs/b1k/evaluation/defaults.yaml), [`configs/rab/deployment.example.yaml`](configs/rab/deployment.example.yaml), [`docs/guides/b1k.md`](docs/guides/b1k.md), [`docs/guides/rab.md`](docs/guides/rab.md), and [`.env.example`](.env.example) matches this directory layout 1:1:**
+
+```text
+/opt/mobilerua/                              # $MOBILERUA_WORKSPACE
+├── MobileRUA/                               # This repository
+├── simulators/
+│   ├── behavior-1k/                         # Pinned BEHAVIOR-1K v3.9.1 (26f2c7ef)
+│   └── robot-agent-bench/                   # Pinned RobotAgentBench (fa207f52)
+├── datasets/
+│   └── behavior-1k/                         # behavior-1k-assets, omnigibson-robot-assets, challenge tasks, omnigibson.key
+├── assets/
+│   └── r1_pro/<bundle_sha256>/              # Content-addressed R1 Pro external asset cache
+├── envs/
+│   ├── behavior-py311/                      # Python 3.11 simulator runtime prefix (OmniGibson / Isaac Sim)
+│   ├── curobo-v090/                         # cuRobo 0.9.0 CUDA planner virtualenv
+│   ├── r1pro-ik/                            # R1 Pro external IK & RGB-D mesh reconstruction virtualenv
+│   └── robot-agent-bench/                   # RobotAgentBench runtime assets (Assets-0.1.7, SavedConfigurations-0.2.17)
+├── runtimes/
+│   ├── behavior-py311.squashfs              # Optional container squashfs image for remote workers
+│   └── orbslam3/manifest.json               # Prebuilt ORB-SLAM3 shared runtime & manifest
+├── tools/
+│   └── sim_runner/                          # GPU task admission & monitoring wrapper (`inspect_gpu.py`, `gpu_task_entry.py`)
+├── checkpoints/
+│   └── sam3.pt                              # SAM3 segmentation checkpoint for RAB online evaluation
+└── outputs/                                 # Evaluation logs, GPU validation manifests, videos, and caches
+```
+
+### 1. Bootstrap Workspace Layout & Shared Simulator Prefix
+
+```bash
+export MOBILERUA_WORKSPACE=/opt/mobilerua
+mkdir -p "$MOBILERUA_WORKSPACE"/{simulators,datasets,assets/r1_pro,envs,runtimes/orbslam3,tools/sim_runner,checkpoints,outputs}
+```
+
+Prepare the shared Python 3.11 simulator environment at `$MOBILERUA_WORKSPACE/envs/behavior-py311` (and optional squashfs runtime at `$MOBILERUA_WORKSPACE/runtimes/behavior-py311.squashfs`) with Isaac Sim / OmniGibson dependencies installed according to upstream BEHAVIOR-1K & RobotAgentBench instructions. Copy [`.env.example`](.env.example) to `.env` if you override paths via environment variables.
+
+### 2. BEHAVIOR-1K (`b1k`) Simulators, Assets & CUDA Planners
+
+1. **Clone pinned BEHAVIOR-1K (`OmniGibson v3.9.1`) and stage datasets**:
+   ```bash
+   git clone https://github.com/StanfordVL/BEHAVIOR-1K.git "$MOBILERUA_WORKSPACE/simulators/behavior-1k"
+   git -C "$MOBILERUA_WORKSPACE/simulators/behavior-1k" checkout 26f2c7ef7b9cf96bd0414f81e1e751e493762779
+   ```
+   Place `behavior-1k-assets`, `omnigibson-robot-assets`, `2026-challenge-task-instances`, and `omnigibson.key` under `$MOBILERUA_WORKSPACE/datasets/behavior-1k` and link `data/datasets` inside the repo:
+   ```bash
+   mkdir -p /opt/mobilerua/MobileRUA/data
+   ln -s "$MOBILERUA_WORKSPACE/datasets/behavior-1k" /opt/mobilerua/MobileRUA/data/datasets
+   ```
+
+2. **Populate and bind the R1 Pro external asset cache**:
+   ```bash
+   cd /opt/mobilerua/MobileRUA
+   python -m mobilerua.robots.r1_pro.asset_cache populate \
+     --source-root /path/to/r1pro-asset-seed \
+     --cache-directory "$MOBILERUA_WORKSPACE/assets/r1_pro"
+
+   python -m mobilerua.robots.r1_pro.asset_cache bind \
+     --root "$MOBILERUA_WORKSPACE/assets/r1_pro/7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859"
+   ```
+
+3. **Create the `cuRobo 0.9.0` and R1 Pro IK environments**:
+   ```bash
+   python3.11 -m venv "$MOBILERUA_WORKSPACE/envs/curobo-v090"
+   "$MOBILERUA_WORKSPACE/envs/curobo-v090/bin/pip" install --upgrade pip
+   # Install PyTorch + CUDA 12.8 matching /usr/local/cuda-12.8 and cuRobo v0.9.0 (42498cf)
+
+   python3.11 -m venv "$MOBILERUA_WORKSPACE/envs/r1pro-ik"
+   "$MOBILERUA_WORKSPACE/envs/r1pro-ik/bin/pip" install torch warp-lang trimesh open3d scikit-image scipy
+   ```
+
+4. **Place ORB-SLAM3 manifest & GPU validation**:
+   Install your ORB-SLAM3 RGB-D runtime manifest at `$MOBILERUA_WORKSPACE/runtimes/orbslam3/manifest.json`, copy [`configs/b1k/deployment.example.yaml`](configs/b1k/deployment.example.yaml) to `configs/b1k/deployment.local.yaml`, run GPU validation, and verify pre-flight readiness:
+   ```bash
+   python -m mobilerua.runtime.b1k.cli validate \
+     --config configs/b1k/deployment.local.yaml \
+     --run "$MOBILERUA_WORKSPACE/outputs/b1k/gpu-validation" \
+     --force
+
+   python scripts/evaluation/b1k/reproduce.py check \
+     --site configs/b1k/deployment.local.yaml
+   ```
+
+### 3. RobotAgentBench (`rab`) Simulator & SAM3 Server
+
+1. **Clone pinned RobotAgentBench and stage runtime assets**:
+   ```bash
+   git clone https://github.com/AetherLabsAI/RobotAgentBench.git "$MOBILERUA_WORKSPACE/simulators/robot-agent-bench"
+   git -C "$MOBILERUA_WORKSPACE/simulators/robot-agent-bench" checkout fa207f52d8da139f591f9dc590eb002c58f72383
+   ```
+   Ensure `$MOBILERUA_WORKSPACE/envs/robot-agent-bench` contains `sim/Assets-0.1.7`, `sim/SavedConfigurations-0.2.17/release.json`, `sim/.venv/bin/python`, and `sim/python311/bin/python`.
+   Re-run CPU tests with full native RAB replay enabled:
+   ```bash
+   RAB_SIMULATOR_SOURCE="$MOBILERUA_WORKSPACE/simulators/robot-agent-bench" pytest -q tests
+   ```
+
+2. **Configure SAM3 and site YAML**:
+   Place `sam3.pt` at `$MOBILERUA_WORKSPACE/checkpoints/sam3.pt` and copy [`configs/rab/deployment.example.yaml`](configs/rab/deployment.example.yaml) to `configs/rab/deployment.local.yaml`:
+   ```bash
+   python -m mobilerua.perception.rab.sam3_server \
+     --host 127.0.0.1 --port 8123 \
+     --checkpoint "$MOBILERUA_WORKSPACE/checkpoints/sam3.pt"
+   export RAB_SAM3_URL=http://127.0.0.1:8123
+   ```
+
+---
+
+## Repository Structure
+
+```text
+MobileRUA/
+├── assets/              # Framework overview teaser figure
+├── mobilerua/
+│   ├── core/            # Environment registry, contracts, interfaces, provenance
+│   ├── config/          # Benchmark configuration loaders and workspace path resolution
+│   ├── commands/        # Literal primitive parsers, validators, sandboxed cell runtime
+│   ├── robots/          # First-party R1 Pro (tools/control/geometry) & AgiBot G1 models
+│   ├── manipulation/    # B1K R1ProControl and RAB manipulation execution
+│   ├── perception/      # Affordance overlays, ORB-SLAM3 odometry, mapping, SAM3 server/client
+│   ├── planning/        # cuRobo planners, base navigation/MPC, RAB kinematic planners
+│   ├── envs/            # B1K PrimitivePolicy/backend, RAB executor, task specs
+│   ├── policies/        # Codex App Server harnesses, prompts, filesystem sandboxes, skills
+│   ├── runtime/         # Evaluation CLIs, episode runners, simulation task launchers
+│   ├── sim/             # B1K & RAB simulator workers and compatibility bindings
+│   ├── transport/       # Atomic file queues, IPC, single-flight RPC
+│   └── evaluation/      # Replay, prompt parity, GPU validation & gate verification
+├── configs/             # B1K & RAB evaluation profiles, planner configs, prompts, examples
+├── scripts/             # B1K & RAB evaluation, replay, and prompt-parity entrypoints
+├── docs/                # Architecture overview and benchmark setup/run guides
+├── LICENSES/            # Third-party license texts and attribution notices
+└── tests/               # Offline CPU unit, contract, parity, and replay test suite
+```
+
+## Guides & Documentation
+
+- [Architecture Overview](docs/guides/architecture.md)
+- [BEHAVIOR-1K (B1K) Setup & Evaluation Guide](docs/guides/b1k.md)
+- [RobotAgentBench (RAB) Setup & Evaluation Guide](docs/guides/rab.md)
+
+## Acknowledgements
+
+MobileRUA builds upon open-source simulation benchmarks, motion planners, and vision toolkits from the robotics community, including [BEHAVIOR-1K](https://github.com/StanfordVL/BEHAVIOR-1K), [RobotAgentBench](https://github.com/AetherLabsAI/RobotAgentBench), cuRobo, ORB-SLAM3, [SAM3](https://github.com/facebookresearch/sam3), and Apache-2.0 cell/kinematics utilities from PyRUA-Lean.
+
+## Third-Party Notices & License
+
+MobileRUA is released under the [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) for third-party notices and contribution guidelines.

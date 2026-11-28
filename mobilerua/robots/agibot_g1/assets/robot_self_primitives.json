@@ -1,0 +1,1387 @@
+{
+  "schema": "arena.g1.primitive_self_guard.v1",
+  "frame": "robot_link_local",
+  "geometry": [
+    {
+      "name": "base_link/collisions/mesh_0/box",
+      "body": "base_link",
+      "type": "box",
+      "pos": [
+        -0.109130859375,
+        0.0,
+        0.8117187619209288
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.149169921875,
+        0.16881960630416867,
+        0.5
+      ]
+    },
+    {
+      "name": "base_link/collisions/mesh_1/box",
+      "body": "base_link",
+      "type": "box",
+      "pos": [
+        4.440892098500626e-16,
+        0.0,
+        0.1500000059604645
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.29980468750000006,
+        0.22450000047683719,
+        0.1513671875
+      ]
+    },
+    {
+      "name": "body_link1/collisions/mesh_0/box",
+      "body": "body_link1",
+      "type": "box",
+      "pos": [
+        0.10278320312500022,
+        0.10397815704345692,
+        -0.013671874999999889
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.080322265625,
+        0.02777767181396484,
+        0.06640624999999999
+      ]
+    },
+    {
+      "name": "body_link1/collisions/mesh_1/box",
+      "body": "body_link1",
+      "type": "box",
+      "pos": [
+        0.10180664062499978,
+        -0.1098775863647462,
+        1.1102230246251565e-16
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.081298828125,
+        0.02187824249267578,
+        0.08007812499999999
+      ]
+    },
+    {
+      "name": "body_link2/collisions/mesh_0/cylinder",
+      "body": "body_link2",
+      "type": "cylinder",
+      "pos": [
+        0.006835937499999778,
+        -0.00034356117248535156,
+        1.1102230246251565e-16
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.09662318229675293,
+        0.043485283851623535
+      ]
+    },
+    {
+      "name": "body_link2/collisions/mesh_1/box",
+      "body": "body_link2",
+      "type": "box",
+      "pos": [
+        0.008000000379979388,
+        -0.24799999594688416,
+        -1.1102230246251565e-16
+      ],
+      "quat": [
+        -0.7071055173873898,
+        -2.1567099818752593e-18,
+        -1.1882905144604801e-18,
+        0.7071080449834465
+      ],
+      "size": [
+        0.17285156250000003,
+        0.09053862094879155,
+        0.15625000000000003
+      ]
+    },
+    {
+      "name": "head_link2/collisions/mesh_0/sphere",
+      "body": "head_link2",
+      "type": "sphere",
+      "pos": [
+        0.011500973254442437,
+        -0.025260014459490554,
+        0.0008537154062651098
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.11257068812847137
+      ]
+    },
+    {
+      "name": "arm_l_base_link/collisions/mesh_0/cylinder",
+      "body": "arm_l_base_link",
+      "type": "cylinder",
+      "pos": [
+        -0.0017106436425817773,
+        0.0013720927527173243,
+        0.028225021436810604
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.05426921695470809,
+        0.04567497968673706
+      ]
+    },
+    {
+      "name": "arm_l_link1/collisions/mesh_0/cylinder",
+      "body": "arm_l_link1",
+      "type": "cylinder",
+      "pos": [
+        0.0026814434677364662,
+        0.0006133774877526976,
+        -0.04071124643087365
+      ],
+      "quat": [
+        0.8090170025825502,
+        -2.8021028552548565e-18,
+        2.7310774281414286e-18,
+        -0.5877852409956771
+      ],
+      "size": [
+        0.055792681872844696,
+        0.08321031928062439
+      ]
+    },
+    {
+      "name": "arm_l_link2/collisions/mesh_0/cylinder",
+      "body": "arm_l_link2",
+      "type": "cylinder",
+      "pos": [
+        0.0,
+        -0.0440620519220829,
+        0.000976562500000222
+      ],
+      "quat": [
+        0.7071067690849304,
+        0.7071067932881644,
+        4.15600006243768e-39,
+        -2.8075440498819145e-23
+      ],
+      "size": [
+        0.06302423030138016,
+        0.0904295966029167
+      ]
+    },
+    {
+      "name": "arm_l_link3/collisions/mesh_0/cylinder",
+      "body": "arm_l_link3",
+      "type": "cylinder",
+      "pos": [
+        -0.0027450521010907725,
+        0.0006360082770698883,
+        -0.07223940640687948
+      ],
+      "quat": [
+        -1.3507561452515762e-08,
+        0.309016967872028,
+        0.9510565249064729,
+        -4.157200029122601e-08
+      ],
+      "size": [
+        0.05423258244991304,
+        0.11034943908452988
+      ]
+    },
+    {
+      "name": "arm_l_link4/collisions/mesh_0/cylinder",
+      "body": "arm_l_link4",
+      "type": "cylinder",
+      "pos": [
+        2.220446049250313e-16,
+        -0.038178950548172,
+        -0.004394531249999889
+      ],
+      "quat": [
+        0.7071067690849305,
+        0.7071067932881643,
+        1.0842446417194589e-18,
+        -5.0601539414609945e-18
+      ],
+      "size": [
+        0.05789170786738396,
+        0.07747770100831985
+      ]
+    },
+    {
+      "name": "arm_l_link5/collisions/mesh_0/cylinder",
+      "body": "arm_l_link5",
+      "type": "cylinder",
+      "pos": [
+        0.00013161952665563525,
+        -5.835551564814523e-05,
+        -0.03330580517649649
+      ],
+      "quat": [
+        0.9510565400123596,
+        4.084216741194305e-18,
+        -1.228918067024289e-18,
+        -0.30901692138088327
+      ],
+      "size": [
+        0.0456145778298378,
+        0.06726200133562087
+      ]
+    },
+    {
+      "name": "arm_l_link6/collisions/mesh_0/cylinder",
+      "body": "arm_l_link6",
+      "type": "cylinder",
+      "pos": [
+        0.00025494623696409313,
+        -0.05547768622636795,
+        -0.0019394331611691795
+      ],
+      "quat": [
+        0.5228377580642698,
+        -0.4762114189590279,
+        -0.4776578747372249,
+        -0.5212545615118153
+      ],
+      "size": [
+        0.04850738868117331,
+        0.09082999080419539
+      ]
+    },
+    {
+      "name": "arm_l_end_link/collisions/mesh_0/cylinder",
+      "body": "arm_l_end_link",
+      "type": "cylinder",
+      "pos": [
+        -4.55295376011744e-05,
+        -0.0023004747927187763,
+        -0.022499999031424522
+      ],
+      "quat": [
+        1.837589179357618e-15,
+        -4.3711388286737836e-08,
+        0.9999999999999981,
+        -4.3711388286737836e-08
+      ],
+      "size": [
+        0.03079994954168798,
+        0.023000000044703494
+      ]
+    },
+    {
+      "name": "arm_r_base_link/collisions/mesh_0/cylinder",
+      "body": "arm_r_base_link",
+      "type": "cylinder",
+      "pos": [
+        0.0011635494884103537,
+        -0.002049230271950253,
+        0.030325019732117653
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.05447215214371681,
+        0.04567497968673706
+      ]
+    },
+    {
+      "name": "arm_r_link1/collisions/mesh_0/cylinder",
+      "body": "arm_r_link1",
+      "type": "cylinder",
+      "pos": [
+        0.0001872401917355493,
+        -0.002004870679229498,
+        -0.04071185737848315
+      ],
+      "quat": [
+        3.5363257050617024e-08,
+        0.8090170011595976,
+        0.5877852429542016,
+        2.5692909086659853e-08
+      ],
+      "size": [
+        0.05483904853463173,
+        0.08321358263492586
+      ]
+    },
+    {
+      "name": "arm_r_link2/collisions/mesh_0/cylinder",
+      "body": "arm_r_link2",
+      "type": "cylinder",
+      "pos": [
+        0.0,
+        -0.04406205192208268,
+        0.000976562499999778
+      ],
+      "quat": [
+        0.7071067690849304,
+        0.7071067932881644,
+        9.358480166273046e-24,
+        4.679240083136523e-24
+      ],
+      "size": [
+        0.06302423030138016,
+        0.09042959660291672
+      ]
+    },
+    {
+      "name": "arm_r_link3/collisions/mesh_0/cylinder",
+      "body": "arm_r_link3",
+      "type": "cylinder",
+      "pos": [
+        0.0006559932371601462,
+        -2.2628975784866334e-05,
+        -0.07219302654266357
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.052161563187837594,
+        0.11030701547861098
+      ]
+    },
+    {
+      "name": "arm_r_link4/collisions/mesh_0/cylinder",
+      "body": "arm_r_link4",
+      "type": "cylinder",
+      "pos": [
+        0.0,
+        -0.03817895054817222,
+        -0.00439453125
+      ],
+      "quat": [
+        0.7071067690849304,
+        0.7071067932881644,
+        2.437361081602258e-18,
+        1.8816266474726927e-18
+      ],
+      "size": [
+        0.05789170786738396,
+        0.07747770100831984
+      ]
+    },
+    {
+      "name": "arm_r_link5/collisions/mesh_0/cylinder",
+      "body": "arm_r_link5",
+      "type": "cylinder",
+      "pos": [
+        -0.00022255509975366294,
+        -4.2274765291949734e-05,
+        -0.03344946354627609
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.04562028497457504,
+        0.06711903214454652
+      ]
+    },
+    {
+      "name": "arm_r_link6/collisions/mesh_0/cylinder",
+      "body": "arm_r_link6",
+      "type": "cylinder",
+      "pos": [
+        -1.778254954865055e-05,
+        -0.05507596954703309,
+        -0.00174471572972823
+      ],
+      "quat": [
+        0.5218130350112917,
+        -0.4772741047633,
+        -0.4781443324951659,
+        -0.520863305213035
+      ],
+      "size": [
+        0.04857149347662925,
+        0.09136243909597395
+      ]
+    },
+    {
+      "name": "arm_r_end_link/collisions/mesh_0/cylinder",
+      "body": "arm_r_end_link",
+      "type": "cylinder",
+      "pos": [
+        -4.552953760184053e-05,
+        -0.0023004747927189984,
+        -0.022499999031424744
+      ],
+      "quat": [
+        1.837589179357618e-15,
+        -4.3711388286737836e-08,
+        0.9999999999999981,
+        -4.371138828673785e-08
+      ],
+      "size": [
+        0.03079994954168798,
+        0.023000000044703494
+      ]
+    }
+  ],
+  "pairs": [
+    [
+      "base_link/collisions/mesh_0/box",
+      "arm_l_base_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_0/box",
+      "arm_l_link1/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_0/box",
+      "arm_l_link2/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_0/box",
+      "arm_l_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_0/box",
+      "arm_l_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_0/box",
+      "arm_l_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_0/box",
+      "arm_l_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_0/box",
+      "arm_l_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_0/box",
+      "arm_r_base_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_0/box",
+      "arm_r_link1/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_0/box",
+      "arm_r_link2/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_0/box",
+      "arm_r_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_0/box",
+      "arm_r_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_0/box",
+      "arm_r_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_0/box",
+      "arm_r_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_0/box",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_1/box",
+      "arm_l_base_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_1/box",
+      "arm_l_link1/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_1/box",
+      "arm_l_link2/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_1/box",
+      "arm_l_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_1/box",
+      "arm_l_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_1/box",
+      "arm_l_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_1/box",
+      "arm_l_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_1/box",
+      "arm_l_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_1/box",
+      "arm_r_base_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_1/box",
+      "arm_r_link1/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_1/box",
+      "arm_r_link2/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_1/box",
+      "arm_r_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_1/box",
+      "arm_r_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_1/box",
+      "arm_r_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_1/box",
+      "arm_r_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "base_link/collisions/mesh_1/box",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_0/box",
+      "head_link2/collisions/mesh_0/sphere"
+    ],
+    [
+      "body_link1/collisions/mesh_0/box",
+      "arm_l_base_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_0/box",
+      "arm_l_link1/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_0/box",
+      "arm_l_link2/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_0/box",
+      "arm_l_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_0/box",
+      "arm_l_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_0/box",
+      "arm_l_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_0/box",
+      "arm_l_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_0/box",
+      "arm_l_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_0/box",
+      "arm_r_base_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_0/box",
+      "arm_r_link1/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_0/box",
+      "arm_r_link2/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_0/box",
+      "arm_r_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_0/box",
+      "arm_r_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_0/box",
+      "arm_r_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_0/box",
+      "arm_r_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_0/box",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_1/box",
+      "head_link2/collisions/mesh_0/sphere"
+    ],
+    [
+      "body_link1/collisions/mesh_1/box",
+      "arm_l_base_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_1/box",
+      "arm_l_link1/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_1/box",
+      "arm_l_link2/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_1/box",
+      "arm_l_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_1/box",
+      "arm_l_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_1/box",
+      "arm_l_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_1/box",
+      "arm_l_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_1/box",
+      "arm_l_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_1/box",
+      "arm_r_base_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_1/box",
+      "arm_r_link1/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_1/box",
+      "arm_r_link2/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_1/box",
+      "arm_r_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_1/box",
+      "arm_r_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_1/box",
+      "arm_r_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_1/box",
+      "arm_r_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link1/collisions/mesh_1/box",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link2/collisions/mesh_0/cylinder",
+      "arm_l_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link2/collisions/mesh_0/cylinder",
+      "arm_l_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link2/collisions/mesh_0/cylinder",
+      "arm_l_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link2/collisions/mesh_0/cylinder",
+      "arm_l_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link2/collisions/mesh_0/cylinder",
+      "arm_l_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link2/collisions/mesh_0/cylinder",
+      "arm_r_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link2/collisions/mesh_0/cylinder",
+      "arm_r_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link2/collisions/mesh_0/cylinder",
+      "arm_r_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link2/collisions/mesh_0/cylinder",
+      "arm_r_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link2/collisions/mesh_0/cylinder",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link2/collisions/mesh_1/box",
+      "arm_l_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link2/collisions/mesh_1/box",
+      "arm_l_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link2/collisions/mesh_1/box",
+      "arm_l_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link2/collisions/mesh_1/box",
+      "arm_l_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link2/collisions/mesh_1/box",
+      "arm_l_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link2/collisions/mesh_1/box",
+      "arm_r_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link2/collisions/mesh_1/box",
+      "arm_r_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link2/collisions/mesh_1/box",
+      "arm_r_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link2/collisions/mesh_1/box",
+      "arm_r_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "body_link2/collisions/mesh_1/box",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "head_link2/collisions/mesh_0/sphere",
+      "arm_l_base_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "head_link2/collisions/mesh_0/sphere",
+      "arm_l_link1/collisions/mesh_0/cylinder"
+    ],
+    [
+      "head_link2/collisions/mesh_0/sphere",
+      "arm_l_link2/collisions/mesh_0/cylinder"
+    ],
+    [
+      "head_link2/collisions/mesh_0/sphere",
+      "arm_l_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "head_link2/collisions/mesh_0/sphere",
+      "arm_l_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "head_link2/collisions/mesh_0/sphere",
+      "arm_l_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "head_link2/collisions/mesh_0/sphere",
+      "arm_l_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "head_link2/collisions/mesh_0/sphere",
+      "arm_l_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "head_link2/collisions/mesh_0/sphere",
+      "arm_r_base_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "head_link2/collisions/mesh_0/sphere",
+      "arm_r_link1/collisions/mesh_0/cylinder"
+    ],
+    [
+      "head_link2/collisions/mesh_0/sphere",
+      "arm_r_link2/collisions/mesh_0/cylinder"
+    ],
+    [
+      "head_link2/collisions/mesh_0/sphere",
+      "arm_r_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "head_link2/collisions/mesh_0/sphere",
+      "arm_r_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "head_link2/collisions/mesh_0/sphere",
+      "arm_r_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "head_link2/collisions/mesh_0/sphere",
+      "arm_r_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "head_link2/collisions/mesh_0/sphere",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_base_link/collisions/mesh_0/cylinder",
+      "arm_l_link2/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_base_link/collisions/mesh_0/cylinder",
+      "arm_l_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_base_link/collisions/mesh_0/cylinder",
+      "arm_l_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_base_link/collisions/mesh_0/cylinder",
+      "arm_l_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_base_link/collisions/mesh_0/cylinder",
+      "arm_l_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_base_link/collisions/mesh_0/cylinder",
+      "arm_l_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_base_link/collisions/mesh_0/cylinder",
+      "arm_r_link1/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_base_link/collisions/mesh_0/cylinder",
+      "arm_r_link2/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_base_link/collisions/mesh_0/cylinder",
+      "arm_r_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_base_link/collisions/mesh_0/cylinder",
+      "arm_r_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_base_link/collisions/mesh_0/cylinder",
+      "arm_r_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_base_link/collisions/mesh_0/cylinder",
+      "arm_r_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_base_link/collisions/mesh_0/cylinder",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link1/collisions/mesh_0/cylinder",
+      "arm_l_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link1/collisions/mesh_0/cylinder",
+      "arm_l_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link1/collisions/mesh_0/cylinder",
+      "arm_l_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link1/collisions/mesh_0/cylinder",
+      "arm_l_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link1/collisions/mesh_0/cylinder",
+      "arm_l_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link1/collisions/mesh_0/cylinder",
+      "arm_r_base_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link1/collisions/mesh_0/cylinder",
+      "arm_r_link1/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link1/collisions/mesh_0/cylinder",
+      "arm_r_link2/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link1/collisions/mesh_0/cylinder",
+      "arm_r_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link1/collisions/mesh_0/cylinder",
+      "arm_r_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link1/collisions/mesh_0/cylinder",
+      "arm_r_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link1/collisions/mesh_0/cylinder",
+      "arm_r_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link1/collisions/mesh_0/cylinder",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link2/collisions/mesh_0/cylinder",
+      "arm_l_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link2/collisions/mesh_0/cylinder",
+      "arm_l_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link2/collisions/mesh_0/cylinder",
+      "arm_l_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link2/collisions/mesh_0/cylinder",
+      "arm_l_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link2/collisions/mesh_0/cylinder",
+      "arm_r_base_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link2/collisions/mesh_0/cylinder",
+      "arm_r_link1/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link2/collisions/mesh_0/cylinder",
+      "arm_r_link2/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link2/collisions/mesh_0/cylinder",
+      "arm_r_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link2/collisions/mesh_0/cylinder",
+      "arm_r_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link2/collisions/mesh_0/cylinder",
+      "arm_r_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link2/collisions/mesh_0/cylinder",
+      "arm_r_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link2/collisions/mesh_0/cylinder",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link3/collisions/mesh_0/cylinder",
+      "arm_l_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link3/collisions/mesh_0/cylinder",
+      "arm_l_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link3/collisions/mesh_0/cylinder",
+      "arm_l_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link3/collisions/mesh_0/cylinder",
+      "arm_r_base_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link3/collisions/mesh_0/cylinder",
+      "arm_r_link1/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link3/collisions/mesh_0/cylinder",
+      "arm_r_link2/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link3/collisions/mesh_0/cylinder",
+      "arm_r_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link3/collisions/mesh_0/cylinder",
+      "arm_r_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link3/collisions/mesh_0/cylinder",
+      "arm_r_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link3/collisions/mesh_0/cylinder",
+      "arm_r_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link3/collisions/mesh_0/cylinder",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link4/collisions/mesh_0/cylinder",
+      "arm_l_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link4/collisions/mesh_0/cylinder",
+      "arm_l_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link4/collisions/mesh_0/cylinder",
+      "arm_r_base_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link4/collisions/mesh_0/cylinder",
+      "arm_r_link1/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link4/collisions/mesh_0/cylinder",
+      "arm_r_link2/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link4/collisions/mesh_0/cylinder",
+      "arm_r_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link4/collisions/mesh_0/cylinder",
+      "arm_r_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link4/collisions/mesh_0/cylinder",
+      "arm_r_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link4/collisions/mesh_0/cylinder",
+      "arm_r_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link4/collisions/mesh_0/cylinder",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link5/collisions/mesh_0/cylinder",
+      "arm_l_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link5/collisions/mesh_0/cylinder",
+      "arm_r_base_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link5/collisions/mesh_0/cylinder",
+      "arm_r_link1/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link5/collisions/mesh_0/cylinder",
+      "arm_r_link2/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link5/collisions/mesh_0/cylinder",
+      "arm_r_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link5/collisions/mesh_0/cylinder",
+      "arm_r_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link5/collisions/mesh_0/cylinder",
+      "arm_r_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link5/collisions/mesh_0/cylinder",
+      "arm_r_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link5/collisions/mesh_0/cylinder",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link6/collisions/mesh_0/cylinder",
+      "arm_r_base_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link6/collisions/mesh_0/cylinder",
+      "arm_r_link1/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link6/collisions/mesh_0/cylinder",
+      "arm_r_link2/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link6/collisions/mesh_0/cylinder",
+      "arm_r_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link6/collisions/mesh_0/cylinder",
+      "arm_r_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link6/collisions/mesh_0/cylinder",
+      "arm_r_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link6/collisions/mesh_0/cylinder",
+      "arm_r_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_link6/collisions/mesh_0/cylinder",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_end_link/collisions/mesh_0/cylinder",
+      "arm_r_base_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_end_link/collisions/mesh_0/cylinder",
+      "arm_r_link1/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_end_link/collisions/mesh_0/cylinder",
+      "arm_r_link2/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_end_link/collisions/mesh_0/cylinder",
+      "arm_r_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_end_link/collisions/mesh_0/cylinder",
+      "arm_r_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_end_link/collisions/mesh_0/cylinder",
+      "arm_r_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_end_link/collisions/mesh_0/cylinder",
+      "arm_r_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_l_end_link/collisions/mesh_0/cylinder",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_base_link/collisions/mesh_0/cylinder",
+      "arm_r_link2/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_base_link/collisions/mesh_0/cylinder",
+      "arm_r_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_base_link/collisions/mesh_0/cylinder",
+      "arm_r_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_base_link/collisions/mesh_0/cylinder",
+      "arm_r_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_base_link/collisions/mesh_0/cylinder",
+      "arm_r_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_base_link/collisions/mesh_0/cylinder",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_link1/collisions/mesh_0/cylinder",
+      "arm_r_link3/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_link1/collisions/mesh_0/cylinder",
+      "arm_r_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_link1/collisions/mesh_0/cylinder",
+      "arm_r_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_link1/collisions/mesh_0/cylinder",
+      "arm_r_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_link1/collisions/mesh_0/cylinder",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_link2/collisions/mesh_0/cylinder",
+      "arm_r_link4/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_link2/collisions/mesh_0/cylinder",
+      "arm_r_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_link2/collisions/mesh_0/cylinder",
+      "arm_r_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_link2/collisions/mesh_0/cylinder",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_link3/collisions/mesh_0/cylinder",
+      "arm_r_link5/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_link3/collisions/mesh_0/cylinder",
+      "arm_r_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_link3/collisions/mesh_0/cylinder",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_link4/collisions/mesh_0/cylinder",
+      "arm_r_link6/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_link4/collisions/mesh_0/cylinder",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ],
+    [
+      "arm_r_link5/collisions/mesh_0/cylinder",
+      "arm_r_end_link/collisions/mesh_0/cylinder"
+    ]
+  ],
+  "excluded": [
+    {
+      "path": "gripper_l_base_link/collisions/gripper_base_link/mesh",
+      "reason": "gripper not in arm/head/torso guard"
+    },
+    {
+      "path": "gripper_l_base_link/Cam/Cam/NONE",
+      "reason": "gripper not in arm/head/torso guard"
+    },
+    {
+      "path": "gripper_l_base_link/Cam/Cam/cam",
+      "reason": "gripper not in arm/head/torso guard"
+    },
+    {
+      "path": "gripper_l_inner_link1/collisions/inner_link1/mesh",
+      "reason": "gripper not in arm/head/torso guard"
+    },
+    {
+      "path": "gripper_l_inner_link3/collisions/inner_link3/mesh",
+      "reason": "gripper not in arm/head/torso guard"
+    },
+    {
+      "path": "gripper_l_inner_link4/collisions/inner_link4/mesh",
+      "reason": "gripper not in arm/head/torso guard"
+    },
+    {
+      "path": "gripper_l_inner_link2/collisions/inner_link2/mesh",
+      "reason": "gripper not in arm/head/torso guard"
+    },
+    {
+      "path": "gripper_l_outer_link1/collisions/outer_link1/mesh",
+      "reason": "gripper not in arm/head/torso guard"
+    },
+    {
+      "path": "gripper_l_outer_link3/collisions/outer_link3/mesh",
+      "reason": "gripper not in arm/head/torso guard"
+    },
+    {
+      "path": "gripper_l_outer_link4/collisions/outer_link4/mesh",
+      "reason": "gripper not in arm/head/torso guard"
+    },
+    {
+      "path": "gripper_l_outer_link2/collisions/outer_link2/mesh",
+      "reason": "gripper not in arm/head/torso guard"
+    },
+    {
+      "path": "gripper_r_base_link/collisions/gripper_base_link/mesh",
+      "reason": "gripper not in arm/head/torso guard"
+    },
+    {
+      "path": "gripper_r_base_link/Cam/Cam/NONE",
+      "reason": "gripper not in arm/head/torso guard"
+    },
+    {
+      "path": "gripper_r_base_link/Cam/Cam/cam",
+      "reason": "gripper not in arm/head/torso guard"
+    },
+    {
+      "path": "gripper_r_inner_link1/collisions/inner_link1/mesh",
+      "reason": "gripper not in arm/head/torso guard"
+    },
+    {
+      "path": "gripper_r_inner_link3/collisions/inner_link3/mesh",
+      "reason": "gripper not in arm/head/torso guard"
+    },
+    {
+      "path": "gripper_r_inner_link4/collisions/inner_link4/mesh",
+      "reason": "gripper not in arm/head/torso guard"
+    },
+    {
+      "path": "gripper_r_inner_link2/collisions/inner_link2/mesh",
+      "reason": "gripper not in arm/head/torso guard"
+    },
+    {
+      "path": "gripper_r_outer_link1/collisions/outer_link1/mesh",
+      "reason": "gripper not in arm/head/torso guard"
+    },
+    {
+      "path": "gripper_r_outer_link3/collisions/outer_link3/mesh",
+      "reason": "gripper not in arm/head/torso guard"
+    },
+    {
+      "path": "gripper_r_outer_link4/collisions/outer_link4/mesh",
+      "reason": "gripper not in arm/head/torso guard"
+    }
+  ],
+  "scope": "existing arm/head/torso primitive self-collision geometry only; excludes hands, mesh shells, scene, objects; not full collision guarantee"
+}

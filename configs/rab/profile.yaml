@@ -1,0 +1,28 @@
+schema_version: 1
+benchmark: rab
+robot: agibot_g1
+control_hz: 20
+action_dimensions: 22
+simulator:
+  repository: https://github.com/AetherLabsAI/RobotAgentBench.git
+  revision: fa207f52d8da139f591f9dc590eb002c58f72383
+  instances_release: saved-instances-0.2.17.json
+  assets_manifest: assets-0.1.7.json
+agent:
+  backend: codex_app_server
+  executable: codex
+  model: gpt-6.2-sol
+  effort: medium
+  max_decisions: 0
+  wait_feedback: true
+  request_timeout_s: 900
+  worker_timeout_s: 2700
+  agent_timeout_s: 5400
+deployment:
+  owner: operator
+  memory_budget_mib: 16384
+  cpu_quota: '1600%'
+  memory_max: 96G
+  recovery_shared_gpu: true
+  atomic_shared_gpu: true
+  cloth_shared_gpu: true

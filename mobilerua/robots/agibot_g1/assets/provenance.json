@@ -1,0 +1,18 @@
+{
+  "upstream": "https://github.com/AetherLabsAI/RobotAgentBench",
+  "commit": "cf9c1e3659f28a960a7e6864523b3b439edd54e8",
+  "files": {
+    "robot_arm_kinematics.xml": {
+      "source": "short_tasks/agent_probe_v1/cap_v1/native_tools/starter/robot/robot_arm_kinematics.xml",
+      "sha256": "80bc15c3465fd6f0c89b7590afc2cb20974b6f1f81b1266ec06cf4b21748d03e"
+    },
+    "robot_contract.json": {
+      "source": "short_tasks/agent_probe_v1/cap_v1/native_tools/starter/robot/robot_contract.json",
+      "sha256": "bcb4820bd11391b002180753b5a94d4d34facca79c0462ace047f98e34fa8987"
+    },
+    "robot_self_primitives.json": {
+      "source": "short_tasks/agent_probe_v1/cap_v1/native_tools/starter/robot/robot_self_primitives.json",
+      "sha256": "bf5515aaadceb22f5d54abbe5572978650b4b89e9d9001cc006a76e87c2e30dd"
+    }
+  }
+}

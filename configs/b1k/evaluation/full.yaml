@@ -1,0 +1,5 @@
+extends: defaults.yaml
+selection:
+  tasks: all
+  instances: [0, 1, 2]
+  rollouts: 1

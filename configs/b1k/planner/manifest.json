@@ -1,0 +1,36 @@
+{
+  "backend": "curobo_v2",
+  "source_revision": "42498cf4e7d0d6fbd4ef9fbcec1243c00c888a83",
+  "python": "../envs/curobo-v090/bin/python",
+  "cache_dir": "cache/curobo",
+  "cuda_home": "/usr/local/cuda",
+  "navigation_protection_radius_m": 0.4,
+  "world_shape": [
+    128,
+    128,
+    64
+  ],
+  "base_planner": "curobo_motion_planner",
+  "mpc_update_hz": 0.5,
+  "navigation_body_avoidance": true,
+  "validation": {
+    "passed": false,
+    "reason": "Build and GPU-validate this checkout before enabling"
+  },
+  "mapper_history": {
+    "history_seconds": 120,
+    "history_frames": 24,
+    "history_bytes": 536870912,
+    "depth_cache_bytes": 536870912,
+    "submap_max_voxels": 1000000,
+    "submap_bytes": 536870912,
+    "submap_max_anchors": 32
+  },
+  "source_version": "0.9.0",
+  "robot_profile": "r1pro_8dof_hf250",
+  "validation_profile": "roboharness_r1pro_v2",
+  "roboharness_validation": {
+    "passed": false,
+    "reason": "Run the current embodiment GPU validation before enabling"
+  }
+}

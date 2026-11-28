@@ -1,0 +1,25 @@
+include LICENSE THIRD_PARTY_NOTICES.md CONTRIBUTING.md README.md .env.example
+recursive-include LICENSES *
+recursive-include scripts *.py *.sh *.md
+recursive-include tests *.py *.md
+recursive-include configs *.yaml *.yml *.txt *.json *.bddl
+recursive-include mobilerua/config *.yaml *.yml *.json
+recursive-include mobilerua/commands/b1k *
+recursive-include mobilerua/commands/rab *
+recursive-include mobilerua/envs/b1k *.json *.jsonl *.yaml *.yml *.bddl *.csv *.md
+recursive-include mobilerua/policies *.md *.json *.yaml *.yml
+recursive-include mobilerua/robots/agibot_g1/assets *
+recursive-include mobilerua/robots/r1_pro *
+prune mobilerua/robots/r1_pro/assets/affordance
+prune mobilerua/robots/r1_pro/assets/profile/assets
+prune mobilerua/robots/r1_pro/assets/r1pro
+prune mobilerua/robots/r1_pro/assets/robot_config/assets
+prune mobilerua/robots/r1_pro/assets/robot_config/joints
+prune mobilerua/robots/r1_pro/assets/robot_config/meshes
+exclude mobilerua/robots/r1_pro/assets/robot_config/three_views.png
+exclude mobilerua/robots/r1_pro/assets/task_data.json
+exclude mobilerua/robots/r1_pro/assets/tool_catalog.json
+prune mobilerua/robots/r1_pro/geometry/assets
+recursive-include docs *.md
+prune agent
+global-exclude __pycache__ *.py[cod]
