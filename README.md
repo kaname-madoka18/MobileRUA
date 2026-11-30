@@ -64,8 +64,7 @@ Set up and run MobileRUA in this workspace following the repository's canonical 
 | **Embodiment** | Galaxea R1 Pro v2 (`8-DOF` arms, `4-DOF` torso, holonomic base, `±20 N` finger effort) | AgiBot G1 (`22-DOF` action space at `20 Hz`) |
 | **Action / Observation** | `27-D` actions at `30 Hz`, `65-D` proprioception, head + left/right wrist RGB-D + BEV | `22-D` actions at `20 Hz`, `34-joint` proprioception & base state, calibrated head + left/right wrist RGB (+ benchmark-provided explored 2D map for room tasks) |
 | **Primitive Interface** | 26 literal primitives via sandboxed persistent cell runtime (`mobilerua/commands/b1k/cell_runtime/`) | 15 literal primitives (`mobilerua/commands/rab/protocol.py`) |
-| **Localization & Mapping** | ORB-SLAM3 RGB-D odometry + CUDA/Torch voxel mapping | Measured base pose + benchmark-provided frustum-revealed 2D navigation map (`room` tasks); calibrated multi-view RGB ray triangulation & support planes + HTTP SAM3 segmentation (no depth input) |
-| **Motion Planning** | cuRobo `0.9.0` manipulation & base MPC (`configs/b1k/planner/`) | Bounded DLS-IK + obstacle-free Cartesian line/joint trajectory planner |
+| **Localization & Mapping** | ORB-SLAM3 RGB-D odometry + CUDA/Torch voxel mapping | Measured base pose + benchmark-provided frustum-revealed 2D navigation map (`room` tasks); calibrated multi-view RGB ray triangulation & support planes + HTTP SAM3 segmentation |
 
 ---
 
