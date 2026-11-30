@@ -5,7 +5,7 @@ MobileRUA organizes observation-driven mobile manipulation around explicit contr
 ## Design Principles
 
 1. **First-Party Embodiment Stack**: All Galaxea R1 Pro (8-DOF arm + 4-DOF torso + omnidirectional base + force-controlled fingers) and AgiBot G1 (22-DOF mobile bimanual) kinematics, geometry, and primitive tools live directly under `mobilerua/robots/`.
-2. **Literal Primitive Interface**: High-level policies interact exclusively through typed, bounded primitive calls evaluated over synchronized public observations (`head` / wrist RGB-D, proprioception, and online mapping/localization), rather than privileged simulator state or code generation.
+2. **Literal Primitive Interface**: High-level policies interact exclusively through typed, bounded primitive calls evaluated over synchronized public observations (`head` / wrist RGB or RGB-D, proprioception, and online or benchmark-provided mapping/localization), rather than privileged simulator state or code generation.
 3. **Zero-Model Reproducibility**: Every rollout archives exact prompt text, image hashes, public state snapshots, primitive sequences, and native action trajectories so CPU offline audits and simulator replays can verify parity without spending model tokens.
 4. **Light Core Imports**: Importing top-level `mobilerua` does not eagerly import `PyYAML`, `pydantic`, `numpy`, or simulator packages, allowing thin runtime workers and isolated Python virtual environments to bind only the subsystems they execute.
 
