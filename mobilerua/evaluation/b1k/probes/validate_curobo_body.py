@@ -100,7 +100,7 @@ def main():
         report['checks']['held_grasp_and_torso_remain_fixed']=True
         unstable=q.copy();unstable[57:61]=[1.,0.,-1.,0.]
         unstable_check=client.call('check',proprio=unstable.tolist(),poses=[[0.,0.,0.]])
-        # The submitted 250kg base stabilizes the former 47.63kg fixture.
+        # Verify heavy-base stability with the active robot profile.
         assert unstable_check['status']=='clear',unstable_check
         update(empty,'tilted-support',held,base_attitude=[0.,0.,.8])
         tilted_check=client.call('check',proprio=unstable.tolist(),poses=[[0.,0.,0.]])

@@ -1,4 +1,4 @@
-"""Run the frozen R25 policy with a native RobotAgentBench worker."""
+"""Run the frozen RobotAgentBench policy with a native RobotAgentBench worker."""
 import argparse
 import json
 from pathlib import Path

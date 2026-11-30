@@ -145,7 +145,7 @@ def main():
                                 'input_image_write_seconds':getattr(policy,'_last_input_image_seconds',0.) if getattr(policy,'_last_input_image_step',None)==policy.t else 0.,
                                 'map_version': nav.map_version,
                                 'tracking_status': nav.tracking_status,
-                                'scope': 'Whole act wall time, including any high-level Astra request; not pure model compute'})
+                                'scope': 'Whole act wall time, including any high-level agent request; not pure model compute'})
                         active=getattr(getattr(policy,'primitive_runtime',None),'active',None)
                         upstream=(active is not None and 'roboharness' in active) or bool(
                             getattr(policy,'roboharness',None) is not None and not policy.roboharness.initializer.ready())

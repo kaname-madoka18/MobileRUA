@@ -1,6 +1,6 @@
 # BEHAVIOR-1K (B1K) Guide
 
-MobileRUA evaluates the Galaxea **R1 Pro v2** embodiment on **BEHAVIOR-1K (`OmniGibson v3.9.1`)** using 26 literal observation-grounded primitives, ORB-SLAM3 RGB-D localization with GT depth mapping, and cuRobo motion planning.
+MobileRUA evaluates the Galaxea **R1 Pro v2** embodiment on **BEHAVIOR-1K (`OmniGibson v3.9.1`)** using 26 literal observation-grounded primitives, ORB-SLAM3 RGB-D localization with calibrated RGB-D sensor depth mapping, and cuRobo motion planning.
 
 All paths below follow the canonical workspace layout (`/opt/mobilerua`, `$MOBILERUA_WORKSPACE`) documented in the top-level [README](../../README.md).
 

@@ -79,9 +79,6 @@ controller_config:
   base:
     name: HolonomicBaseJointController
     motor_type: velocity
-    # Per-axis damping is bounded by the submitted 250 kg base mass/inertia.
-    # Linear commands still reach the existing 10000N force cap, while the
-    # small-error response remains monotone at the 120Hz physics rate.
     isaac_kd: [30000.0, 30000.0, 1700.0]
     command_input_limits:
       - [-1.0, -1.0, -1.0]

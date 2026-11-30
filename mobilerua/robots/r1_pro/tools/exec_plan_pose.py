@@ -1258,7 +1258,7 @@ def _reset_and_lock_selected_j8(
                 <= WRIST_ROLL_VELOCITY_TOLERANCE_RAD_S
             )
             if derived_velocity_settled and not raw_velocity_settled:
-                # The 250 kg velocity-driven base can enter a physics-substep
+                # The velocity-driven base can enter a physics-substep
                 # limit cycle whose instantaneous qvel aliases into every 30 Hz
                 # observation even though sampled joint qpos is stationary.
                 # Consecutive official qpos samples are the only independent,

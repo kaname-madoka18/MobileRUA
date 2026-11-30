@@ -192,7 +192,7 @@ def prepare(config, run):
                 curobo_python=remote_path(config['runtime']['curobo_python'],config),
                 ik_python=remote_path(config['runtime']['ik_python'],config),
                 curobo_cache_dir=remote_path(run/path.parent/'cache/curobo',config),
-                max_astra_calls=job['official_max_steps'] + 1, evaluation_run_id=run.name)
+                max_agent_calls=job['official_max_steps'] + 1, evaluation_run_id=run.name)
             request['request_prompt_file']=remote_path(run/'request_prompts.yaml',config)
             if config.get('primitive_replay_sync'):
                 if config['purpose'] != 'infrastructure_probe':

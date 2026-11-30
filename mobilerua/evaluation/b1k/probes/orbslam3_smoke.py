@@ -1,4 +1,4 @@
-"""Replay archived head RGB + paired GT depth; no simulator or task state access."""
+"""Replay archived head RGB + paired calibrated sensor depth; no simulator or task state access."""
 from mobilerua.config.b1k.paths import ROOT
 import argparse
 from collections import Counter

@@ -1,7 +1,7 @@
 """Numerical allowance for an explicitly requested tiny posture in unknown volume.
 
 No simulator, map mutation, or physical safety claim. The caller must enforce
-one opt-in preparation per Astra decision, a 30-step cap and immediate review.
+one opt-in preparation per agent decision, a 30-step cap and immediate review.
 """
 import numbers
 import numpy as np

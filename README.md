@@ -74,7 +74,7 @@ Set up and run MobileRUA in this workspace following the repository's canonical 
 Create an isolated Python `3.10+` environment and install MobileRUA with optional benchmark extras:
 
 ```bash
-git clone <your-org>/MobileRUA.git /opt/mobilerua/MobileRUA
+git clone https://github.com/kaname-madoka18/MobileRUA.git /opt/mobilerua/MobileRUA
 cd /opt/mobilerua/MobileRUA
 
 python -m venv .venv && source .venv/bin/activate

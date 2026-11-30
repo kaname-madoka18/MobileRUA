@@ -1,4 +1,4 @@
-"""Astra selects navigation or sensor-only Python Task Code in the real B1K loop."""
+"""Agent selects navigation or sensor-only Python Task Code in the real B1K loop."""
 from __future__ import annotations
 from mobilerua.robots.r1_pro.base_frame import map_from_base
 
@@ -51,16 +51,16 @@ class Policy(MotionController):
             'navigation_self_filter': self.config.get('navigation_self_filter', 'endpoint_only'),
             'torso_height_rule': {'enabled': self.config.get('torso_height_rule_enabled', False),
                 'startup_reference': 'Public home(both): exact half-height upright torso and symmetric relaxed arms, preserving waist yaw and grippers; measured completion required; bounded failure permits recovery.',
-                'floor_pickup': 'Declare floor_pickup=true for floor-object manipulation. Minimum lowering discards the old program and requires fresh Astra wrist images/contact points. Measured FK and joint stability, known occupied and held-envelope checks are mandatory. After minimum planning failure only, a fresh preparation_only program may use posture(torso_height_recovery=True,requires_clearance=True) with each joint delta<=.025rad to recover orientation; retry minimum and obtain fresh wrists before contact.'},
+                'floor_pickup': 'Declare floor_pickup=true for floor-object manipulation. Minimum lowering discards the old program and requires fresh agent wrist images/contact points. Measured FK and joint stability, known occupied and held-envelope checks are mandatory. After minimum planning failure only, a fresh preparation_only program may use posture(torso_height_recovery=True,requires_clearance=True) with each joint delta<=.025rad to recover orientation; retry minimum and obtain fresh wrists before contact.'},
             'local_posture': 'Standard local manipulation posture(trunk=...,left/right=...) uses current wrist RGB-D and public joint tracking in small segments; requires_clearance is optional here and mandatory for automatic navigation posture. Optional strict check never turns unknown into free. This does not waive target three-view confirmation, object-navigation checks or robustness perturbation certification.',
-            'bounded_posture': 'Only preparation_only Task Code may explicitly request posture(requires_clearance=True,allow_unknown_posture_step=True). Occupied still blocks. With empty hands, unknown<=0.01m3, each joint delta<=0.02rad (prefer0.018), total<=0.04rad, every FK capsule endpoint motion<=0.02m: execute one step for<=30 controls, then stop entire generator for fresh Astra. Uncertainty remains, no robustness success. All fields must be present; do not assume old frozen episodes support this.',
-            'search_unknown': 'Only search to a supplied frontier can use fixed-posture empty-hand exploration. Each segment <=0.04m/30 control steps at 0.04m/s and <=0.06m3 new unknown swept volume. It stops between segments until a fresh accepted VGGT map, then rechecks the remaining 3D path. Whole decision <=0.25m cumulative estimated travel/240 controls/8 segments, then Astra. Unknown remains unknown, not physically verified. Object navigation and operation perturbations require clear.',
+            'bounded_posture': 'Only preparation_only Task Code may explicitly request posture(requires_clearance=True,allow_unknown_posture_step=True). Occupied still blocks. With empty hands, unknown<=0.01m3, each joint delta<=0.02rad (prefer0.018), total<=0.04rad, every FK capsule endpoint motion<=0.02m: execute one step for<=30 controls, then stop entire generator for fresh agent assessment. Uncertainty remains, no robustness success. All fields must be present; do not assume old frozen episodes support this.',
+            'search_unknown': 'Only search to a supplied frontier can use fixed-posture empty-hand exploration. Each segment <=0.04m/30 control steps at 0.04m/s and <=0.06m3 new unknown swept volume. It stops between segments until a fresh accepted VGGT map, then rechecks the remaining 3D path. Whole decision <=0.25m cumulative estimated travel/240 controls/8 segments, then agent. Unknown remains unknown, not physically verified. Object navigation and operation perturbations require clear.',
         }
         if policy == 'known_occupied_only':
             contract.update(
                 local_posture='Local posture uses current wrist RGB-D and public joint tracking in small segments. requires_clearance is optional locally and mandatory for automatic navigation posture. Clearance checks known occupied voxels; unknown voxels do not reject posture. Joint limits, valid held envelopes and tracking remain required.',
                 bounded_posture='Legacy strict-only unknown-volume opt-in is unnecessary in known_occupied_only. Unknown does not impose .01m3, .02rad or 30-step exception limits. Standard joint limits, tracking and known-occupied collision checks remain; preparation is not robustness success.',
-                search_unknown='Astra selects a supplied frontier. known_occupied_only permits unknown cells for search and object navigation without legacy 4cm/25cm, unknown-volume, empty-hand-only or resampling-segment limits. Known occupied collisions and unsupported inputs still stop. Valid geometry and held envelopes remain required. Unknown remains unknown; clear means no known occupied hit, not physical verification.',
+                search_unknown='Agent selects a supplied frontier. known_occupied_only permits unknown cells for search and object navigation without legacy 4cm/25cm, unknown-volume, empty-hand-only or resampling-segment limits. Known occupied collisions and unsupported inputs still stop. Valid geometry and held envelopes remain required. Unknown remains unknown; clear means no known occupied hit, not physical verification.',
                 clearance_meaning='No known occupied voxel intersected the checked sweep; unknown is not observed free and physically_verified remains false. Do not refuse navigation solely for unknown voxels. Real perturbation displacement/yaw and same-version five consecutive successes remain required for certification.')
         if self.config.get('navigation_async', False):
             contract.update(
@@ -109,7 +109,7 @@ class Policy(MotionController):
         self.last_semantic_step = -30
         self._bev_image_cache = self._bev_png_cache = self._published_bev_images = None
         self._image_encoding_cache = None
-        self.astra_index = 0
+        self.agent_index = 0
         self.program = self.pending_program = self.last_program = None
         self.program_result = None
         self.jitter = None
@@ -542,15 +542,15 @@ class Policy(MotionController):
             if self.program is not None:
                 self.last_program,self.program=self.program,None
                 self.program_result={'status':'paused_for_observation','physical_completed':False,'step':self.t,
-                    'reason':'One bounded posture step ended; remaining program requires a new Astra assessment',
+                    'reason':'One bounded posture step ended; remaining program requires a new agent assessment',
                     'motion':self.motion_result}
             self.queue=[];self.cautious_posture=None
         if getattr(self, 'human', None) is not None:
             self.human.finished(self, command, event, details)
-        elif command and command.get('astra_arrow_goal'):
+        elif command and command.get('agent_arrow_goal'):
             if command['action'] == 'navigate' and event == 'arrived':
-                self.queue = [{'action': 'turn', 'target_yaw': command['astra_arrow_goal']['yaw'],
-                    'astra_arrow_goal': command['astra_arrow_goal'], 'source': 'astra',
+                self.queue = [{'action': 'turn', 'target_yaw': command['agent_arrow_goal']['yaw'],
+                    'agent_arrow_goal': command['agent_arrow_goal'], 'source': 'agent',
                     'reason': 'absolute arrow heading after successful navigation'}]
             else:
                 self.queue = []
@@ -589,7 +589,7 @@ class Policy(MotionController):
                            'reason': 'View/posture setup is recorded separately from task manipulation'}
             self.program = program
             return self._advance_program(obs)
-        rng = np.random.default_rng(int(self.config['episode_seed']) + self.astra_index * 79)
+        rng = np.random.default_rng(int(self.config['episode_seed']) + self.agent_index * 79)
         tracking_status = getattr(self.nav, 'tracking_status', 'ok')
         if tracking_status == 'ok':
             safe, _ = self.nav.grid.navigable()
@@ -612,7 +612,7 @@ class Policy(MotionController):
             if enabled and checked['status'] != 'clear':
                 continue
             self.pending_program = program
-            self.jitter = {'seed': int(self.config['episode_seed']) + self.astra_index * 79,
+            self.jitter = {'seed': int(self.config['episode_seed']) + self.agent_index * 79,
                            'origin_pose': navigation_pose(self.nav).tolist(), 'requested_offset': offset.tolist(),
                            'status': 'executing', 'perturbation_valid': False, 'clearance': checked}
             return {'action': 'navigate', 'point_map': [*target, 0.], 'standoff': 0.,
@@ -647,10 +647,10 @@ class Policy(MotionController):
                                    'step': self.t, 'error': f'{type(error).__name__}: {error}'}
         self.last_program, self.program = self.program, None
         write_json(self.directory / 'last_program_result.json', self.program_result)
-        return {'action': 'wait', 'steps': 1, 'reason': 'return a control step before Astra verifies the operation'}
+        return {'action': 'wait', 'steps': 1, 'reason': 'return a control step before agent verifies the operation'}
 
     def _snapshot(self, obs, event, details):
-        folder = self.directory / 'astra' / f'{self.astra_index:04d}'
+        folder = self.directory / 'agent' / f'{self.agent_index:04d}'
         images = self._write_input_images(obs, folder)
         return self._input_state(obs, event, details, images)
 
@@ -675,7 +675,7 @@ class Policy(MotionController):
         return images
 
     def _input_state(self, obs, event, details, images):
-        # Shared sensor input construction; human frames never touch Astra indexes or files.
+        # Shared sensor input construction; human frames never touch agent indexes or files.
         if self.config.get('human_in_loop',False):
             return self._human_input_state(obs,event,details,images)
         images = list(images)
@@ -687,7 +687,7 @@ class Policy(MotionController):
             return (node['id'] != self.inspect_target, not node['valid_geometry'], rejected, category_rank,
                     np.linalg.norm(np.asarray(node['point'])[:2] - self.nav.pose[:2]))
         candidates = sorted(self.semantic.objects.values(), key=evidence_priority)[:6]
-        api_mode = self.config.get('astra_transport') == 'responses_api'
+        api_mode = self.config.get('agent_transport') == 'responses_api'
         confirmation_candidates = []
         for node in candidates:
             if api_mode:
@@ -740,8 +740,8 @@ class Policy(MotionController):
             state['confirmation_candidates'] = confirmation_candidates
             state['action_contract']['held_objects'] = ('First same-step wait may declare held envelopes only when clearly visible in current_head; '
                 'otherwise keep prior state or mark uncertain. API has no wrist images; do not cite them.')
-        if self.config.get('astra_decision_contract') == 'pixel_arrow_skill_v1':
-            state.update(decision_contract='pixel_arrow_skill_v1', skills=self.config.get('astra_skills', []),
+        if self.config.get('agent_decision_contract') == 'pixel_arrow_skill_v1':
+            state.update(decision_contract='pixel_arrow_skill_v1', skills=self.config.get('agent_skills', []),
                 viewport={**self.semantic.viewport(self.nav.grid, navigation_pose(self.nav), size=720),
                           'step': self.t, 'map_version': self.nav.map_version,
                           'map_epoch':getattr(self.nav,'map_epoch',0)})
@@ -843,7 +843,7 @@ class Policy(MotionController):
                 or self.program is None or self.program.id != evidence['request_id']
                 or not isinstance(ids, list) or not ids or not all(isinstance(i, str) for i in ids)
                 or not set(ids).issubset(evidence['ids'])):
-            raise ValueError('Held update requires same-step current Astra image evidence and wait command')
+            raise ValueError('Held update requires same-step current agent image evidence and wait command')
         objects = command['held_objects']
         if not isinstance(objects, list):
             raise ValueError('held_objects must be a complete list; [] explicitly confirms empty hands')
@@ -860,7 +860,7 @@ class Policy(MotionController):
             raise ValueError('Use one conservative held envelope per arm')
         append(self.directory / 'held_object_updates.jsonl', {'step': self.t, 'request_id': evidence['request_id'],
                'evidence_ids': ids, 'before': self.nav.held_objects, 'after': clean,
-               'proprio': np.asarray(obs['proprio']).tolist(), 'source': 'Astra current-image assessment'})
+               'proprio': np.asarray(obs['proprio']).tolist(), 'source': 'Agent current-image assessment'})
         self.nav.held_objects = clean
         self.nav.check_version = None
         self.held_input_evidence = None  # An evidence declaration is consumed once.
@@ -963,7 +963,7 @@ class Policy(MotionController):
             action = self.bounded_action(obs, self.hold(obs))
         self._semantic_tick(obs)
         write_json(self.directory / 'policy_state.json', {'step': self.t, 'phase': self.phase,
-                   'pose': self.nav.pose.tolist(), 'astra_calls': self.astra_index, 'done': self.done})
+                   'pose': self.nav.pose.tolist(), 'agent_calls': self.agent_index, 'done': self.done})
         if human is not None:
             human.publish(self, obs)
         rollout=getattr(self,'rollout_control',None)

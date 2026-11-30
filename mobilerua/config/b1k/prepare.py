@@ -75,7 +75,7 @@ def main():
     task_selection = parser.add_mutually_exclusive_group()
     task_selection.add_argument('--task-ids', help='Comma-separated legacy IDs 0..9; default 0')
     task_selection.add_argument('--task-name', help='Exact official B100 task name; interactive sessions only')
-    parser.add_argument('--astra-transport', choices=('responses_api',), default='responses_api')
+    parser.add_argument('--agent-transport', choices=('responses_api',), default='responses_api')
     parser.add_argument('--model-update-hz', type=float, default=2.0)
     parser.add_argument('--controller-hz', type=float, help='Decision rate in simulation time; human default 6 Hz')
     parser.add_argument('--render-hz',type=float,help='Camera rendering rate; primitive runs follow the controller')
@@ -97,9 +97,9 @@ def main():
     parser.add_argument('--record-self-mask-archives',action=argparse.BooleanOptionalAction,default=None)
     parser.add_argument('--human-live-preview',action=argparse.BooleanOptionalAction,default=None)
     parser.add_argument('--human-server-port', type=int, default=19877)
-    parser.add_argument('--astra-model', default='gpt-6.2-sol')
-    parser.add_argument('--astra-effort', choices=('low','medium','high'), default=None)
-    parser.add_argument('--astra-api-base-url', default=None)
+    parser.add_argument('--agent-model', default='gpt-6.2-sol')
+    parser.add_argument('--agent-effort', choices=('low','medium','high'), default=None)
+    parser.add_argument('--agent-api-base-url', default=None)
     parser.add_argument('--navigation-projection', choices=('base_only','legacy_full_height','height_circles'))
     parser.add_argument('--navigation-postprocess-backend', choices=('torch','numpy'),
         help='Height-circle postprocessing; defaults to CUDA with the Torch fusion backend')
@@ -127,7 +127,7 @@ def main():
     args.human_in_loop=bool(args.human_in_loop or standalone)
     if standalone and (args.grounding or args.localization_backend!='orbslam3_rgbd'):
         raise ValueError('Server-free subagent rollout requires ORB RGB-D and GroundingPI disabled')
-    if args.astra_effort is None:args.astra_effort='medium'
+    if args.agent_effort is None:args.agent_effort='medium'
     tasks = select_tasks(args.task_ids, args.task_name, human_in_loop=args.human_in_loop)
     from mobilerua.envs.b1k.tasks.task_catalog import task_description
     descriptions={task['name']:task_description(task['name']) for task in tasks}
@@ -164,10 +164,10 @@ def main():
     if args.velocity_geometry_probe and (args.purpose!='infrastructure_probe' or [task['id'] for task in tasks]!=[0]):
         raise ValueError('Velocity geometry calibration requires infrastructure_probe and task 0 only')
     if args.navigation_geometry_source=='gt_depth' and args.navigation_scheduling!='async':
-        raise ValueError('GT depth ablation requires async capture freezing')
+        raise ValueError('Sensor depth mapping requires async capture freezing')
     orb=args.localization_backend=='orbslam3_rgbd'
     if orb and args.navigation_geometry_source!='gt_depth':
-        raise ValueError('ORB-SLAM3 RGB-D requires paired GT RGB-D and sensor K')
+        raise ValueError('ORB-SLAM3 RGB-D requires paired sensor RGB-D and camera intrinsics')
     orb_manifest=None
     if orb:
         from mobilerua.perception.localization.b1k.orbslam3_deployment import load_deployment
@@ -185,7 +185,7 @@ def main():
         raise ValueError('Controller cadence must align with the requested mapping cadence')
     grounding_config={'base_urls':[]}
     vggt_config={'base_urls':[]} if orb else json.loads((ROOT/'deployment/vggt_endpoints.json').read_text())
-    if args.astra_transport=='responses_api' and ((args.grounding and len(grounding_config['base_urls'])!=1) or (not orb and len(vggt_config['base_urls'])!=1)):
+    if args.agent_transport=='responses_api' and ((args.grounding and len(grounding_config['base_urls'])!=1) or (not orb and len(vggt_config['base_urls'])!=1)):
         raise ValueError('Activate the user-requested single-PPU GroundingPI and VGGT services first')
     if args.navigation_projection=='base_only' and args.three_dimensional_clearance_enabled:
         raise ValueError('Base-only projection requires the explicit no-3D mode')
@@ -234,17 +234,17 @@ def main():
               'navigation_reference':'base_footprint_center' if args.navigation_projection=='height_circles' else 'base_link',
               'navigation_postprocess_backend':postprocess_backend,
               'navigation_planner_backend':planner_backend,
-              'subagent_model': args.astra_model if standalone else None,
-              'subagent_reasoning_effort':args.astra_effort if standalone else None,
+              'subagent_model': args.agent_model if standalone else None,
+              'subagent_reasoning_effort':args.agent_effort if standalone else None,
               'controller_request_timeout_seconds':3600 if standalone else 660,
               'subagent_decision_timeout_seconds':3600,
               'gt_grasp_enabled':args.gt_grasp,'gt_grasp_port':args.gt_grasp_port,
               'human_session_id': str(uuid.uuid4()) if args.human_in_loop else None,
               'human_control_url': 'http://127.0.0.1:' + str(args.human_server_port) if args.human_in_loop and not standalone else None,
               'human_server_port': args.human_server_port,
-              'decision_source': 'subagent' if standalone else 'human' if args.human_in_loop else 'astra',
-              'astra_decision_contract': 'pixel_arrow_skill_v1',
-              'astra_skills': [],
+              'decision_source': 'subagent' if standalone else 'human' if args.human_in_loop else 'agent',
+              'agent_decision_contract': 'pixel_arrow_skill_v1',
+              'agent_skills': [],
               'purpose': args.purpose, 'navigation_validation_only': args.navigation_validation_only, 'instance_indices': instances,
               'persistent_scene_enabled':bool(args.human_in_loop and not standalone),
               'navigation_unknown_policy': args.navigation_unknown_policy,
@@ -290,15 +290,15 @@ def main():
               'episode_budget_seconds':args.task_budget_seconds if standalone else None,
               'max_episodes': args.episodes,
               'max_steps':max_steps or None,'max_steps_unlimited':max_steps==0,
-              'max_astra_calls': 80, 'astra_timeout_seconds': 600,
-              'astra_api_max_attempts': 5,
-              'astra_transport': 'subagent_file' if standalone else args.astra_transport, 'astra_model': args.astra_model,
-              'astra_reasoning_effort': args.astra_effort,
-              'astra_api_base_url': args.astra_api_base_url,
-              'astra_concurrency': 0 if args.human_in_loop else (3 if args.astra_transport=='responses_api' else 0),
-              'astra_image_policy': ('current_head_and_navigation_map' if standalone and args.navigation_projection=='height_circles'
-                  else 'current_head_and_semantic_map' if args.astra_transport=='responses_api' else 'legacy_subagent_evidence'),
-              'target_confirmation_transport': 'separate_responses_api' if args.astra_transport=='responses_api' else 'legacy_subagent',
+              'max_agent_calls': 80, 'agent_timeout_seconds': 600,
+              'agent_api_max_attempts': 5,
+              'agent_transport': 'subagent_file' if standalone else args.agent_transport, 'agent_model': args.agent_model,
+              'agent_reasoning_effort': args.agent_effort,
+              'agent_api_base_url': args.agent_api_base_url,
+              'agent_concurrency': 0 if args.human_in_loop else (3 if args.agent_transport=='responses_api' else 0),
+              'agent_image_policy': ('current_head_and_navigation_map' if standalone and args.navigation_projection=='height_circles'
+                  else 'current_head_and_semantic_map' if args.agent_transport=='responses_api' else 'legacy_subagent_evidence'),
+              'target_confirmation_transport': 'separate_responses_api' if args.agent_transport=='responses_api' else 'legacy_subagent',
               'control_hz': 30, 'simulation_hz':30, 'controller_update_hz':controller_hz,'render_hz':render_hz,
               'controller_period_steps':controller_period,'controller_async':controller_period>1,
               'controller_max_action_age_steps':30,

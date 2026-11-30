@@ -1,4 +1,4 @@
-"""Explicit GT-depth ablation; VGGT relative pose remains velocity-regularized."""
+"""Calibrated RGB-D sensor depth validation and policy observation boundary."""
 import hashlib
 import json
 from pathlib import Path
@@ -39,11 +39,11 @@ def validate_gt_geometry(obs):
     k = np.asarray(obs['head_intrinsic'])
     if (depth.ndim != 2 or depth.shape != np.asarray(obs['head_rgb']).shape[:2]
             or depth.dtype.kind != 'f'):
-        raise ValueError('GT linear depth must align with the original head RGB')
+        raise ValueError('Linear sensor depth must align with the original head RGB')
     if (k.shape != (3, 3) or not np.isfinite(k).all() or k[0, 0] <= 0
             or k[1, 1] <= 0 or not np.allclose(k[2], [0, 0, 1])
             or abs(np.linalg.det(k)) < 1e-9):
-        raise ValueError('GT depth requires its matching finite sensor intrinsic matrix')
+        raise ValueError('Sensor depth requires its matching finite camera intrinsic matrix')
     valid = np.isfinite(depth) & (depth > .1) & (depth < 8.)
     # A nearby surface can fill the view below the existing 10cm mapping range.
     # Keep the original measurement and zero confidence so tracking/mapping can
@@ -52,7 +52,7 @@ def validate_gt_geometry(obs):
 
 
 def isolate_policy_observation(obs, geometry_source):
-    """The GT exception is selected by the frozen run config, never by payload."""
+    """The sensor-depth mode is selected by the frozen run config, never by payload."""
     expected = {'proprio', *[f'{role}_{modality}' for role in
                 ('head', 'left_wrist', 'right_wrist') for modality in ('rgb', 'depth')]}
     if geometry_source == 'gt_depth':

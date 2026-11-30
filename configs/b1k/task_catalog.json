@@ -2,11 +2,11 @@
   "schema": "b1k_official_100_tasks_v1",
   "sources": [
     {
-      "path": "src/benchmarks/b1k/assets/tasks/task.jsonl",
+      "path": "mobilerua/envs/b1k/assets/tasks/task.jsonl",
       "sha256": "7dbb5f7f00a2e06c693dfbb3045e5c28e627b6179e775f1ad93ca4b61f08e6dc"
     },
     {
-      "path": "src/benchmarks/b1k/assets/tasks/B100_task_misc.csv",
+      "path": "mobilerua/envs/b1k/assets/tasks/B100_task_misc.csv",
       "sha256": "f1533487a09b860150b2ec03ea36d1a0ad5962b0e1292ab28c1fd30ff276f837"
     }
   ],

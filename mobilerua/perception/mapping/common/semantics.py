@@ -277,7 +277,7 @@ class SemanticMap:
             raise ValueError('Three independent raw views and valid 3D geometry required')
         node['confirmed'] = bool(value['confirmed'])
         node['confirmation'] = value
-        node['visual_status'] = 'confirmed' if value['confirmed'] else 'rejected_by_astra'
+        node['visual_status'] = 'confirmed' if value['confirmed'] else 'rejected_by_agent'
         self.render_revision += 1
 
     def target(self, key):

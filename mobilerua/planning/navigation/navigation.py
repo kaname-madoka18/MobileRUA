@@ -50,11 +50,11 @@ class Navigator:
         if self.localization_backend not in ('vggt','orbslam3_rgbd'):
             raise ValueError('Unsupported localization backend')
         if self.localization_backend=='orbslam3_rgbd' and self.geometry_source!='gt_depth':
-            raise ValueError('ORB-SLAM3 RGB-D requires paired GT depth and K')
+            raise ValueError('ORB-SLAM3 RGB-D requires paired sensor depth and camera intrinsics')
         self.local_head_geometry_source=cfg.get('local_head_geometry_source','vggt')
         if self.geometry_source not in ('vggt','gt_depth'):raise ValueError('Unsupported navigation geometry source')
         if self.geometry_source=='gt_depth' and not cfg.get('navigation_async',False):
-            raise ValueError('GT depth ablation requires the capture-frozen async path')
+            raise ValueError('Sensor depth mapping requires the capture-frozen async path')
         self.clearance_enabled=bool(cfg.get('three_dimensional_clearance_enabled',True))
         self.navigation_unknown_policy=cfg.get('navigation_unknown_policy','strict')
         if self.navigation_unknown_policy not in ('strict','known_occupied_only'):
@@ -1163,7 +1163,7 @@ class Navigator:
         return result
 
     def _exploration_velocity(self, path, full_report):
-        """Astra search only: bounded motion with explicitly retained unknown evidence."""
+        """Agent search only: bounded motion with explicitly retained unknown evidence."""
         pose=self.navigation_pose
         def stop(event, reason):
             append(self.directory/'exploration_decisions.jsonl',{'step':self.current_step,'event':event,'reason':reason,
@@ -1196,7 +1196,7 @@ class Navigator:
         if (self.current_step-self.command['exploration_start_step']>=30
                 or np.linalg.norm(pose[:2]-origin)>=.04 or np.linalg.norm(delta)<.005):
             if not chain:
-                return stop('navigation_observation_required','Bounded exploration ended; observe and ask Astra again')
+                return stop('navigation_observation_required','Bounded exploration ended; observe and ask agent again')
             if self.map_version<=self.command['exploration_start_map_version']:
                 append(self.directory/'exploration_decisions.jsonl',{'step':self.current_step,
                     'event':'exploration_waiting_fresh_metric_map','pose':pose.tolist(),

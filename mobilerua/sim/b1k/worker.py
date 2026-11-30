@@ -1016,7 +1016,7 @@ class Bridge:
         self.record(safe, terminal=bool(response.get('done')))
         if response.get('done'):
             self.terminal_recorded = True
-            raise AgentFinished('Astra requested closure; official success remains independent')
+            raise AgentFinished('Agent requested closure; official success remains independent')
         if budget_due(self):
             raise PolicyBudgetClosed('Task budget expired after policy recording before action')
         action = np.asarray(response['action'], np.float32)
@@ -1442,7 +1442,7 @@ def main():
                 write_json(out/'status.json',status)
                 continue
             if not episode['success']:
-                # A failed operation is revised through the next Astra decision/episode;
+                # A failed operation is revised through the next agent decision/episode;
                 # stop repeated infrastructure errors instead of fabricating task attempts.
                 if episode['status'] == 'error' and len(status['episodes']) >= 2 and status['episodes'][-2]['status'] == 'error':
                     status['status'] = 'infrastructure_error'

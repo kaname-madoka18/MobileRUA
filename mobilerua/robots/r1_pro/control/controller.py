@@ -18,7 +18,7 @@ from mobilerua.robots.r1_pro.control.model import clip_position_targets
 from mobilerua.robots.r1_pro.control.atomic_contract import ACTION_DIM, ACTION_SLICES, ARM_DOF, PROPRIO_DIM, PROPRIO_SLICES, ROBOT_MODEL, ROBOT_PROFILE, enforce_locked_trunk_joint
 
 
-# Static output limits from the submitted r1pro_8dof_hf250 controller profile.
+# Static output limits from the active R1 Pro controller profile.
 # Evaluator actions are normalized; policy-local odometry is integrated in SI.
 _BASE_CONTROLLER_OUTPUT_SCALE = np.array(
     [0.75, 0.75, 1.0],

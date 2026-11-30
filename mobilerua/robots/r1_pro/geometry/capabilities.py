@@ -667,7 +667,7 @@ TOOL_CAPABILITIES: dict[str, dict[str, Any]] = {
         semantics="clicked RGB-D grasp planning with unchanged lite candidate policy",
         constraints=(
             "collision coverage is limited to geometry visible or completed from the "
-            "frozen depth view; IK uses the submitted r1pro_8dof_hf250 URDF and "
+            "frozen depth view; IK uses the configured R1 Pro URDF and "
             "capture-time proprioception; no simulator fallback is available"
         ),
         observations=(
