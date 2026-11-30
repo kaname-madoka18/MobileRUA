@@ -5,7 +5,7 @@
 [![Code](https://img.shields.io/badge/Code-Available-2ea44f?logo=github)](#installation)
 [![Demo](https://img.shields.io/badge/Demo-Video-2ea44f?logo=youtube)](#demo)
 [![Project Page](https://img.shields.io/badge/Project%20Page-Coming%20Soon-lightgrey?logo=googlechrome&logoColor=white)](#release-plan)
-[![Trajectories](https://img.shields.io/badge/Trajectories-Coming%20Soon-yellow?logo=huggingface&logoColor=black)](#release-plan)
+[![Dataset](https://img.shields.io/badge/Dataset-Hugging%20Face-yellow?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/pkuvcl/MobileRUA-Dataset/tree/main)
 [![arXiv](https://img.shields.io/badge/arXiv-Coming%20Soon-b31b1b?logo=arxiv&logoColor=white)](#release-plan)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](#installation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -35,7 +35,7 @@ https://github.com/user-attachments/assets/0afcba0f-4836-445a-89d7-5eee6884f162
 | **Stage 1** | 📦 **Core Framework & Embodiment Controllers** (BEHAVIOR-1K R1 Pro v2 & RobotAgentBench AgiBot G1) | ✅ Released | [Repository Structure](#repository-structure) |
 | **Stage 1** | 🎬 **Demo Video** | ✅ Released | [Demo](#demo) |
 | **Stage 1** | 🌐 **Project Page** | 🚧 Coming Soon | *Coming soon* |
-| **Stage 2** | 🗂️ **Evaluation Trajectories & Asset Mirror** (Hugging Face dataset & external asset bundle) | 🚧 Coming Soon | *Coming soon* |
+| **Stage 2** | 🗂️ **Evaluation Trajectories & Asset Mirror** (Hugging Face dataset & external asset bundle) | ✅ Released | [pkuvcl/MobileRUA-Dataset](https://huggingface.co/datasets/pkuvcl/MobileRUA-Dataset/tree/main) |
 | **Stage 3** | 📄 **Technical Paper** | 🚧 Coming Soon | *Coming soon* |
 
 ---
