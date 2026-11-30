@@ -21,5 +21,5 @@ Run open-source hygiene and wheel build checks before opening a pull request:
 
 ```bash
 python -m compileall -q mobilerua scripts
-python -m pip wheel --no-deps --no-build-isolation -w dist .
+python -m pip wheel --no-deps -w dist .
 ```

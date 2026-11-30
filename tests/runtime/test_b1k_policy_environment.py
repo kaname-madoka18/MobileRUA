@@ -13,12 +13,16 @@ def test_native_dependency_binding_survives_policy_isolation():
 
 
 def test_primitive_agent_mailbox_flags_pass_legacy_mode_guard(monkeypatch):
+    from pathlib import Path
     from types import SimpleNamespace
     import pytest
     import mobilerua.envs.b1k.control.controller as controller_mod
     import mobilerua.envs.b1k.control.policy as policy_mod
     from mobilerua.robots.r1_pro.kinematics import URDFKinematics
     from mobilerua.robots.r1_pro.paths import robot_urdf
+
+    if not Path(robot_urdf()).is_file():
+        pytest.skip('External R1 Pro asset bundle not bound; run mobilerua.robots.r1_pro.asset_cache bind')
 
     monkeypatch.setattr(controller_mod.Policy, 'reset', lambda self: None)
     monkeypatch.setattr(policy_mod, 'SemanticMap', lambda *args, **kwargs: None)

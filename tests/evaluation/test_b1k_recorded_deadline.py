@@ -1,10 +1,14 @@
 """Preserve a recorded deadline event while recomputing real tool actions."""
 import hashlib
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
 import pytest
+
+if not (Path(__file__).resolve().parents[2] / 'mobilerua/robots/r1_pro/geometry/assets/r1pro_gripper_geometry_3mm.npz').is_file():
+    pytest.skip('External R1 Pro asset bundle not bound; run mobilerua.robots.r1_pro.asset_cache bind', allow_module_level=True)
 
 from mobilerua.envs.b1k.primitives.recorded_deadline import RecordedDeadline, for_job
 from mobilerua.manipulation.b1k.r1_pro_control import RoboHarnessControl

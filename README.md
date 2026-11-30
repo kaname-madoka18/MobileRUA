@@ -51,7 +51,7 @@ Set up and run MobileRUA in this workspace following the repository's canonical 
 2. Inspect what simulator and asset directories already exist under /opt/mobilerua (specifically simulators/behavior-1k, datasets/behavior-1k, assets/r1_pro, simulators/robot-agent-bench, envs/behavior-py311, envs/curobo-v090, envs/r1pro-ik, runtimes/orbslam3, and checkpoints/sam3.pt). Ask me once for any missing local paths, target SSH host/GPU settings, and which benchmark (B1K or RAB) and task I want to run.
 3. Follow the Simulation Environment Setup section in README.md to bind the external R1 Pro asset cache (`mobilerua.robots.r1_pro.asset_cache`), copy the matching `configs/<b1k|rab>/deployment.example.yaml` to `deployment.local.yaml`, and update only local overrides without modifying tracked files.
 4. For B1K, run `python -m mobilerua.runtime.b1k.cli validate --config configs/b1k/deployment.local.yaml --run /opt/mobilerua/outputs/b1k/gpu-validation --force`, point `runtime.curobo_manifest` to the generated manifest, verify `python scripts/evaluation/b1k/reproduce.py check --site configs/b1k/deployment.local.yaml` returns `passed: true`, and launch `scripts/evaluation/b1k/reproduce.py run`.
-5. For RAB, start `python -m mobilerua.perception.rab.sam3_server --host 127.0.0.1 --port 8123 --checkpoint /opt/mobilerua/checkpoints/sam3.pt`, export `RAB_SAM3_URL=http://127.0.0.1:8123`, and launch `scripts/evaluation/rab/reproduce.py run`.
+5. For RAB, start `python -m mobilerua.perception.rab.sam3_server --source-root /opt/mobilerua --checkpoint /opt/mobilerua/checkpoints/sam3.pt --log-dir /opt/mobilerua/outputs/rab/sam3-logs --host 127.0.0.1 --port 8123`, export `RAB_SAM3_URL=http://127.0.0.1:8123`, and launch `scripts/evaluation/rab/reproduce.py run`.
 6. Report the exact output directory, native task score/success, and verify all GPU processes are cleanly released afterwards.
 ````
 
@@ -91,6 +91,8 @@ Run the offline CPU test suite:
 ```bash
 pytest -q tests
 ```
+
+> Tests requiring the external R1 Pro asset bundle or upstream `RobotAgentBench` checkout skip cleanly until those external assets are bound below.
 
 ---
 
@@ -139,10 +141,12 @@ Prepare the shared Python 3.11 simulator environment at `$MOBILERUA_WORKSPACE/en
    git clone https://github.com/StanfordVL/BEHAVIOR-1K.git "$MOBILERUA_WORKSPACE/simulators/behavior-1k"
    git -C "$MOBILERUA_WORKSPACE/simulators/behavior-1k" checkout 26f2c7ef7b9cf96bd0414f81e1e751e493762779
    ```
-   Place `behavior-1k-assets`, `omnigibson-robot-assets`, `2026-challenge-task-instances`, and `omnigibson.key` under `$MOBILERUA_WORKSPACE/datasets/behavior-1k` and link `data/datasets` inside the repo:
+   Place `behavior-1k-assets`, `omnigibson-robot-assets`, `2026-challenge-task-instances`, and `omnigibson.key` under `$MOBILERUA_WORKSPACE/datasets/behavior-1k` and link `data/datasets` inside the repo using a **relative** symlink target:
    ```bash
-   mkdir -p /opt/mobilerua/MobileRUA/data
-   ln -s "$MOBILERUA_WORKSPACE/datasets/behavior-1k" /opt/mobilerua/MobileRUA/data/datasets
+   mkdir -p "$MOBILERUA_WORKSPACE/MobileRUA/data"
+   ln -s ../../datasets/behavior-1k "$MOBILERUA_WORKSPACE/MobileRUA/data/datasets"
+   # Or create the relative link automatically from your local site config:
+   # python -m mobilerua.runtime.b1k.cli assets link --config configs/b1k/deployment.local.yaml
    ```
 
 2. **Populate and bind the R1 Pro external asset cache**:
@@ -195,8 +199,10 @@ Prepare the shared Python 3.11 simulator environment at `$MOBILERUA_WORKSPACE/en
    Place `sam3.pt` at `$MOBILERUA_WORKSPACE/checkpoints/sam3.pt` and copy [`configs/rab/deployment.example.yaml`](configs/rab/deployment.example.yaml) to `configs/rab/deployment.local.yaml`:
    ```bash
    python -m mobilerua.perception.rab.sam3_server \
-     --host 127.0.0.1 --port 8123 \
-     --checkpoint "$MOBILERUA_WORKSPACE/checkpoints/sam3.pt"
+     --source-root "$MOBILERUA_WORKSPACE" \
+     --checkpoint "$MOBILERUA_WORKSPACE/checkpoints/sam3.pt" \
+     --log-dir "$MOBILERUA_WORKSPACE/outputs/rab/sam3-logs" \
+     --host 127.0.0.1 --port 8123
    export RAB_SAM3_URL=http://127.0.0.1:8123
    ```
 

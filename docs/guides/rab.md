@@ -17,8 +17,10 @@ Start the SAM3 segmentation endpoint on your inference GPU and launch an evaluat
 
 ```bash
 python -m mobilerua.perception.rab.sam3_server \
-  --host 127.0.0.1 --port 8123 \
-  --checkpoint /opt/mobilerua/checkpoints/sam3.pt
+  --source-root /opt/mobilerua \
+  --checkpoint /opt/mobilerua/checkpoints/sam3.pt \
+  --log-dir /opt/mobilerua/outputs/rab/sam3-logs \
+  --host 127.0.0.1 --port 8123
 
 export RAB_SAM3_URL=http://127.0.0.1:8123
 

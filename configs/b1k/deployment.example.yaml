@@ -1,4 +1,5 @@
 schema_version: 1
+extends: evaluation/defaults.yaml
 simulator:
   path: /opt/mobilerua/simulators/behavior-1k
 assets:

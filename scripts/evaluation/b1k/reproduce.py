@@ -35,6 +35,7 @@ def configuration(site, reference=None):
     private = yaml.safe_load(Path(site).read_text())
     if private.get('schema_version') != 1:
         raise ValueError('An explicit deployment schema is required')
+    private.pop('extends', None)
     config = merge(profile, private)
     if reference is not None:
         config.update(purpose='infrastructure_probe', probe_max_decisions=len(reference['primitives']))
