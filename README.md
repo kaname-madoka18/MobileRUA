@@ -4,9 +4,9 @@
 
 [![Code](https://img.shields.io/badge/Code-Available-2ea44f?logo=github)](#installation)
 [![Demo](https://img.shields.io/badge/Demo-Video-2ea44f?logo=youtube)](#demo)
-[![Project Page](https://img.shields.io/badge/Project%20Page-Coming%20Soon-lightgrey?logo=googlechrome&logoColor=white)](#release-plan)
+[![Project Page](https://img.shields.io/badge/Project%20Page-Available-2ea44f?logo=googlechrome&logoColor=white)](https://kaname-madoka18.github.io/mobilerua-page/)
 [![Dataset](https://img.shields.io/badge/Dataset-Hugging%20Face-yellow?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset/tree/main)
-[![arXiv](https://img.shields.io/badge/arXiv-Coming%20Soon-b31b1b?logo=arxiv&logoColor=white)](#release-plan)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.14377-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.14377)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](#installation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -34,9 +34,9 @@ https://github.com/user-attachments/assets/0afcba0f-4836-445a-89d7-5eee6884f162
 | :--- | :--- | :--- | :--- |
 | **Stage 1** | 📦 **Core Framework & Embodiment Controllers** (BEHAVIOR-1K R1 Pro v2 & RobotAgentBench AgiBot G1) | ✅ Released | [Repository Structure](#repository-structure) |
 | **Stage 1** | 🎬 **Demo Video** | ✅ Released | [Demo](#demo) |
-| **Stage 1** | 🌐 **Project Page** | 🚧 Coming Soon | *Coming soon* |
+| **Stage 1** | 🌐 **Project Page** | ✅ Released | [MobileRUA Project Page](https://kaname-madoka18.github.io/mobilerua-page/) |
 | **Stage 2** | 🗂️ **Evaluation Trajectories & Asset Mirror** (Hugging Face dataset & external asset bundle) | ✅ Released | [MobileRUA/MobileRUA-Dataset](https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset/tree/main) |
-| **Stage 3** | 📄 **Technical Paper** | 🚧 Coming Soon | *Coming soon* |
+| **Stage 3** | 📄 **Technical Paper** | ✅ Released | [arXiv:2612.14377](https://arxiv.org/abs/2612.14377) |
 
 ---
 
@@ -238,6 +238,22 @@ MobileRUA/
 - [Architecture Overview](docs/guides/architecture.md)
 - [BEHAVIOR-1K (B1K) Setup & Evaluation Guide](docs/guides/b1k.md)
 - [RobotAgentBench (RAB) Setup & Evaluation Guide](docs/guides/rab.md)
+
+## Citation
+
+If you find MobileRUA useful in your research, please consider citing:
+
+```bibtex
+@misc{song2026mobilerua,
+  title={MobileRUA: An Agent Framework for Household Mobile Manipulation},
+  author={Zetian Song and Yijin Wang and Qize Yu and Yue Chen and Minghua He and Wenxuan Song and Hongming Chen and Yan Qin and Lianrui Fan and Haocheng Tang and Lihui Niu and Shiyu Huang and Haoang Li and Ping Luo and Jiaqi Zhang and Siwei Ma and Wen Gao},
+  year={2026},
+  eprint={2612.14377},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2612.14377},
+}
+```
 
 ## Acknowledgements
 
