@@ -1,0 +1,208 @@
+--- a/curobo/_src/curobolib/kernels/trajectory/bspline/bspline_interpolation.cuh
++++ b/curobo/_src/curobolib/kernels/trajectory/bspline/bspline_interpolation.cuh
+@@ -121,13 +121,15 @@
+                                                     const int       n_knots,
+                                                     float          *evaluated_velocity = nullptr,
+                                                     float          *evaluated_acceleration = nullptr,
+-                                                    float          *evaluated_jerk = nullptr)
++                                                    float          *evaluated_jerk = nullptr,
++                                                    const float     sampling_knot_dt = 0.0f)
+     {
+       constexpr int splineSupportSize = get_spline_support_size<Degree>();
+       const int horizon = padded_horizon - 1;
+       const int padded_n_knots = get_total_knots<Degree>(n_knots);
+       const int interpolation_steps = (horizon) / padded_n_knots;
+-      const float knot_dt = fmaxf(interpolated_dt, curobo::common::fp32Precision) * interpolation_steps;
++      const float knot_dt = sampling_knot_dt > 0.0f ? sampling_knot_dt :
++        fmaxf(interpolated_dt, curobo::common::fp32Precision) * interpolation_steps;
+ 
+       // read start state:
+       float out_pos = 0.0, out_vel = 0.0, out_acc = 0.0, out_jerk = 0.0;
+@@ -135,7 +137,13 @@
+       const int   b_addrs_action = b_idx * (n_knots) * dof;
+       float knots[splineSupportSize];
+ 
+-      int knot_idx = (interpolation_steps > 0) ? int((h_idx) / interpolation_steps) : 0;
++      // Resampling evaluates the original curve at physical time. Rounding
++      // its knot interval to an integer number of output samples changes both
++      // the boundary knots and the curve whenever the two grids do not align.
++      const float knot_time = sampling_knot_dt > 0.0f ?
++        (float(h_idx) * interpolated_dt) / knot_dt :
++        (interpolation_steps > 0 ? float(h_idx) / interpolation_steps : 0.0f);
++      int knot_idx = int(knot_time);
+       int h_idx_local = h_idx;
+       if (knot_idx >= padded_n_knots)
+       {
+@@ -258,9 +266,7 @@
+       }
+ 
+ 
+-      t_mod = (interpolation_steps > 0)
+-        ? (float(h_idx) / float(interpolation_steps)) - int(h_idx / interpolation_steps)
+-        : 0.0f;
++      t_mod = knot_time - float(knot_idx);
+ 
+       t_mod = h_idx_local < 0 ? 1.0 : t_mod;
+ 
+--- a/curobo/_src/curobolib/kernels/trajectory/bspline/bspline_kernel.cuh
++++ b/curobo/_src/curobolib/kernels/trajectory/bspline/bspline_kernel.cuh
+@@ -386,7 +386,8 @@
+           u_position, start_position, start_velocity, start_acceleration, start_jerk,
+           goal_position, goal_velocity, goal_acceleration, goal_jerk,
+           interpolated_dt, use_implicit_goal_state, batch_size, padded_horizon, max_out_tsteps,
+-          dof, b_idx, h_idx_loc, d_idx, b_offset, goal_offset, n_knots);
++          dof, b_idx, h_idx_loc, d_idx, b_offset, goal_offset, n_knots,
++          nullptr, nullptr, nullptr, knot_dt_mem[b_idx]);
+ 
+ 
+ 
+--- a/curobo/_src/geom/data/data_voxel.py
++++ b/curobo/_src/geom/data/data_voxel.py
+@@ -263,7 +263,10 @@
+         size_t = torch.as_tensor(
+             np.array([voxel_grid.voxel_size]), device=device_cfg.device, dtype=device_cfg.dtype
+         ).unsqueeze(-1)
+-        grid_t = dims_t / size_t
++        grid_t = torch.as_tensor(
++            [v.get_grid_shape()[0] for v in voxel_grids],
++            device=device_cfg.device, dtype=device_cfg.dtype,
++        )
+         params_t = torch.cat([grid_t, size_t], dim=-1)
+ 
+         params[env_idx, 0, :] = params_t[0]
+@@ -514,7 +517,10 @@
+         size_t = torch.as_tensor(
+             np.array(size_batch), device=self.device_cfg.device, dtype=self.device_cfg.dtype
+         ).unsqueeze(-1)
+-        grid_t = dims_t / size_t
++        grid_t = torch.as_tensor(
++            [v.get_grid_shape()[0] for v in voxel_grids],
++            device=self.device_cfg.device, dtype=self.device_cfg.dtype,
++        )
+         params_t = torch.cat([grid_t, size_t], dim=-1)
+ 
+         self.params[env_idx, :num_voxels, :] = params_t
+@@ -585,7 +591,10 @@
+         dims_t = torch.as_tensor(
+             voxel_grid.dims, device=self.device_cfg.device, dtype=self.device_cfg.dtype
+         )
+-        grid_t = dims_t / voxel_grid.voxel_size
++        grid_t = torch.as_tensor(
++            voxel_grid.get_grid_shape()[0],
++            device=self.device_cfg.device, dtype=self.device_cfg.dtype,
++        )
+         self.params[env_idx, idx, :3].copy_(grid_t)
+         self.params[env_idx, idx, 3] = voxel_grid.voxel_size
+         # dims[:3] stores world dimensions in meters
+--- a/curobo/_src/motion/motion_planner.py
++++ b/curobo/_src/motion/motion_planner.py
+@@ -16,7 +16,7 @@
+ from curobo._src.cost.criteria_tool_relative_transform import ToolRelativeTransformCriteria
+ from curobo._src.cost.criteria_tool_velocity_limit import ToolVelocityLimitCriteria
+ from curobo._src.cost.tool_pose_criteria import ToolPoseCriteria
+-from curobo._src.geom.collision.collision_scene import create_scene_collision
++from curobo._src.geom.collision.collision_scene import SceneCollision, create_scene_collision
+ from curobo._src.geom.types import SceneCfg
+ from curobo._src.motion.motion_planner_cfg import (
+     MotionPlannerCfg,
+@@ -607,10 +607,10 @@
+     planning see :class:`BatchMotionPlanner`.
+     """
+ 
+-    def __init__(self, config: MotionPlannerCfg):
++    def __init__(self, config: MotionPlannerCfg, scene_collision_checker: Optional[SceneCollision] = None):
+         self.config = config
+         self.device_cfg = config.device_cfg
+-        self.scene_collision_checker = None
++        self.scene_collision_checker = scene_collision_checker
+         self._destroyed = False
+         self._warming_up = False
+         self._last_graph_call_telemetry: List[GraphCallTelemetry] = []
+@@ -648,7 +648,7 @@
+         self._last_graph_seed_success = None
+ 
+     def _initialize_components(self):
+-        if self.config.scene_collision_cfg is not None:
++        if self.scene_collision_checker is None and self.config.scene_collision_cfg is not None:
+             self.scene_collision_checker = create_scene_collision(self.config.scene_collision_cfg)
+ 
+         self.ik_solver = IKSolver(self.config.ik_solver_config, self.scene_collision_checker)
+@@ -1034,12 +1034,11 @@
+                     goal_valid=ik_success,
+                     use_bspline_fitter=use_implicit_goal,
+                 )
+-                if graph_seed is None:
+-                    continue
+-                seed_traj = graph_seed
+-                total_time += 0.0  # graph time already in graph_seed call
+-                trajectory_source = "graph_fit" if seed_fitter is not None else "graph"
+-                used_graph_seed = True
++                if graph_seed is not None:
++                    seed_traj = graph_seed
++                    total_time += 0.0  # graph time already in graph_seed call
++                    trajectory_source = "graph_fit" if seed_fitter is not None else "graph"
++                    used_graph_seed = True
+                 # Preserve the existing IK+TrajOpt total-time contract. Graph time is
+                 # exposed separately through ``last_graph_time``.
+ 
+@@ -1207,12 +1206,11 @@
+                     current_state,
+                     goal_configs,
+                 )
+-                if graph_seed is None:
+-                    continue
+-                seed_traj = graph_seed
+-                trajectory_source = "graph_fit" if seed_fitter is not None else "graph"
+-                used_graph_seed = True
+-                finetune_dt_scale = 0.6
++                if graph_seed is not None:
++                    seed_traj = graph_seed
++                    trajectory_source = "graph_fit" if seed_fitter is not None else "graph"
++                    used_graph_seed = True
++                    finetune_dt_scale = 0.6
+ 
+             if _should_evaluate_seed_before_trajopt(
+                 self.config, used_graph_seed
+--- a/curobo/_src/robot/types/self_collision_params.py
++++ b/curobo/_src/robot/types/self_collision_params.py
+@@ -187,31 +187,18 @@
+ 
+         device = sphere_pair_distances.device
+ 
+-        coll_cpu = sphere_pair_distances.cpu()
+-        num_spheres = coll_cpu.shape[0]
+-        collision_pairs = torch.zeros((num_spheres * num_spheres, 2), dtype=torch.int16)
+-        collision_pairs_idx = 0
+-        skip_count = 0
+-        all_val = 0
+-        # count number of self collisions:
+-        for i in range(num_spheres):
+-            if torch.max(coll_cpu[i]) == -torch.inf:
+-                log_debug("skip" + str(i))
+-                continue
+-            for j in range(i + 1, num_spheres):
+-                if coll_cpu[i, j] != -torch.inf:
+-                    ix = collision_pairs_idx
+-                    collision_pairs[ix, 0] = i
+-                    collision_pairs[ix, 1] = j
+-                    collision_pairs_idx += 1
+-                else:
+-                    skip_count += 1
+-                all_val += 1
+-
++        # Keep topology construction beside the input instead of copying the
++        # dense matrix to CPU and visiting every pair in Python. nonzero emits
++        # the same row-major (i, j), i < j order used by the collision kernels.
++        enabled = sphere_pair_distances != -torch.inf
++        active_rows = enabled.any(dim=1)
++        row_lengths = torch.arange(num_spheres - 1, -1, -1, device=device)
++        all_val = int((active_rows * row_lengths).sum().item())
+         collision_pairs = (
+-            collision_pairs[:collision_pairs_idx, :].contiguous().clone().to(device=device)
++            enabled.triu_(diagonal=1).nonzero(as_tuple=False).to(torch.int16).contiguous()
+         )
+         num_self_collisions = collision_pairs.shape[0]
++        skip_count = all_val - num_self_collisions
+         max_threads_per_block = 512
+         log_debug("Self Collision skipped %: " + str(100 * float(skip_count) / all_val))
+         log_debug("Self Collision count: " + str(num_self_collisions))

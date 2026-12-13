@@ -37,7 +37,8 @@ def environment(config):
             config['deployment']['remote_workspace']]]),
         CUROBO_PYTHON=os.path.abspath(configured_path(config['runtime']['curobo_python'])),
         CUDA_HOME=config['runtime']['cuda_home'],
-        B1K_DEPENDENCY_SOURCES=json.dumps(config['runtime'].get('dependency_sources', {})),
+        B1K_DEPENDENCY_SOURCES=json.dumps({key: str(configured_path(value))
+            for key, value in config['runtime'].get('dependency_sources', {}).items()}),
         B1K_SIMULATOR_ROOT=str(configured_path(config['simulator']['path'])))
     return env
 

@@ -48,11 +48,12 @@ Copy and paste the prompt below into your coding agent (**Codex**, **Claude Code
 Set up and run MobileRUA in this workspace following the repository's canonical layout (/opt/mobilerua):
 
 1. Locate or clone MobileRUA at /opt/mobilerua/MobileRUA, create a Python 3.10+ virtual environment, install `pip install -e ".[all,test]"`, and run `pytest -q tests` to verify all offline unit and contract checks pass.
-2. Inspect what simulator and asset directories already exist under /opt/mobilerua (specifically simulators/behavior-1k, datasets/behavior-1k, assets/r1_pro, simulators/robot-agent-bench, envs/behavior-py311, envs/curobo-v090, envs/r1pro-ik, runtimes/orbslam3, and checkpoints/sam3.pt). Ask me once for any missing local paths, target SSH host/GPU settings, and which benchmark (B1K or RAB) and task I want to run.
-3. Follow the Simulation Environment Setup section in README.md to bind the external R1 Pro asset cache (`mobilerua.robots.r1_pro.asset_cache`), copy the matching `configs/<b1k|rab>/deployment.example.yaml` to `deployment.local.yaml`, and update only local overrides without modifying tracked files.
-4. For B1K, run `python -m mobilerua.runtime.b1k.cli validate --config configs/b1k/deployment.local.yaml --run /opt/mobilerua/outputs/b1k/gpu-validation --force`, point `runtime.curobo_manifest` to the generated manifest, verify `python scripts/evaluation/b1k/reproduce.py check --site configs/b1k/deployment.local.yaml` returns `passed: true`, and launch `scripts/evaluation/b1k/reproduce.py run`.
-5. For RAB, start `python -m mobilerua.perception.rab.sam3_server --source-root /opt/mobilerua --checkpoint /opt/mobilerua/checkpoints/sam3.pt --log-dir /opt/mobilerua/outputs/rab/sam3-logs --host 127.0.0.1 --port 8123`, export `RAB_SAM3_URL=http://127.0.0.1:8123`, and launch `scripts/evaluation/rab/reproduce.py run`.
-6. Report the exact output directory, native task score/success, and verify all GPU processes are cleanly released afterwards.
+2. Inspect what simulator and asset directories already exist under /opt/mobilerua (specifically simulators/behavior-1k, datasets/behavior-1k, assets/r1_pro, simulators/robot-agent-bench, envs/behavior-py311, envs/curobo-v090, runtimes/curobo-v090, envs/r1pro-ik, runtimes/orbslam3, and checkpoints/sam3.pt). Ask me once for any missing external datasets/EULA-gated simulator installs, target SSH host/GPU settings, and which benchmark (B1K or RAB) and task I want to run.
+3. For B1K, build any missing runtime environments (`envs/curobo-v090` + patched `runtimes/curobo-v090`, `envs/r1pro-ik` overlaid onto or merged into `envs/behavior-py311`, and `runtimes/orbslam3`) with `bash scripts/runtime/setup_envs.sh --workspace /opt/mobilerua` (or per-component `scripts/runtime/{curobo,r1pro_ik,orbslam3}/build.sh`), replay recorded RGB-D frames via `orbslam3_smoke` + `scripts/runtime/orbslam3/record_manifest.py`, and bind the external R1 Pro asset cache (`mobilerua.robots.r1_pro.asset_cache`).
+4. Copy the matching `configs/<b1k|rab>/deployment.example.yaml` to `deployment.local.yaml`, update only local overrides (`runtime.curobo_python`, `runtime.ik_python`, `runtime.dependency_sources.vendor/curobo`, `runtime.orbslam3_manifest`, host/GPU fields) without modifying tracked files.
+5. For B1K, run `python -m mobilerua.runtime.b1k.cli validate --config configs/b1k/deployment.local.yaml --run /opt/mobilerua/outputs/b1k/gpu-validation --force`, point `runtime.curobo_manifest` to the generated manifest, verify `python scripts/evaluation/b1k/reproduce.py check --site configs/b1k/deployment.local.yaml` returns `passed: true`, and launch `scripts/evaluation/b1k/reproduce.py run`.
+6. For RAB, start `python -m mobilerua.perception.rab.sam3_server --source-root /opt/mobilerua --checkpoint /opt/mobilerua/checkpoints/sam3.pt --log-dir /opt/mobilerua/outputs/rab/sam3-logs --host 127.0.0.1 --port 8123`, export `RAB_SAM3_URL=http://127.0.0.1:8123`, and launch `scripts/evaluation/rab/reproduce.py run`.
+7. Report the exact output directory, native task score/success, and verify all GPU processes are cleanly released afterwards.
 ````
 
 ---
@@ -110,12 +111,13 @@ MobileRUA keeps large external simulators, CUDA planning runtimes, and binary ro
 ├── assets/
 │   └── r1_pro/<bundle_sha256>/              # Content-addressed R1 Pro external asset cache
 ├── envs/
-│   ├── behavior-py311/                      # Python 3.11 simulator runtime prefix (OmniGibson / Isaac Sim)
-│   ├── curobo-v090/                         # cuRobo 0.9.0 CUDA planner virtualenv
-│   ├── r1pro-ik/                            # R1 Pro external IK & RGB-D mesh reconstruction virtualenv
+│   ├── behavior-py311/                      # Python 3.11 simulator runtime prefix (OmniGibson / Isaac Sim, NumPy < 2)
+│   ├── curobo-v090/                         # Patched cuRobo 0.9.0 CUDA planner virtualenv (NumPy >= 2)
+│   ├── r1pro-ik/                            # Optional overlay venv for R1 Pro IK (cuRobo 0.7.8) + RGB-D deps (NumPy < 2)
 │   └── robot-agent-bench/                   # RobotAgentBench runtime assets (Assets-0.1.7, SavedConfigurations-0.2.17)
 ├── runtimes/
 │   ├── behavior-py311.squashfs              # Optional container squashfs image for remote workers
+│   ├── curobo-v090/                         # Patched cuRobo 0.9.0 source tree + generated runtime_inventory.json
 │   └── orbslam3/manifest.json               # Prebuilt ORB-SLAM3 shared runtime & manifest
 ├── tools/
 │   └── sim_runner/                          # GPU task admission & monitoring wrapper (`inspect_gpu.py`, `gpu_task_entry.py`)
@@ -131,14 +133,25 @@ export MOBILERUA_WORKSPACE=/opt/mobilerua
 mkdir -p "$MOBILERUA_WORKSPACE"/{simulators,datasets,assets/r1_pro,envs,runtimes/orbslam3,tools/sim_runner,checkpoints,outputs}
 ```
 
-Prepare the shared Python 3.11 simulator environment at `$MOBILERUA_WORKSPACE/envs/behavior-py311` (and optional squashfs runtime at `$MOBILERUA_WORKSPACE/runtimes/behavior-py311.squashfs`) with Isaac Sim / OmniGibson dependencies installed according to upstream BEHAVIOR-1K & RobotAgentBench instructions. Copy [`.env.example`](.env.example) to `.env` if you override paths via environment variables.
+MobileRUA B1K intentionally uses **two Python dependency stacks** because NVIDIA cuRobo `v0.9.0` (`NumPy >= 2` + `cuda-core`) cannot share a Python prefix with Isaac Sim / OmniGibson + grasp IK (`cuRobo v0.7.8` + `NumPy < 2`):
+
+- **Stack 1 — Simulator + R1 Pro Grasp IK (`NumPy < 2`)**: `$MOBILERUA_WORKSPACE/envs/behavior-py311` (OmniGibson / Isaac Sim) plus `nvidia_curobo==0.7.8` and RGB-D geometry dependencies (`scikit-image`, `warp-lang`, `trimesh`, `yourdfpy`). When `envs/behavior-py311` is writable you can merge them directly via `--into-python` (strictly **2 environments total**); when `envs/behavior-py311` is read-only/squashfs, create a thin overlay venv at `envs/r1pro-ik` via `--base-python`.
+- **Stack 2 — Patched cuRobo `v0.9.0` Planner (`NumPy >= 2`)**: `$MOBILERUA_WORKSPACE/envs/curobo-v090` paired with `$MOBILERUA_WORKSPACE/runtimes/curobo-v090` (created automatically by [`scripts/runtime/curobo/build.sh`](scripts/runtime/curobo/build.sh)).
+
+Copy [`.env.example`](.env.example) to `.env` if you override paths via environment variables.
 
 ### 2. BEHAVIOR-1K (`b1k`) Simulators, Assets & CUDA Planners
 
-1. **Clone pinned BEHAVIOR-1K (`OmniGibson v3.9.1`) and stage datasets**:
+1. **Clone pinned BEHAVIOR-1K (`OmniGibson v3.9.1`) and prepare `envs/behavior-py311` + datasets**:
    ```bash
    git clone https://github.com/StanfordVL/BEHAVIOR-1K.git "$MOBILERUA_WORKSPACE/simulators/behavior-1k"
    git -C "$MOBILERUA_WORKSPACE/simulators/behavior-1k" checkout 26f2c7ef7b9cf96bd0414f81e1e751e493762779
+
+   cd "$MOBILERUA_WORKSPACE/simulators/behavior-1k"
+   conda create -y --prefix "$MOBILERUA_WORKSPACE/envs/behavior-py311" python=3.11 pip "setuptools>=71,<81" wheel -c conda-forge
+   conda activate "$MOBILERUA_WORKSPACE/envs/behavior-py311"
+   # Review & accept the NVIDIA Isaac Sim EULA and BEHAVIOR Data Bundle license:
+   ./setup.sh --omnigibson --bddl --joylo --primitives --eval --confirm-no-conda --cuda-version 12.8
    ```
    Place `behavior-1k-assets`, `omnigibson-robot-assets`, `2026-challenge-task-instances`, and `omnigibson.key` under `$MOBILERUA_WORKSPACE/datasets/behavior-1k` and link `data/datasets` inside the repo using a **relative** symlink target:
    ```bash
@@ -159,22 +172,24 @@ Prepare the shared Python 3.11 simulator environment at `$MOBILERUA_WORKSPACE/en
      --root "$MOBILERUA_WORKSPACE/assets/r1_pro/7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859"
    ```
 
-3. **Create the `cuRobo 0.9.0` and R1 Pro IK environments**:
+3. **Build patched `cuRobo 0.9.0`, `R1 Pro IK (cuRobo 0.7.8)`, and `ORB-SLAM3 v3`**:
+   Run the unified setup script (see [`scripts/runtime/curobo/README.md`](scripts/runtime/curobo/README.md), [`scripts/runtime/r1pro_ik/README.md`](scripts/runtime/r1pro_ik/README.md), and [`scripts/runtime/orbslam3/README.md`](scripts/runtime/orbslam3/README.md)):
    ```bash
-   python3.11 -m venv "$MOBILERUA_WORKSPACE/envs/curobo-v090"
-   "$MOBILERUA_WORKSPACE/envs/curobo-v090/bin/pip" install --upgrade pip
-   # Install PyTorch + CUDA 12.8 matching /usr/local/cuda-12.8 and cuRobo v0.9.0 (42498cf)
+   # Build all three runtimes at once (uses --ik-mode overlay when envs/behavior-py311 exists):
+   bash scripts/runtime/setup_envs.sh --workspace "$MOBILERUA_WORKSPACE"
 
-   python3.11 -m venv "$MOBILERUA_WORKSPACE/envs/r1pro-ik"
-   "$MOBILERUA_WORKSPACE/envs/r1pro-ik/bin/pip" install torch warp-lang trimesh open3d scikit-image scipy
+   # Or build per-component (use --ik-mode merge if envs/behavior-py311 is writable and you want 2 envs total):
+   # bash scripts/runtime/curobo/build.sh --env-dir "$MOBILERUA_WORKSPACE/envs/curobo-v090" --source-dir "$MOBILERUA_WORKSPACE/runtimes/curobo-v090"
+   # bash scripts/runtime/r1pro_ik/build.sh --base-python "$MOBILERUA_WORKSPACE/envs/behavior-py311/bin/python" --env-dir "$MOBILERUA_WORKSPACE/envs/r1pro-ik"
+   # # Or merged into behavior-py311 directly:
+   # # bash scripts/runtime/r1pro_ik/build.sh --into-python "$MOBILERUA_WORKSPACE/envs/behavior-py311/bin/python"
+   # bash scripts/runtime/orbslam3/build.sh --runtime-dir "$MOBILERUA_WORKSPACE/runtimes/orbslam3"
    ```
+   If using a writable `behavior-py311` with `--ik-mode merge`, set `runtime.ik_python` in `configs/b1k/deployment.local.yaml` to `$MOBILERUA_WORKSPACE/envs/behavior-py311/bin/python`. Ensure `runtime.dependency_sources.vendor/curobo` points to `$MOBILERUA_WORKSPACE/runtimes/curobo-v090`.
 
-4. **Build ORB-SLAM3 v3 bridge, record manifest & run GPU validation**:
-   Build the `orbslam3_rgbd_pipe_v3` native runtime (see [`scripts/runtime/orbslam3/README.md`](scripts/runtime/orbslam3/README.md) for system/rootless `.deb` prerequisites), verify it on recorded RGB-D captures, and generate `$MOBILERUA_WORKSPACE/runtimes/orbslam3/manifest.json`:
+4. **Verify ORB-SLAM3 on recorded RGB-D captures, record manifest & run GPU validation**:
+   Verify the built `orbslam3_rgbd_pipe_v3` binary on recorded RGB-D captures to generate `$MOBILERUA_WORKSPACE/runtimes/orbslam3/manifest.json` (see [`scripts/runtime/orbslam3/README.md`](scripts/runtime/orbslam3/README.md) if rebuilding ORB-SLAM3 individually with `--sysroot`):
    ```bash
-   bash scripts/runtime/orbslam3/build.sh \
-     --runtime-dir "$MOBILERUA_WORKSPACE/runtimes/orbslam3"
-
    python -m mobilerua.evaluation.b1k.probes.orbslam3_smoke \
      --episode /path/to/recorded-rgbd-episode \
      --executable "$MOBILERUA_WORKSPACE/runtimes/orbslam3/bin/orbslam3_rgbd" \

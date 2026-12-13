@@ -31,6 +31,8 @@ runtime:
   curobo_python: ../envs/curobo-v090/bin/python
   ik_python: ../envs/r1pro-ik/bin/python
   cuda_home: /usr/local/cuda-12.8
+  dependency_sources:
+    vendor/curobo: ../runtimes/curobo-v090
   orbslam3_manifest: ../runtimes/orbslam3/manifest.json
   curobo_manifest: configs/b1k/planner/manifest.json
 deployment:

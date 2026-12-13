@@ -12,6 +12,8 @@ runtime:
   curobo_python: /opt/mobilerua/envs/curobo-v090/bin/python
   ik_python: /opt/mobilerua/envs/r1pro-ik/bin/python
   cuda_home: /usr/local/cuda-12.8
+  dependency_sources:
+    vendor/curobo: /opt/mobilerua/runtimes/curobo-v090
   orbslam3_manifest: /opt/mobilerua/runtimes/orbslam3/manifest.json
   curobo_manifest: /opt/mobilerua/outputs/b1k/gpu-validation/validation_results/curobo_manifest.json
 deployment:

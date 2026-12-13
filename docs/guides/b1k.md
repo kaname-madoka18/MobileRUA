@@ -8,12 +8,34 @@ All paths below follow the canonical workspace layout (`/opt/mobilerua`, `$MOBIL
 
 1. **BEHAVIOR-1K `v3.9.1`** at `/opt/mobilerua/simulators/behavior-1k` (commit `26f2c7ef7b9cf96bd0414f81e1e751e493762779`) and dataset root `/opt/mobilerua/datasets/behavior-1k` (`behavior-1k-assets`, `omnigibson-robot-assets`, `2026-challenge-task-instances`, `omnigibson.key`).
 2. **External R1 Pro asset bundle** (`mobilerua/robots/r1_pro/asset_manifest.json`, bundle digest `7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859`) cached at `/opt/mobilerua/assets/r1_pro/7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859`.
-3. **CUDA motion & IK runtimes**:
-   - Python 3.11 simulator runtime at `/opt/mobilerua/envs/behavior-py311` (optional squashfs `/opt/mobilerua/runtimes/behavior-py311.squashfs`)
-   - `cuRobo 0.9.0` Python at `/opt/mobilerua/envs/curobo-v090/bin/python`
-   - R1 Pro IK / geometry Python at `/opt/mobilerua/envs/r1pro-ik/bin/python`
+3. **CUDA motion, IK & SLAM runtimes** (built via `bash scripts/runtime/setup_envs.sh --workspace /opt/mobilerua` or per-component scripts below):
+   - Python 3.11 simulator runtime at `/opt/mobilerua/envs/behavior-py311` (`NumPy < 2`, optional squashfs `/opt/mobilerua/runtimes/behavior-py311.squashfs`)
+   - Patched `cuRobo 0.9.0` Python at `/opt/mobilerua/envs/curobo-v090/bin/python` + patched source tree at `/opt/mobilerua/runtimes/curobo-v090` (bound via `runtime.dependency_sources["vendor/curobo"]`; see [`scripts/runtime/curobo/README.md`](../../scripts/runtime/curobo/README.md))
+   - R1 Pro IK (`cuRobo 0.7.8`) & RGB-D geometry Python at `/opt/mobilerua/envs/r1pro-ik/bin/python` (overlay onto or merged into `envs/behavior-py311`; see [`scripts/runtime/r1pro_ik/README.md`](../../scripts/runtime/r1pro_ik/README.md))
    - `ORB-SLAM3` deployment manifest at `/opt/mobilerua/runtimes/orbslam3/manifest.json` (built and verified via [`scripts/runtime/orbslam3/README.md`](../../scripts/runtime/orbslam3/README.md))
    - Remote GPU task runner tools at `/opt/mobilerua/tools/sim_runner`
+
+## Python Runtime Setup (`curobo-v090` & `r1pro-ik`)
+
+MobileRUA isolates patched `cuRobo v0.9.0` (`NumPy >= 2`) from `OmniGibson + cuRobo v0.7.8` grasp IK (`NumPy < 2`):
+
+```bash
+# Build all B1K runtime components under /opt/mobilerua:
+bash scripts/runtime/setup_envs.sh --workspace /opt/mobilerua
+
+# Or run the individual runtime builders directly:
+bash scripts/runtime/curobo/build.sh \
+  --env-dir /opt/mobilerua/envs/curobo-v090 \
+  --source-dir /opt/mobilerua/runtimes/curobo-v090
+
+bash scripts/runtime/r1pro_ik/build.sh \
+  --base-python /opt/mobilerua/envs/behavior-py311/bin/python \
+  --env-dir /opt/mobilerua/envs/r1pro-ik
+# Or merge into writable behavior-py311 for strictly 2 Python environments:
+# bash scripts/runtime/r1pro_ik/build.sh --into-python /opt/mobilerua/envs/behavior-py311/bin/python
+```
+
+Note: In `configs/b1k/deployment.local.yaml`, ensure `runtime.dependency_sources["vendor/curobo"]` points to `/opt/mobilerua/runtimes/curobo-v090`.
 
 ## ORB-SLAM3 v3 Runtime Setup
 
