@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.16)
+project(orbslam3_sensor_pipe LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(ORB_ROOT "" CACHE PATH "Path to patched ORB-SLAM3 source directory")
+if(NOT ORB_ROOT)
+    message(FATAL_ERROR "Set -DORB_ROOT=/path/to/ORB_SLAM3")
+endif()
+get_filename_component(ORB_ROOT "${ORB_ROOT}" ABSOLUTE)
+set(RUNTIME_OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/bin" CACHE PATH "Output directory for orbslam3_rgbd_native")
+find_package(OpenCV 4.4 REQUIRED COMPONENTS core imgproc features2d calib3d)
+find_package(Eigen3 3.1 REQUIRED)
+find_package(Pangolin REQUIRED)
+add_executable(orbslam3_rgbd_native rgbd_pipe.cc)
+target_include_directories(orbslam3_rgbd_native PRIVATE
+    ${ORB_ROOT} ${ORB_ROOT}/include ${ORB_ROOT}/include/CameraModels ${ORB_ROOT}/Thirdparty/Sophus
+    ${OpenCV_INCLUDE_DIRS} ${Pangolin_INCLUDE_DIRS})
+target_link_libraries(orbslam3_rgbd_native PRIVATE ${ORB_ROOT}/lib/libORB_SLAM3.so
+    ${OpenCV_LIBS} Eigen3::Eigen ${Pangolin_LIBRARIES})
+set_target_properties(orbslam3_rgbd_native PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${RUNTIME_OUTPUT_DIR}")

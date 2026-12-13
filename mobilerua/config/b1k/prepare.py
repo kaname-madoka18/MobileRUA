@@ -61,7 +61,7 @@ def main():
     parser.add_argument('--voxel-fusion-backend',choices=('numpy','torch','curobo'),
         help='Defaults to GPU-validated cuRobo Mapper with native motion, otherwise the existing fusion backend')
     parser.add_argument('--localization-backend',choices=('vggt','orbslam3_rgbd'),default='vggt')
-    parser.add_argument('--orbslam3-manifest',type=Path,default=ROOT/'deployment/orbslam3/manifest.json')
+    parser.add_argument('--orbslam3-manifest',type=Path,default=ROOT/'../runtimes/orbslam3/manifest.json')
     parser.add_argument('--base-velocity-source',choices=('reported_proprio','control_interval_position_difference'),default='control_interval_position_difference')
     parser.add_argument('--base-yaw-rate-source',choices=('base_qvel','body_angular_velocity','physics_interval_angular_velocity'),default='physics_interval_angular_velocity')
     parser.add_argument('--base-velocity-diagnostics',action='store_true')

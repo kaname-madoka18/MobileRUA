@@ -12,8 +12,27 @@ All paths below follow the canonical workspace layout (`/opt/mobilerua`, `$MOBIL
    - Python 3.11 simulator runtime at `/opt/mobilerua/envs/behavior-py311` (optional squashfs `/opt/mobilerua/runtimes/behavior-py311.squashfs`)
    - `cuRobo 0.9.0` Python at `/opt/mobilerua/envs/curobo-v090/bin/python`
    - R1 Pro IK / geometry Python at `/opt/mobilerua/envs/r1pro-ik/bin/python`
-   - `ORB-SLAM3` deployment manifest at `/opt/mobilerua/runtimes/orbslam3/manifest.json`
+   - `ORB-SLAM3` deployment manifest at `/opt/mobilerua/runtimes/orbslam3/manifest.json` (built and verified via [`scripts/runtime/orbslam3/README.md`](../../scripts/runtime/orbslam3/README.md))
    - Remote GPU task runner tools at `/opt/mobilerua/tools/sim_runner`
+
+## ORB-SLAM3 v3 Runtime Setup
+
+Build the `orbslam3_rgbd_pipe_v3` native subprocess wrapper against pinned upstream ORB-SLAM3 (`4452a3c4`) and Pangolin (`3667bb76`), replay real RGB-D captures, and generate `manifest.json` (see [`scripts/runtime/orbslam3/README.md`](../../scripts/runtime/orbslam3/README.md) for apt or rootless `.deb` sysroot dependencies):
+
+```bash
+bash scripts/runtime/orbslam3/build.sh \
+  --runtime-dir /opt/mobilerua/runtimes/orbslam3
+
+python -m mobilerua.evaluation.b1k.probes.orbslam3_smoke \
+  --episode /path/to/recorded-rgbd-episode \
+  --executable /opt/mobilerua/runtimes/orbslam3/bin/orbslam3_rgbd \
+  --vocabulary /opt/mobilerua/runtimes/orbslam3/src/ORB_SLAM3/Vocabulary/ORBvoc.txt \
+  --output /opt/mobilerua/outputs/b1k/orbslam3-smoke
+
+python scripts/runtime/orbslam3/record_manifest.py \
+  --runtime-dir /opt/mobilerua/runtimes/orbslam3 \
+  --report /opt/mobilerua/outputs/b1k/orbslam3-smoke/smoke.json
+```
 
 ## External Robot Asset Setup
 

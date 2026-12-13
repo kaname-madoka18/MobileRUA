@@ -1,0 +1,84 @@
+{
+  "backend": "official_ORB_SLAM3_RGBD",
+  "protocol": "orbslam3_rgbd_pipe_v3",
+  "executable": {
+    "path": "/opt/mobilerua/runtimes/orbslam3/bin/orbslam3_rgbd",
+    "remote_path": "/opt/mobilerua/runtimes/orbslam3/bin/orbslam3_rgbd",
+    "sha256": "<recorded-by-record_manifest.py>",
+    "bytes": 0
+  },
+  "native_binary": {
+    "path": "/opt/mobilerua/runtimes/orbslam3/bin/orbslam3_rgbd_native",
+    "remote_path": "/opt/mobilerua/runtimes/orbslam3/bin/orbslam3_rgbd_native",
+    "sha256": "<recorded-by-record_manifest.py>",
+    "bytes": 0
+  },
+  "vocabulary": {
+    "path": "/opt/mobilerua/runtimes/orbslam3/src/ORB_SLAM3/Vocabulary/ORBvoc.txt",
+    "remote_path": "/opt/mobilerua/runtimes/orbslam3/src/ORB_SLAM3/Vocabulary/ORBvoc.txt",
+    "sha256": "<recorded-by-record_manifest.py>",
+    "bytes": 0
+  },
+  "libraries": [
+    {
+      "path": "/opt/mobilerua/runtimes/orbslam3/src/ORB_SLAM3/lib/libORB_SLAM3.so",
+      "remote_path": "/opt/mobilerua/runtimes/orbslam3/src/ORB_SLAM3/lib/libORB_SLAM3.so",
+      "sha256": "<recorded-by-record_manifest.py>",
+      "bytes": 0
+    },
+    {
+      "path": "/opt/mobilerua/runtimes/orbslam3/src/ORB_SLAM3/Thirdparty/DBoW2/lib/libDBoW2.so",
+      "remote_path": "/opt/mobilerua/runtimes/orbslam3/src/ORB_SLAM3/Thirdparty/DBoW2/lib/libDBoW2.so",
+      "sha256": "<recorded-by-record_manifest.py>",
+      "bytes": 0
+    },
+    {
+      "path": "/opt/mobilerua/runtimes/orbslam3/src/ORB_SLAM3/Thirdparty/g2o/lib/libg2o.so",
+      "remote_path": "/opt/mobilerua/runtimes/orbslam3/src/ORB_SLAM3/Thirdparty/g2o/lib/libg2o.so",
+      "sha256": "<recorded-by-record_manifest.py>",
+      "bytes": 0
+    }
+  ],
+  "wrapper_sources": [
+    {
+      "path": "mobilerua/perception/localization/orbslam3_native.py",
+      "sha256": "<recorded-by-record_manifest.py>"
+    },
+    {
+      "path": "mobilerua/perception/localization/b1k/orbslam3_odometry.py",
+      "sha256": "<recorded-by-record_manifest.py>"
+    },
+    {
+      "path": "mobilerua/perception/localization/b1k/orb_tracking_stream.py",
+      "sha256": "<recorded-by-record_manifest.py>"
+    },
+    {
+      "path": "mobilerua/perception/localization/b1k/orbslam3_deployment.py",
+      "sha256": "<recorded-by-record_manifest.py>"
+    },
+    {
+      "path": "mobilerua/evaluation/b1k/probes/orbslam3_smoke.py",
+      "sha256": "<recorded-by-record_manifest.py>"
+    },
+    {
+      "path": "scripts/runtime/orbslam3/rgbd_pipe.cc",
+      "sha256": "<recorded-by-record_manifest.py>"
+    },
+    {
+      "path": "scripts/runtime/orbslam3/CMakeLists.txt",
+      "sha256": "<recorded-by-record_manifest.py>"
+    },
+    {
+      "path": "scripts/runtime/orbslam3/build.sh",
+      "sha256": "<recorded-by-record_manifest.py>"
+    },
+    {
+      "path": "scripts/runtime/orbslam3/orbslam3.patch",
+      "sha256": "<recorded-by-record_manifest.py>"
+    }
+  ],
+  "validation": {
+    "passed": false,
+    "reason": "Build ORB-SLAM3 with build.sh, run orbslam3_smoke on real RGB-D captures, then generate manifest.json with record_manifest.py"
+  }
+}

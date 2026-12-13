@@ -169,8 +169,23 @@ Prepare the shared Python 3.11 simulator environment at `$MOBILERUA_WORKSPACE/en
    "$MOBILERUA_WORKSPACE/envs/r1pro-ik/bin/pip" install torch warp-lang trimesh open3d scikit-image scipy
    ```
 
-4. **Place ORB-SLAM3 manifest & GPU validation**:
-   Install your ORB-SLAM3 RGB-D runtime manifest at `$MOBILERUA_WORKSPACE/runtimes/orbslam3/manifest.json`, copy [`configs/b1k/deployment.example.yaml`](configs/b1k/deployment.example.yaml) to `configs/b1k/deployment.local.yaml`, run GPU validation, and verify pre-flight readiness:
+4. **Build ORB-SLAM3 v3 bridge, record manifest & run GPU validation**:
+   Build the `orbslam3_rgbd_pipe_v3` native runtime (see [`scripts/runtime/orbslam3/README.md`](scripts/runtime/orbslam3/README.md) for system/rootless `.deb` prerequisites), verify it on recorded RGB-D captures, and generate `$MOBILERUA_WORKSPACE/runtimes/orbslam3/manifest.json`:
+   ```bash
+   bash scripts/runtime/orbslam3/build.sh \
+     --runtime-dir "$MOBILERUA_WORKSPACE/runtimes/orbslam3"
+
+   python -m mobilerua.evaluation.b1k.probes.orbslam3_smoke \
+     --episode /path/to/recorded-rgbd-episode \
+     --executable "$MOBILERUA_WORKSPACE/runtimes/orbslam3/bin/orbslam3_rgbd" \
+     --vocabulary "$MOBILERUA_WORKSPACE/runtimes/orbslam3/src/ORB_SLAM3/Vocabulary/ORBvoc.txt" \
+     --output "$MOBILERUA_WORKSPACE/outputs/b1k/orbslam3-smoke"
+
+   python scripts/runtime/orbslam3/record_manifest.py \
+     --runtime-dir "$MOBILERUA_WORKSPACE/runtimes/orbslam3" \
+     --report "$MOBILERUA_WORKSPACE/outputs/b1k/orbslam3-smoke/smoke.json"
+   ```
+   Then copy [`configs/b1k/deployment.example.yaml`](configs/b1k/deployment.example.yaml) to `configs/b1k/deployment.local.yaml`, run GPU validation, and verify pre-flight readiness:
    ```bash
    python -m mobilerua.runtime.b1k.cli validate \
      --config configs/b1k/deployment.local.yaml \

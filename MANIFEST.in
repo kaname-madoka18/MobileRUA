@@ -1,6 +1,6 @@
 include LICENSE THIRD_PARTY_NOTICES.md CONTRIBUTING.md README.md .env.example
 recursive-include LICENSES *
-recursive-include scripts *.py *.sh *.md
+recursive-include scripts *.py *.sh *.md *.cc *.txt *.patch *.json
 recursive-include tests *.py *.md
 recursive-include configs *.yaml *.yml *.txt *.json *.bddl
 recursive-include mobilerua/config *.yaml *.yml *.json

@@ -1,0 +1,257 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -17,7 +17,7 @@
+ CHECK_CXX_COMPILER_FLAG("-std=c++11" COMPILER_SUPPORTS_CXX11)
+ CHECK_CXX_COMPILER_FLAG("-std=c++0x" COMPILER_SUPPORTS_CXX0X)
+ if(COMPILER_SUPPORTS_CXX11)
+-   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11")
++   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++17")
+    add_definitions(-DCOMPILEDWITHC11)
+    message(STATUS "Using flag -std=c++11.")
+ elseif(COMPILER_SUPPORTS_CXX0X)
+@@ -30,7 +30,7 @@
+
+ LIST(APPEND CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/cmake_modules)
+
+-find_package(OpenCV 4.4)
++find_package(OpenCV 4.4 COMPONENTS core imgproc imgcodecs features2d calib3d highgui)
+    if(NOT OpenCV_FOUND)
+       message(FATAL_ERROR "OpenCV > 4.4 not found.")
+    endif()
+@@ -136,7 +136,9 @@
+ endif()
+
+
+-# Build examples
++# Build examples (the sensor pipe deployment builds the official library only).
++option(BUILD_ORB_EXAMPLES "Build ORB-SLAM3 dataset example executables" ON)
++if(BUILD_ORB_EXAMPLES)
+
+ # RGB-D examples
+ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/Examples/RGB-D)
+@@ -388,3 +390,4 @@
+             Examples_old/Stereo-Inertial/stereo_inertial_realsense_D435i.cc)
+     target_link_libraries(stereo_inertial_realsense_D435i_old ${PROJECT_NAME})
+ endif()
++endif()
+diff --git a/Thirdparty/DBoW2/CMakeLists.txt b/Thirdparty/DBoW2/CMakeLists.txt
+--- a/Thirdparty/DBoW2/CMakeLists.txt
++++ b/Thirdparty/DBoW2/CMakeLists.txt
+@@ -29,9 +29,9 @@
+   DUtils/Timestamp.cpp)
+
+
+-find_package(OpenCV 4 QUIET)
++find_package(OpenCV 4 QUIET COMPONENTS core)
+ if(NOT OpenCV_FOUND)
+-   find_package(OpenCV 3.0 QUIET)
++   find_package(OpenCV 3.0 QUIET COMPONENTS core)
+    if(NOT OpenCV_FOUND)
+       message(FATAL_ERROR "OpenCV > 3.0 not found.")
+    endif()
+diff --git a/include/System.h b/include/System.h
+--- a/include/System.h
++++ b/include/System.h
+@@ -144,7 +144,9 @@
+     // Only for stereo and RGB-D. This method does not work for monocular.
+     // Call first Shutdown()
+     // See format details at: http://vision.in.tum.de/data/datasets/rgbd-dataset
+-    void SaveTrajectoryTUM(const string &filename);
++    void SaveTrajectoryTUM(const string &filename, vector<bool>* placeholders = nullptr,
++                           unsigned long* origin_keyframe_id = nullptr,
++                           unsigned long* snapshot_map_id = nullptr);
+
+     // Save keyframe poses in the TUM RGB-D dataset format.
+     // This method works for all sensor input.
+@@ -174,6 +176,11 @@
+     // Information from most recent processed frame
+     // You can call this right after TrackMonocular (or stereo or RGBD)
+     int GetTrackingState();
++    // Read-only metadata for detecting Atlas resets in an external sensor client.
++    unsigned long GetCurrentMapId();
++    unsigned long GetTrackingMapGeneration();
++    int GetCurrentMapChangeIndex();
++    int GetCurrentMapKeyFrames();
+     std::vector<MapPoint*> GetTrackedMapPoints();
+     std::vector<cv::KeyPoint> GetTrackedKeyPointsUn();
+
+diff --git a/src/LoopClosing.cc b/src/LoopClosing.cc
+--- a/src/LoopClosing.cc
++++ b/src/LoopClosing.cc
+@@ -982,7 +982,7 @@
+         unique_lock<mutex> lock(mMutexGBA);
+         mbStopGBA = true;
+
+-        mnFullBAIdx++;
++        mnFullBAIdx = true; // C++17: preserve the former bool++ saturation semantics.
+
+         if(mpThreadGBA)
+         {
+@@ -1233,7 +1233,7 @@
+         unique_lock<mutex> lock(mMutexGBA);
+         mbStopGBA = true;
+
+-        mnFullBAIdx++;
++        mnFullBAIdx = true; // C++17: preserve the former bool++ saturation semantics.
+
+         if(mpThreadGBA)
+         {
+@@ -1806,7 +1806,7 @@
+         unique_lock<mutex> lock(mMutexGBA);
+         mbStopGBA = true;
+
+-        mnFullBAIdx++;
++        mnFullBAIdx = true; // C++17: preserve the former bool++ saturation semantics.
+
+         if(mpThreadGBA)
+         {
+diff --git a/src/System.cc b/src/System.cc
+--- a/src/System.cc
++++ b/src/System.cc
+@@ -566,8 +566,11 @@
+     return mbShutDown;
+ }
+
+-void System::SaveTrajectoryTUM(const string &filename)
+-{
++void System::SaveTrajectoryTUM(const string &filename, vector<bool>* placeholders,
++                             unsigned long* origin_keyframe_id, unsigned long* snapshot_map_id)
++{
++    if(placeholders) placeholders->clear();
++    if(origin_keyframe_id) *origin_keyframe_id = static_cast<unsigned long>(-1);
+     cout << endl << "Saving camera trajectory to " << filename << " ..." << endl;
+     if(mSensor==MONOCULAR)
+     {
+@@ -575,8 +578,19 @@
+         return;
+     }
+
+-    vector<KeyFrame*> vpKFs = mpAtlas->GetAllKeyFrames();
++    // The external RGB-D pipe serializes tracking and export. Protect the
++    // current map from concurrent BA/loop pose updates during this snapshot.
++    Map* snapshotMap = mpAtlas->GetCurrentMap();
++    unique_lock<mutex> snapshotLock(snapshotMap->mMutexMapUpdate);
++    if(snapshot_map_id) *snapshot_map_id = snapshotMap->GetId();
++    vector<KeyFrame*> vpKFs = snapshotMap->GetAllKeyFrames();
++    if(vpKFs.empty())
++    {
++        ofstream empty(filename.c_str());
++        return;
++    }
+     sort(vpKFs.begin(),vpKFs.end(),KeyFrame::lId);
++    if(origin_keyframe_id) *origin_keyframe_id = vpKFs[0]->mnId;
+
+     // Transform all keyframes so that the first keyframe is at the origin.
+     // After a loop closure the first keyframe might not be at the origin.
+@@ -595,12 +609,12 @@
+     list<ORB_SLAM3::KeyFrame*>::iterator lRit = mpTracker->mlpReferences.begin();
+     list<double>::iterator lT = mpTracker->mlFrameTimes.begin();
+     list<bool>::iterator lbL = mpTracker->mlbLost.begin();
++    list<bool>::iterator lPlaceholder = mpTracker->mlbPosePlaceholder.begin();
+     for(list<Sophus::SE3f>::iterator lit=mpTracker->mlRelativeFramePoses.begin(),
+-        lend=mpTracker->mlRelativeFramePoses.end();lit!=lend;lit++, lRit++, lT++, lbL++)
++        lend=mpTracker->mlRelativeFramePoses.end();lit!=lend;lit++, lRit++, lT++, lbL++, lPlaceholder++)
+     {
+         if(*lbL)
+             continue;
+-
+         KeyFrame* pKF = *lRit;
+
+         Sophus::SE3f Trw;
+@@ -611,6 +625,12 @@
+             Trw = Trw * pKF->mTcp;
+             pKF = pKF->GetParent();
+         }
++
++        // Other Atlas maps have no registration to this snapshot's origin.
++        // Keep the exported row and provenance arrays scoped to one map.
++        if(pKF->GetMap() != snapshotMap)
++            continue;
++        if(placeholders) placeholders->push_back(*lPlaceholder);
+
+         Trw = Trw * pKF->GetPose() * Two;
+
+@@ -1322,6 +1342,26 @@
+ {
+     unique_lock<mutex> lock(mMutexState);
+     return mTrackingState;
++}
++
++unsigned long System::GetCurrentMapId()
++{
++    return mpAtlas->GetCurrentMap()->GetId();
++}
++
++unsigned long System::GetTrackingMapGeneration()
++{
++    return mpTracker->mnMapGeneration;
++}
++
++int System::GetCurrentMapChangeIndex()
++{
++    return mpAtlas->GetCurrentMap()->GetMapChangeIndex();
++}
++
++int System::GetCurrentMapKeyFrames()
++{
++    return mpAtlas->GetCurrentMap()->KeyFramesInMap();
+ }
+
+ vector<MapPoint*> System::GetTrackedMapPoints()
+diff --git a/include/Tracking.h b/include/Tracking.h
+--- a/include/Tracking.h
++++ b/include/Tracking.h
+@@ -153,6 +153,9 @@
+     list<KeyFrame*> mlpReferences;
+     list<double> mlFrameTimes;
+     list<bool> mlbLost;
++    // Read-only export provenance; tracking's placeholder poses remain unchanged.
++    list<bool> mlbPosePlaceholder;
++    unsigned long mnMapGeneration = 0;
+
+     // frames with estimated pose
+     int mTrackedFr;
+diff --git a/src/Tracking.cc b/src/Tracking.cc
+--- a/src/Tracking.cc
++++ b/src/Tracking.cc
+@@ -2307,6 +2307,7 @@
+             mlpReferences.push_back(mCurrentFrame.mpReferenceKF);
+             mlFrameTimes.push_back(mCurrentFrame.mTimeStamp);
+             mlbLost.push_back(mState==LOST);
++            mlbPosePlaceholder.push_back(false);
+         }
+         else
+         {
+@@ -2315,6 +2316,7 @@
+             mlpReferences.push_back(mlpReferences.back());
+             mlFrameTimes.push_back(mlFrameTimes.back());
+             mlbLost.push_back(mState==LOST);
++            mlbPosePlaceholder.push_back(true);
+         }
+
+     }
+@@ -3778,6 +3780,7 @@
+
+ void Tracking::Reset(bool bLocMap)
+ {
++    ++mnMapGeneration;
+     Verbose::PrintMess("System Reseting", Verbose::VERBOSITY_NORMAL);
+
+     if(mpViewer)
+@@ -3823,6 +3826,7 @@
+     mlRelativeFramePoses.clear();
+     mlpReferences.clear();
+     mlFrameTimes.clear();
++    mlbPosePlaceholder.clear();
+     mlbLost.clear();
+     mCurrentFrame = Frame();
+     mnLastRelocFrameId = 0;
+@@ -3839,6 +3843,7 @@
+
+ void Tracking::ResetActiveMap(bool bLocMap)
+ {
++    ++mnMapGeneration;
+     Verbose::PrintMess("Active map Reseting", Verbose::VERBOSITY_NORMAL);
+     if(mpViewer)
+     {

@@ -1,5 +1,5 @@
 """Replay archived head RGB + paired calibrated sensor depth; no simulator or task state access."""
-from mobilerua.config.b1k.paths import ROOT
+from mobilerua.config.b1k.paths import ROOT, repo_path
 import argparse
 from collections import Counter
 import hashlib
@@ -13,15 +13,44 @@ import numpy as np
 sys.path.insert(0, str(ROOT))
 from mobilerua.perception.localization.orbslam3_native import NativeORB, write_settings
 
+DEFAULT_EXECUTABLE = ROOT / '../runtimes/orbslam3/bin/orbslam3_rgbd'
+DEFAULT_VOCABULARY = ROOT / '../runtimes/orbslam3/src/ORB_SLAM3/Vocabulary/ORBvoc.txt'
+
+
+def _resolve_artifacts(
+    *,
+    executable: Path | None,
+    vocabulary: Path | None,
+    manifest: Path | None,
+) -> tuple[Path, Path]:
+    exe_path = executable
+    voc_path = vocabulary
+    if manifest is not None:
+        data = json.loads(repo_path(manifest).read_text())
+        if exe_path is None and data.get('executable', {}).get('path'):
+            exe_path = repo_path(data['executable']['path'])
+        if voc_path is None and data.get('vocabulary', {}).get('path'):
+            voc_path = repo_path(data['vocabulary']['path'])
+    return (
+        repo_path(exe_path) if exe_path is not None else DEFAULT_EXECUTABLE,
+        repo_path(voc_path) if voc_path is not None else DEFAULT_VOCABULARY,
+    )
+
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--episode', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--max-frames', type=int, default=60)
-    parser.add_argument('--executable',type=Path,default=ROOT/'deployment/orbslam3/bin/orbslam3_rgbd')
-    parser.add_argument('--vocabulary',type=Path,default=ROOT/'vendor/ORB_SLAM3/Vocabulary/ORBvoc.txt')
+    parser.add_argument('--manifest', type=Path, default=None)
+    parser.add_argument('--executable', type=Path, default=None)
+    parser.add_argument('--vocabulary', type=Path, default=None)
     args = parser.parse_args()
+    executable, vocabulary = _resolve_artifacts(
+        executable=args.executable,
+        vocabulary=args.vocabulary,
+        manifest=args.manifest,
+    )
     args.output.mkdir(parents=True, exist_ok=False)
     captures = [path for path in sorted((args.episode / 'observations').glob('capture_*.npz'))
         if (args.episode / 'gt_depth' / path.name).is_file()][:args.max_frames]
@@ -31,8 +60,7 @@ def main():
         K = first['head_intrinsic'].copy()
         height, width = first['head_depth'].shape
     settings = write_settings(args.output / 'rgbd.yaml', K, width, height)
-    deployment = ROOT / 'deployment/orbslam3'
-    native = NativeORB(args.executable, args.vocabulary,
+    native = NativeORB(executable, vocabulary,
         settings, args.output / 'native.log')
     rows = []
     started = time.monotonic()
