@@ -47,13 +47,17 @@ Copy and paste the prompt below into your coding agent (**Codex**, **Claude Code
 ````text
 Set up and run MobileRUA in this workspace following the repository's canonical layout (/opt/mobilerua):
 
-1. Locate or clone MobileRUA at /opt/mobilerua/MobileRUA, create a Python 3.10+ virtual environment, install `pip install -e ".[all,test]"`, and run `pytest -q tests` to verify all offline unit and contract checks pass.
-2. Inspect what simulator and asset directories already exist under /opt/mobilerua (specifically simulators/behavior-1k, datasets/behavior-1k, assets/r1_pro, simulators/robot-agent-bench, envs/behavior-py311, envs/curobo-v090, runtimes/curobo-v090, envs/r1pro-ik, runtimes/orbslam3, and checkpoints/sam3.pt). Ask me once for any missing external datasets/EULA-gated simulator installs, target SSH host/GPU settings, and which benchmark (B1K or RAB) and task I want to run.
-3. For B1K, build any missing runtime environments (`envs/curobo-v090` + patched `runtimes/curobo-v090`, `envs/r1pro-ik` overlaid onto or merged into `envs/behavior-py311`, and `runtimes/orbslam3`) with `bash scripts/runtime/setup_envs.sh --workspace /opt/mobilerua` (or per-component `scripts/runtime/{curobo,r1pro_ik,orbslam3}/build.sh`), replay recorded RGB-D frames via `orbslam3_smoke` + `scripts/runtime/orbslam3/record_manifest.py`, and bind the external R1 Pro asset cache (`mobilerua.robots.r1_pro.asset_cache`).
-4. Copy the matching `configs/<b1k|rab>/deployment.example.yaml` to `deployment.local.yaml`, update only local overrides (`runtime.curobo_python`, `runtime.ik_python`, `runtime.dependency_sources.vendor/curobo`, `runtime.orbslam3_manifest`, host/GPU fields) without modifying tracked files.
-5. For B1K, run `python -m mobilerua.runtime.b1k.cli validate --config configs/b1k/deployment.local.yaml --run /opt/mobilerua/outputs/b1k/gpu-validation --force`, point `runtime.curobo_manifest` to the generated manifest, verify `python scripts/evaluation/b1k/reproduce.py check --site configs/b1k/deployment.local.yaml` returns `passed: true`, and launch `scripts/evaluation/b1k/reproduce.py run`.
-6. For RAB, start `python -m mobilerua.perception.rab.sam3_server --source-root /opt/mobilerua --checkpoint /opt/mobilerua/checkpoints/sam3.pt --log-dir /opt/mobilerua/outputs/rab/sam3-logs --host 127.0.0.1 --port 8123`, export `RAB_SAM3_URL=http://127.0.0.1:8123`, and launch `scripts/evaluation/rab/reproduce.py run`.
-7. Report the exact output directory, native task score/success, and verify all GPU processes are cleanly released afterwards.
+1. Locate or clone `https://github.com/kaname-madoka18/MobileRUA.git` at `/opt/mobilerua/MobileRUA`, create a Python 3.10+ virtual environment, install `pip install -e ".[all,test]"`, and run `pytest -q tests` to verify all offline unit and contract checks pass. Check host prerequisites: CUDA 12.8 (`nvcc`), a signed-in `codex` CLI (default `gpt-6.2-sol` / `medium`, or my configured model/provider), and `bwrap` (`bubblewrap`, required for B1K `agent.filesystem_sandbox: true`).
+2. Inspect what simulator and asset directories already exist under `/opt/mobilerua` (`simulators/behavior-1k`, `envs/behavior-py311`, `datasets/behavior-1k`, `assets/r1_pro`, `envs/curobo-v090`, `runtimes/curobo-v090`, `envs/r1pro-ik`, `runtimes/orbslam3`, `simulators/robot-agent-bench`, `envs/robot-agent-bench`, `checkpoints/sam3.pt`, and `tools/sim_runner`). Ask me ONCE for: target benchmark (`b1k` or `rab`), task/episode selection (`selection.tasks`/`instances` for B1K; `--task`/`--saved-episode` for RAB), target SSH host/GPU/simulator runner settings, `agent.model`/`effort` overrides if any, any existing local simulator/asset paths, and approval for EULA-gated downloads.
+3. Download and stage any missing external assets:
+   - For B1K R1 Pro assets (`7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859`), download `assets/r1_pro/r1pro-assets-7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859.tar.gz` from `https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset`, extract into `/opt/mobilerua/assets/r1_pro`, and bind with `python -m mobilerua.robots.r1_pro.asset_cache bind --root /opt/mobilerua/assets/r1_pro/7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859`.
+   - For B1K scene datasets, obtain `behavior-1k-assets`, `omnigibson-robot-assets`, `2026-challenge-task-instances`, and `omnigibson.key` into `/opt/mobilerua/datasets/behavior-1k` via pinned `StanfordVL/BEHAVIOR-1K` (`26f2c7ef7b9cf96bd0414f81e1e751e493762779`) `./setup.sh --dataset` after EULA confirmation, and link `data/datasets` via `python -m mobilerua.runtime.b1k.cli assets link --config configs/b1k/deployment.local.yaml`.
+   - For RAB, clone `https://github.com/AetherLabsAI/RobotAgentBench.git` (`fa207f52d8da139f591f9dc590eb002c58f72383`) to `/opt/mobilerua/simulators/robot-agent-bench`, fetch `resources/assets-0.1.7.json` and `resources/saved-instances-0.2.17.json` from `https://huggingface.co/datasets/AetherLabs-AI/RobotAgentBench-assets` via `robotagentbench assets fetch` / `install`, and download gated `sam3.pt` from `https://huggingface.co/facebook/sam3` (code: `https://github.com/facebookresearch/sam3`) to `/opt/mobilerua/checkpoints/sam3.pt`.
+4. For B1K (after `envs/behavior-py311` is available), install ORB-SLAM3 C++ build dependencies (or run `bash scripts/runtime/orbslam3/prepare_sysroot_deps.sh --runtime-dir /opt/mobilerua/runtimes/orbslam3` if rootless), then run `bash scripts/runtime/setup_envs.sh --workspace /opt/mobilerua` (defaults to `--ik-mode overlay` on `envs/behavior-py311`; pass `--ik-mode merge` if `envs/behavior-py311` is writable for strictly 2 Python envs) to build `envs/curobo-v090` + patched `runtimes/curobo-v090`, `envs/r1pro-ik` (cuRobo `v0.7.8`), and `runtimes/orbslam3`. Replay a recorded RGB-D episode (`observations/capture_*.npz` + `gt_depth/capture_*.npz`) with `python -m mobilerua.evaluation.b1k.probes.orbslam3_smoke` and generate `/opt/mobilerua/runtimes/orbslam3/manifest.json` via `python scripts/runtime/orbslam3/record_manifest.py`.
+5. Copy the matching `configs/<b1k|rab>/deployment.example.yaml` to `configs/<b1k|rab>/deployment.local.yaml`, and update only local overrides (`simulator.*`, `assets.*`, `runtime.{prefix,curobo_python,ik_python,dependency_sources,orbslam3_manifest,adapter_root}`, `deployment.*`, plus B1K `selection.{tasks,instances}` and `agent.{model,effort}`) without modifying tracked files.
+6. For B1K, run `python -m mobilerua.runtime.b1k.cli validate --config configs/b1k/deployment.local.yaml --run /opt/mobilerua/outputs/b1k/gpu-validation --force`, point `runtime.curobo_manifest` to the generated `validation_results/curobo_manifest.json`, verify `python scripts/evaluation/b1k/reproduce.py check --site configs/b1k/deployment.local.yaml` returns `"passed": true`, and launch `python scripts/evaluation/b1k/reproduce.py run --site configs/b1k/deployment.local.yaml --output /opt/mobilerua/outputs/b1k/<run-name>` (adding `--host` / `--gpu` if specified).
+7. For RAB, verify `python scripts/evaluation/rab/reproduce.py check --site configs/rab/deployment.local.yaml`, start `python -m mobilerua.perception.rab.sam3_server --source-root /opt/mobilerua --checkpoint /opt/mobilerua/checkpoints/sam3.pt --log-dir /opt/mobilerua/outputs/rab/sam3-logs --host 127.0.0.1 --port 8123`, export `RAB_SAM3_URL=http://127.0.0.1:8123`, and launch `python scripts/evaluation/rab/reproduce.py run --site configs/rab/deployment.local.yaml --task <task> --saved-episode <id> --sam-endpoint "$RAB_SAM3_URL" --model <model> --effort <effort> --output /opt/mobilerua/outputs/rab/<run-name>`.
+8. Report the exact output directory, native task score/success (`reproduction-result.json`), and verify all GPU and SAM3 server processes are cleanly released afterwards.
 ````
 
 ---
@@ -151,7 +155,7 @@ Copy [`.env.example`](.env.example) to `.env` if you override paths via environm
    conda create -y --prefix "$MOBILERUA_WORKSPACE/envs/behavior-py311" python=3.11 pip "setuptools>=71,<81" wheel -c conda-forge
    conda activate "$MOBILERUA_WORKSPACE/envs/behavior-py311"
    # Review & accept the NVIDIA Isaac Sim EULA and BEHAVIOR Data Bundle license:
-   ./setup.sh --omnigibson --bddl --joylo --primitives --eval --confirm-no-conda --cuda-version 12.8
+   ./setup.sh --omnigibson --bddl --joylo --primitives --eval --dataset --confirm-no-conda --cuda-version 12.8
    ```
    Place `behavior-1k-assets`, `omnigibson-robot-assets`, `2026-challenge-task-instances`, and `omnigibson.key` under `$MOBILERUA_WORKSPACE/datasets/behavior-1k` and link `data/datasets` inside the repo using a **relative** symlink target:
    ```bash
@@ -161,15 +165,19 @@ Copy [`.env.example`](.env.example) to `.env` if you override paths via environm
    # python -m mobilerua.runtime.b1k.cli assets link --config configs/b1k/deployment.local.yaml
    ```
 
-2. **Populate and bind the R1 Pro external asset cache**:
+2. **Download and bind the R1 Pro external asset bundle (`7618912ffa...`)**:
+   Download the verified external robot bundle from [`MobileRUA/MobileRUA-Dataset`](https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset/tree/main/assets/r1_pro) and extract it into `$MOBILERUA_WORKSPACE/assets/r1_pro`:
    ```bash
-   cd /opt/mobilerua/MobileRUA
-   python -m mobilerua.robots.r1_pro.asset_cache populate \
-     --source-root /path/to/r1pro-asset-seed \
-     --cache-directory "$MOBILERUA_WORKSPACE/assets/r1_pro"
+   cd "$MOBILERUA_WORKSPACE/assets/r1_pro"
+   curl -L -o r1pro-assets-7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859.tar.gz \
+     https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset/resolve/main/assets/r1_pro/r1pro-assets-7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859.tar.gz
+   tar -xzf r1pro-assets-7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859.tar.gz
 
+   cd /opt/mobilerua/MobileRUA
    python -m mobilerua.robots.r1_pro.asset_cache bind \
      --root "$MOBILERUA_WORKSPACE/assets/r1_pro/7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859"
+   # (Optional: if seeding from an existing local asset tree instead of the HF tarball, run
+   #  `python -m mobilerua.robots.r1_pro.asset_cache populate --source-root <seed-dir> --cache-directory "$MOBILERUA_WORKSPACE/assets/r1_pro"` first.)
    ```
 
 3. **Build patched `cuRobo 0.9.0`, `R1 Pro IK (cuRobo 0.7.8)`, and `ORB-SLAM3 v3`**:
@@ -213,10 +221,18 @@ Copy [`.env.example`](.env.example) to `.env` if you override paths via environm
 
 ### 3. RobotAgentBench (`rab`) Simulator & SAM3 Server
 
-1. **Clone pinned RobotAgentBench and stage runtime assets**:
+1. **Clone pinned RobotAgentBench and download versioned assets (`0.1.7` + `0.2.17`)**:
    ```bash
    git clone https://github.com/AetherLabsAI/RobotAgentBench.git "$MOBILERUA_WORKSPACE/simulators/robot-agent-bench"
    git -C "$MOBILERUA_WORKSPACE/simulators/robot-agent-bench" checkout fa207f52d8da139f591f9dc590eb002c58f72383
+
+   # Install the evaluator CLI and fetch assets + saved configurations from Hugging Face
+   # (https://huggingface.co/datasets/AetherLabs-AI/RobotAgentBench-assets):
+   cd "$MOBILERUA_WORKSPACE/simulators/robot-agent-bench"
+   robotagentbench assets fetch resources/assets-0.1.7.json --cache "$MOBILERUA_WORKSPACE/envs/robot-agent-bench/downloads"
+   robotagentbench assets install resources/assets-0.1.7.json --cache "$MOBILERUA_WORKSPACE/envs/robot-agent-bench/downloads" --destination "$MOBILERUA_WORKSPACE/envs/robot-agent-bench/sim/Assets-0.1.7"
+   robotagentbench assets fetch resources/saved-instances-0.2.17.json --cache "$MOBILERUA_WORKSPACE/envs/robot-agent-bench/downloads-instances"
+   robotagentbench assets install resources/saved-instances-0.2.17.json --cache "$MOBILERUA_WORKSPACE/envs/robot-agent-bench/downloads-instances" --destination "$MOBILERUA_WORKSPACE/envs/robot-agent-bench/sim/SavedConfigurations-0.2.17"
    ```
    Ensure `$MOBILERUA_WORKSPACE/envs/robot-agent-bench` contains `sim/Assets-0.1.7`, `sim/SavedConfigurations-0.2.17/release.json`, `sim/.venv/bin/python`, and `sim/python311/bin/python`.
    Re-run CPU tests with full native RAB replay enabled:
@@ -224,8 +240,8 @@ Copy [`.env.example`](.env.example) to `.env` if you override paths via environm
    RAB_SIMULATOR_SOURCE="$MOBILERUA_WORKSPACE/simulators/robot-agent-bench" pytest -q tests
    ```
 
-2. **Configure SAM3 and site YAML**:
-   Place `sam3.pt` at `$MOBILERUA_WORKSPACE/checkpoints/sam3.pt` and copy [`configs/rab/deployment.example.yaml`](configs/rab/deployment.example.yaml) to `configs/rab/deployment.local.yaml`:
+2. **Install SAM3 checkpoint and configure site YAML**:
+   Install [`facebookresearch/sam3`](https://github.com/facebookresearch/sam3), request/download the gated checkpoint (`sam3.pt`) from [`huggingface.co/facebook/sam3`](https://huggingface.co/facebook/sam3) to `$MOBILERUA_WORKSPACE/checkpoints/sam3.pt`, copy [`configs/rab/deployment.example.yaml`](configs/rab/deployment.example.yaml) to `configs/rab/deployment.local.yaml`, and start the SAM3 worker:
    ```bash
    python -m mobilerua.perception.rab.sam3_server \
      --source-root "$MOBILERUA_WORKSPACE" \

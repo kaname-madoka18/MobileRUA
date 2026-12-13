@@ -6,12 +6,19 @@ All paths below follow the canonical workspace layout (`/opt/mobilerua`, `$MOBIL
 
 ## Prerequisites
 
-1. **RobotAgentBench** checkout pinned at `fa207f52d8da139f591f9dc590eb002c58f72383` under `/opt/mobilerua/simulators/robot-agent-bench`.
-2. **RobotAgentBench runtime environment & assets** (`Assets-0.1.7`, `SavedConfigurations-0.2.17`) under `/opt/mobilerua/envs/robot-agent-bench` and Python 3.11 runtime at `/opt/mobilerua/envs/behavior-py311`.
+1. **RobotAgentBench** checkout pinned at `fa207f52d8da139f591f9dc590eb002c58f72383` under `/opt/mobilerua/simulators/robot-agent-bench` (`https://github.com/AetherLabsAI/RobotAgentBench`).
+2. **RobotAgentBench runtime environment & assets** (`Assets-0.1.7`, `SavedConfigurations-0.2.17`) downloaded from [`AetherLabs-AI/RobotAgentBench-assets`](https://huggingface.co/datasets/AetherLabs-AI/RobotAgentBench-assets) under `/opt/mobilerua/envs/robot-agent-bench` (`robotagentbench assets fetch/install` on `resources/assets-0.1.7.json` and `resources/saved-instances-0.2.17.json`) plus Python 3.11 runtime at `/opt/mobilerua/envs/behavior-py311`.
 3. **Site deployment YAML** copied from `configs/rab/deployment.example.yaml` to gitignored `configs/rab/deployment.local.yaml`.
-4. **Decoupled SAM3 HTTP server** (`mobilerua.perception.rab.sam3_server`) backed by `/opt/mobilerua/checkpoints/sam3.pt` for online closed-loop runs.
+4. **Decoupled SAM3 HTTP server** (`mobilerua.perception.rab.sam3_server`) with [`facebookresearch/sam3`](https://github.com/facebookresearch/sam3) installed and the gated checkpoint from [`huggingface.co/facebook/sam3`](https://huggingface.co/facebook/sam3) placed at `/opt/mobilerua/checkpoints/sam3.pt`.
 
 ## Running Evaluations
+
+First verify the local site deployment configuration:
+
+```bash
+python scripts/evaluation/rab/reproduce.py check \
+  --site configs/rab/deployment.local.yaml
+```
 
 Start the SAM3 segmentation endpoint on your inference GPU and launch an evaluation task:
 

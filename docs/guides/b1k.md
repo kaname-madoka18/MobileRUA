@@ -6,8 +6,8 @@ All paths below follow the canonical workspace layout (`/opt/mobilerua`, `$MOBIL
 
 ## Prerequisites
 
-1. **BEHAVIOR-1K `v3.9.1`** at `/opt/mobilerua/simulators/behavior-1k` (commit `26f2c7ef7b9cf96bd0414f81e1e751e493762779`) and dataset root `/opt/mobilerua/datasets/behavior-1k` (`behavior-1k-assets`, `omnigibson-robot-assets`, `2026-challenge-task-instances`, `omnigibson.key`).
-2. **External R1 Pro asset bundle** (`mobilerua/robots/r1_pro/asset_manifest.json`, bundle digest `7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859`) cached at `/opt/mobilerua/assets/r1_pro/7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859`.
+1. **BEHAVIOR-1K `v3.9.1`** at `/opt/mobilerua/simulators/behavior-1k` (commit `26f2c7ef7b9cf96bd0414f81e1e751e493762779`) and EULA-gated dataset root `/opt/mobilerua/datasets/behavior-1k` (`behavior-1k-assets`, `omnigibson-robot-assets`, `2026-challenge-task-instances`, `omnigibson.key` downloaded via BEHAVIOR-1K `./setup.sh --dataset`).
+2. **External R1 Pro asset bundle** (`mobilerua/robots/r1_pro/asset_manifest.json`, bundle digest `7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859`) hosted on [`MobileRUA/MobileRUA-Dataset`](https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset/tree/main/assets/r1_pro) and cached at `/opt/mobilerua/assets/r1_pro/7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859`.
 3. **CUDA motion, IK & SLAM runtimes** (built via `bash scripts/runtime/setup_envs.sh --workspace /opt/mobilerua` or per-component scripts below):
    - Python 3.11 simulator runtime at `/opt/mobilerua/envs/behavior-py311` (`NumPy < 2`, optional squashfs `/opt/mobilerua/runtimes/behavior-py311.squashfs`)
    - Patched `cuRobo 0.9.0` Python at `/opt/mobilerua/envs/curobo-v090/bin/python` + patched source tree at `/opt/mobilerua/runtimes/curobo-v090` (bound via `runtime.dependency_sources["vendor/curobo"]`; see [`scripts/runtime/curobo/README.md`](../../scripts/runtime/curobo/README.md))
@@ -58,16 +58,20 @@ python scripts/runtime/orbslam3/record_manifest.py \
 
 ## External Robot Asset Setup
 
-Populate the content-addressed R1 Pro asset cache from an upstream R1 Pro seed directory and bind it into `/opt/mobilerua/MobileRUA`:
+Download the redistributable R1 Pro external asset bundle (`7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859`) from [`MobileRUA/MobileRUA-Dataset`](https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset/tree/main/assets/r1_pro), unpack it into `/opt/mobilerua/assets/r1_pro`, and bind it into `/opt/mobilerua/MobileRUA`:
 
 ```bash
-python -m mobilerua.robots.r1_pro.asset_cache populate \
-  --source-root /path/to/r1pro-asset-seed \
-  --cache-directory /opt/mobilerua/assets/r1_pro
+mkdir -p /opt/mobilerua/assets/r1_pro && cd /opt/mobilerua/assets/r1_pro
+curl -L -o r1pro-assets-7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859.tar.gz \
+  https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset/resolve/main/assets/r1_pro/r1pro-assets-7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859.tar.gz
+tar -xzf r1pro-assets-7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859.tar.gz
 
+cd /opt/mobilerua/MobileRUA
 python -m mobilerua.robots.r1_pro.asset_cache bind \
   --root /opt/mobilerua/assets/r1_pro/7618912ffa74a8686e8708778a704cc4ba9fa2921ac556ce1b9be4c0f4af3859
 ```
+
+*(Optional: if seeding from a local directory instead of the Hugging Face archive, run `python -m mobilerua.robots.r1_pro.asset_cache populate --source-root <seed-dir> --cache-directory /opt/mobilerua/assets/r1_pro` before binding.)*
 
 All bound asset paths remain untracked via `.gitignore` and excluded from sdist/wheel builds via `MANIFEST.in`.
 
