@@ -23,7 +23,7 @@
 
 ## Demo
 
-https://github.com/user-attachments/assets/0afcba0f-4836-445a-89d7-5eee6884f162
+https://github.com/user-attachments/assets/de047e40-7095-4be8-8e8c-2ad42c7c2493
 
 *Closed-loop grasp planning, 3D SLAM navigation, and multi-room household manipulation rollouts in BEHAVIOR-1K.*
 
