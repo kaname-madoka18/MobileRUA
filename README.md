@@ -9,6 +9,7 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2612.14377-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.14377)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](#installation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Featured in RoboDaily](https://daily.leanrobo.com/badge.svg)](https://daily.leanrobo.com/?ref=badge)
 
 </div>
 
