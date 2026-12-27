@@ -91,6 +91,10 @@ def extract_native_outcome(closed_doc: dict) -> dict:
 
 
 def _resolve_native_dir(task_dir: Path) -> Path:
+    # A partial run must not borrow native artifacts from a same-named legacy task.
+    local = task_dir / "native"
+    if local.is_dir():
+        return local
     sibling = task_dir.parents[1] / "native" / task_dir.name
     if sibling.is_dir():
         return sibling
@@ -454,9 +458,12 @@ def audit_native_replay(run_dir: str | Path, reference: dict) -> dict:
             first_diff_idx = int(nonzero[0])
             first_diff_max = float(row_max[first_diff_idx])
 
-    # Model isolation: no codex calls recorded
-    model_dirs = [p for p in (run / "agent").rglob("calls.jsonl")] if (run / "agent").exists() else []
-    no_model_calls = all(not p.read_text().strip() for p in model_dirs)
+    # Check the controller's sessions (including recovery) and legacy run-level logs.
+    no_model_calls = all(
+        not log.read_text().strip()
+        for root in (controller_dir / "agent", run / "agent")
+        for log in root.rglob("calls.jsonl")
+    )
 
     # Release checks
     sim_task = json.loads(sim_task_path.read_text()) if sim_task_path.is_file() else {}
